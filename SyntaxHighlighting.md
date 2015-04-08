@@ -1,4 +1,5 @@
-![http://virtualagc.googlecode.com/svn/trunk/Apollo32.png](http://virtualagc.googlecode.com/svn/trunk/Apollo32.png)
+![logo](https://camo.githubusercontent.com/ab6f8de022eff578d52e242387d1f83ed6257ddc/687474703a2f2f7777772e696269626c696f2e6f72672f61706f6c6c6f2f41706f6c6c6f5061746368322e6a7067)
+
 # 1 Syntax Highlighting AGC/AEA Assembly #
 In order to enhance the readability of the AGC and AEA assembler code several syntax highlighting options are available for a select set of tools. These syntax highlighting definition files will attempt to highlight comments, assembler instructions and YUL/LEMAP directives differently from normal text to allow easy recognition of the AGC/AEA specifics as well as the YUL/LEMAP assembler directives. If you are familiar with the list of supported editors below then most likely you do not need additional guidance on how to install the highlight definition files (located in the yaSyntax directory) for your preferred tool. However if you need additional help you can access the "EnableSyntaxAGC" document (Open Office format).
 

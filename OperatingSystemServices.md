@@ -1,4 +1,4 @@
-![http://virtualagc.googlecode.com/svn/trunk/Apollo32.png](http://virtualagc.googlecode.com/svn/trunk/Apollo32.png)
+![logo](https://camo.githubusercontent.com/ab6f8de022eff578d52e242387d1f83ed6257ddc/687474703a2f2f7777772e696269626c696f2e6f72672f61706f6c6c6f2f41706f6c6c6f5061746368322e6a7067)
 
 # 1 AGC Operating System Services #
 The Operating System (OS) designed for the Apollo Guidance Computer was (one of) the first of its kind using a pre-emptive scheduling approach in a real-time software environment. The architect behind the design was Hal Laning. The following sections describe the Operating Systems design in order to provide you with a good starting point to explore and understand the actual AGC code (e.g. Colossus249).  With  this knowledge you should be able to run the actual code with the Virtual AGC and use the Code::Blocks IDE to single step through sections of the OS and understand what is occurring.  It will also give you some insight into the famous program alarms which occurred during the Apollo 11 moon landing. The Apollo Guidance Computer Operating System will be referred to as the OS in the remainder of these sections.
