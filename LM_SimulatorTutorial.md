@@ -48,6 +48,7 @@ After a fresh AGC start there is a need to do a reset by typing V36E. To go into
 The IMU is constructed of a gyro stabilized stable platform gimbaled by a three axis system to measure changes in attitude and velocity. The three axis provides the platform 3 degrees of freedom. However due to the construction of the gimbals gimbal-lock could occur when 2 gimbals align in the same plane. The platform stabilization is done with IRIGs (Inertial Rate Integrated Gyro). To measure the changes in velocity 3 PIPAs (pulsed-integrating pendulous accelerometer) are also orthogonally mounted on the stable platform.
 
 The following mapping is valid after setting the IMU to zero degrees.
+
 | **Axis** | **Gimbal** | **Controls** |
 |:---------|:-----------|:-------------|
 | X      | Outer    | Yaw        |
