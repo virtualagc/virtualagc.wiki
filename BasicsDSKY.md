@@ -1,4 +1,5 @@
-![http://virtualagc.googlecode.com/svn/trunk/Apollo32.png](http://virtualagc.googlecode.com/svn/trunk/Apollo32.png)
+![logo](http://virtualagc.googlecode.com/svn/trunk/Apollo32.png)
+
 # 1. DSKY Basics #
 The DSKY is the "display/keyboard" used by the Apollo Guidance Computer (AGC).  The DSKY provided only a means to input keyboard data to the AGC, or to display visual information at command of the AGC, and therefore had little or no functionality of its own, when considered as a stand-alone device. The DSKY was used in both the Command Module and the Lunar Module.
 
