@@ -1,4 +1,5 @@
-![http://virtualagc.googlecode.com/svn/trunk/Apollo32.png](http://virtualagc.googlecode.com/svn/trunk/Apollo32.png)
+![logo](https://camo.githubusercontent.com/ab6f8de022eff578d52e242387d1f83ed6257ddc/687474703a2f2f7777772e696269626c696f2e6f72672f61706f6c6c6f2f41706f6c6c6f5061746368322e6a7067)
+
 # Visual Debugging the AGC and AGS #
 
 > | **NOTE:** This page does not yet provide fully for integration with the so-called **VirtualAGC** GUI front-end.  We'll have that info as soon as it's available!  For now, the non-integrated approach described below provides some guidance. |
