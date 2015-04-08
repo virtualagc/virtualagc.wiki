@@ -236,9 +236,9 @@ Central registers:
 | 00060     | Erasable  | Erasable   | Erasable?  | Counter in Block II? |
 | 00061     | Erasable  | Erasable   | Erasable   |  |
 
-Counter registers (according to John Pultorak) for Block 1: begin either at address 30 or 34 octal (with document R-393 being ambiguous about this).
+Counter registers (according to John Pultorak) for Block 1: begin either at address 30 or 34 octal (with document R-393 being ambiguous about this).  (Source: R-393)
 
-| **Address** | **Name**   | **Comment** || (Source: R-393)|
+| **Address** | **Name**   | **Comment** |
 |:------------|:-----------|:------------|
 | 00034     | OVCTR    |  |
 | 00035     | TIME 1   |  |
@@ -260,9 +260,9 @@ Counter registers (according to John Pultorak) for Block 1: begin either at addr
 | 00055     | TRKR Y   |  |
 | 00056     | TRKR R   |  |
 
-Counter registers (according to John Pultorak) Block 2: begin at address 24 (octal).
+Counter registers (according to John Pultorak) Block 2: begin at address 24 (octal). (Source: E-2052)
 
-| **Address** | **Name**   | **Comment** || (Source: E-2052)|
+| **Address** | **Name**   | **Comment** |
 |:------------|:-----------|:------------|
 | 00024     | TIME 2   | Elapsed time. |
 | 00025     | TIME 1   | Elapsed time. |
