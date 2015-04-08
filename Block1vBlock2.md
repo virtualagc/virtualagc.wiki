@@ -200,7 +200,8 @@ Block 1 and Block 2 interpreter languages are identical in syntax, but only part
 Though there is a certain compatibility at the source-code level implied by the table above, at the binary level the interpreter source assembles to different code.  One difference in particular is that when two interpreter opcodes are packed into a single memory word, seven bits for each, the order of the packing is swapped.  These binary differences are generally irrelevant to the coder, since coders never hand-assemble interpreter code.
 
 ## Register Differences ##
-  * Central registers
+
+Central registers:
 
 | **Address** | **Type**    | **Block I**  | **Block II** | **Comment** |
 |:------------|:------------|:-------------|:-------------|:------------|
@@ -235,8 +236,7 @@ Though there is a certain compatibility at the source-code level implied by the 
 | 00060     | Erasable  | Erasable   | Erasable?  | Counter in Block II? |
 | 00061     | Erasable  | Erasable   | Erasable   |  |
 
-  * Counter registers (according to John Pultorak):
-    * Block 1: begin either at address 30 or 34 octal (with document R-393 being ambiguous about this).
+Counter registers (according to John Pultorak) for Block 1: begin either at address 30 or 34 octal (with document R-393 being ambiguous about this).
 
 | **Address** | **Name**   | **Comment** || (Source: R-393)|
 |:------------|:-----------|:------------|
@@ -260,7 +260,7 @@ Though there is a certain compatibility at the source-code level implied by the 
 | 00055     | TRKR Y   |  |
 | 00056     | TRKR R   |  |
 
-  * Block 2: begin at address 24 (octal).
+Counter registers (according to John Pultorak) Block 2: begin at address 24 (octal).
 
 | **Address** | **Name**   | **Comment** || (Source: E-2052)|
 |:------------|:-----------|:------------|
