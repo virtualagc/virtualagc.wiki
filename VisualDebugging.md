@@ -26,4 +26,4 @@ To actually debug the Luminary131 or Colossus249 code you must get a working cop
 If you downloaded a binary distribution and did not compile the AGC sources your self (e.g. Colossus249) then you can use the option --directory=DIR to specify the location of the respective AGC code.
 
 Below is an example of Luminary131 being debugged in the IDE Code::Blocks. Notice that the interrupts are showing up as separate threads in the debugger (with symbolic reference to the source of the interrupt in this case TIMER4). This example also shows the AGC syntax highlighting.
-> ![http://virtualagc.googlecode.com/svn/trunk/doc/images/CodeBlocks.png](http://virtualagc.googlecode.com/svn/trunk/doc/images/CodeBlocks.png)
+> ![screenshot](https://github.com/rburkey2005/virtualagc/wiki/CodeBlocks.png)
