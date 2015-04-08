@@ -201,6 +201,7 @@ Though there is a certain compatibility at the source-code level implied by the 
 
 ## Register Differences ##
   * Central registers
+
 | **Address** | **Type**    | **Block I**  | **Block II** | **Comment** |
 |:------------|:------------|:-------------|:-------------|:------------|
 | 00000     | Flip-flop | A          | A          |  |
