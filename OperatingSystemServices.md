@@ -60,6 +60,7 @@ How to determine DELTAT for your task. This sounds easy and straight forward in 
 _Delta-A = T<sub>setup</sub> + Delta-T - T<sub>variance</sub> + T<sub>interrupt</sub> + T<sub>tasks</sub>  + T<sub>waitlist</sub>_
 
 Where:
+
 |T<sub>setup</sub>    |Time of the TC WAITLIST + 147us + Counter increments|
 |:--------------------|:---------------------------------------------------|
 |T<sub>variance</sub> | The average variation of Timesetup (take about 100 samples)|
