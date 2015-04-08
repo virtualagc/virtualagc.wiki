@@ -10,6 +10,7 @@ Unswitched Eraseable memory with an S-Reg value of 0000-01377 overlaps with Unsw
 ## Memory Map ##
 
 The following memory map shows how the linear virtual address maps to the actual banked memory in the AGC. All numbers are Octal with the exception of the Pseudo Address. The Pseudo Address is given in Hex format. Sometimes a series of bank values is used. For example each Common fixed Bank size is 1K and so listing all banks explicitly would just create a long table. Don't care is marked with an "X".
+
 | **Pseudo Address** | **Memory Type** | **Erase Bank Reg.** | **Fixed Bank Reg.** | **Ext. Bit** | **S-Reg.** |
 |:-------------------|:----------------|:--------------------|:--------------------|:-------------|:-----------|
 | 0x0000-0x02FF | Unswitched Eraseable | X  | XX     | X | 00000-01377 |
