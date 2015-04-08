@@ -1,4 +1,4 @@
-![http://virtualagc.googlecode.com/svn/trunk/Apollo32.png](http://virtualagc.googlecode.com/svn/trunk/Apollo32.png)
+![logo](https://camo.githubusercontent.com/ab6f8de022eff578d52e242387d1f83ed6257ddc/687474703a2f2f7777772e696269626c696f2e6f72672f61706f6c6c6f2f41706f6c6c6f5061746368322e6a7067)
 
 # 1. Orbital Mechanics Introduction #
 The intention of this section is to introduce you to some very basic concepts of orbital mechanics. At the end of this section you should be able to calculate some orbital parameters, understand how to change orbits (i.e. change in velocity to obtain a new orbit) and how to calculate burn times to achieve the new orbit. This will be useful when using the LGC simulation to change orbits. The calculations in this section use basic methods and don't incorporate any irregularities of the orbiting body (.e.g. mascons on the moon).
