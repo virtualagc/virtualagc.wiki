@@ -21,7 +21,7 @@ To work with the AGC/AEA sources and development tools in Code::Blocks one must:
   * Setup a Source Project in Code::Blocks
   * (Optional) Configure the pheriperal devices (e.g. yaDSKY2, yaACA3)
 
-The following sections outline how to configure the toolchain and project specifically for Colossus237
+The following sections outline how to configure the toolchain and project specifically for Colossus237 and the AGC debugger but similar steps need to be made for AEA tools.
 
 ### 1.2.1 (Optional) Configure Syntax Highlighting ###
 Code::Blocks uses Scintilla source editing and so uses the Scintilla methods for enabling syntax highlighting capabilities. To create a real AGC/AEA lexer would require patching the Code::Blocks lexer from Scintella to make it aware of the new lexer capabilities. Since this is not desirable the approach taken here is to reuse and existing lexer and only configure the lexer with a configuration file. The lexer configuration files provided as part of Virtual AGC for AGC/AEA are (ab)using the "Makefile" lexer. These files can be found in virtualagc/Contributed/SyntaxHighlight/CodeBlocks/lexer.
@@ -31,11 +31,12 @@ To install the lexer configuration files just copy the .xml and .sample files fo
 To verify the proper installation start the Code::Blocks IDE and launch the "Editor..." dialog from the Settings menu. In the dialog select the Syntax highlighting section and subsequently select either AGC Assembly or AEA Assembly in the `Syntax highlighting for` field. A correct configuration will show sample code for either AEA or AGC with syntax highlighting. In addition to verifying the installation you can also customize the colors to your liking.
 
 
-### 1.2.2 Configure the AGC Toolchain ###
-To work with the AGC tools one must setup and configure the AGC toolchain. From the Settings menu select the  "Compiler and debugger..." option. This will launch the Compiler and debugger settings dialog.
+### 1.2.2 Configure the AGC Debugger ###
+To work with the AGC tools one must setup and configure the AGC Debugger first. From the Settings menu select the  "Debugger..." option. This will launch the Debugger settings dialog.
 
-In the Global compiler section select the GNU GCC Compiler to be used as the basis for our new compiler definition. Use the Copy button to create the AGC yaYUL Assembler definition. One could try a different compiler definition as a basis but this tutorial assumes you used the GNU GCC. Ensure that no flags are enabled on the Compiler Flags tab before to specify the tools in the Toolchain executables tab.
+In the Debugger settings select the GDB/CDB Debugger to be used as the basis for our new compiler definition. Use the Create Config button to create the AGC Debugger configuration. Next select the newly create configuration and set the executable path to point to the yaAGC binary and set the type to GDB. Only select the "Do *not* run debugee" option.
 
+### 1.2.2 Configure the AGC Compiler ###
 For the Toolchain executables do the following:
   1. Specify the directory of the Virtual AGC binary distribution which contains the bin directory as your Compiler's installation directory. If you get the invalid compiler during a build then probably this directory doesn't point to the correct location.
   1. Set the Compiler and Linker fields (i.e. 4 fields) to yaYUL.exe or yaYUL based on your platform.
