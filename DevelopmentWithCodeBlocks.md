@@ -32,19 +32,21 @@ To verify the proper installation start the Code::Blocks IDE and launch the "Edi
 
 
 ### 1.2.2 Configure the AGC Debugger ###
-To work with the AGC tools one must setup and configure the AGC Debugger first. From the Settings menu select the  "Debugger..." option. This will launch the Debugger settings dialog.
+To work with the AGC tools one must setup and configure the AGC Debugger first. From the Settings menu select the  "Debugger..." option from the settings menu. This will launch the Debugger settings dialog.
 
 In the Debugger settings select the GDB/CDB Debugger to be used as the basis for our new compiler definition. Use the Create Config button to create the AGC Debugger configuration. Next select the newly create configuration and set the executable path to point to the yaAGC binary and set the type to GDB. Only select the "Do *not* run debugee" option.
 
 ### 1.2.2 Configure the AGC Compiler ###
+Next create a new compiler configuration. Select the "Compiler..." option from the settings menu. Pick the GNU GCC Compiler as the basis to copy and create the new AGC yaYUL Compiler configuration.
+Make sure no compiler flags are selected.
+ 
 For the Toolchain executables do the following:
-  1. Specify the directory of the Virtual AGC binary distribution which contains the bin directory as your Compiler's installation directory. If you get the invalid compiler during a build then probably this directory doesn't point to the correct location.
-  1. Set the Compiler and Linker fields (i.e. 4 fields) to yaYUL.exe or yaYUL based on your platform.
-  1. Set the Debugger to yaAGC.exe or yaAGC depending on your platform.
-  1. Leave the resource compiler set to its default value
-  1. Set the specific Make program which you use for your makefiles. If your make tool is not in the search path then add the location of the make utility in the Additional Paths tab. Under MinGW you probably want to specify mingw32-make.exe instead of the default make.
-
-To finalize the AGC Toolchain settings switch to the section Debugger settings and make sure that only the Do **not** run the debugee is checked (and optionally the box Display debugger's log).
+  1. Specify the directory of the Virtual AGC binary distribution as the compiler installation directory.
+  2. Add an additional path to the directory that contains the yaYUL binary.
+  3. Set the Compiler and Linker fields (i.e. 4 fields) to yaYUL.exe or yaYUL based on your platform.
+  4. Set the Debugger to "GDB/CDB debugger: AGC Debugger" .
+  5. Leave the resource compiler set to its default value
+  6. Set the specific Make program which you use for your makefiles. If your make tool is not in the search path then add the location of the make utility in the Additional Paths tab. Under MinGW you probably want to specify mingw32-make.exe instead of the default make.
 
 ### 1.2.3 Configure the AEA Toolchain ###
 Not yet specified because yaAGS and yaLEMAP still need to be converted to handle gdb and gcc parameters.
