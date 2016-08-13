@@ -35,6 +35,9 @@ To work with the AGC tools one must setup and configure the AGC Debugger first. 
 
 In the Debugger settings select the GDB/CDB Debugger to be used as the basis for our new compiler definition. Use the Create Config button to create the AGC Debugger configuration. Next select the newly create configuration and set the executable path to point to the yaAGC binary and set the type to GDB. Only select the "Do *not* run debugee" option.
 
+Now from the Debug menu select the active debugger-> GDB/CDB Debugger: AGC Debugger
+
+
 ### 1.2.2 Configure the AGC Compiler ###
 Next create a new compiler configuration. Select the "Compiler..." option from the settings menu. Pick the GNU GCC Compiler as the basis to copy and create the new AGC yaYUL Compiler configuration.
 Make sure no compiler flags are selected.
