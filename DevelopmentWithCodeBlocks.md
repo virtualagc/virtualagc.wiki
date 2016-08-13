@@ -60,7 +60,7 @@ To add these tools select the Configure Tools option from the Tools menu:
   1. Press the Add button to create a new user tool
   1. Specify the name (e.g. Lunar Module DSKY)
   1. Specify the executable yaDSKY2.exe or yaDSKY2 (use a full-path to the executable)
-  1. Specify the tool options (e.g. --half-size --port=19797)
+  1. Specify the tool options (e.g. --port=19697)
   1. Set the Working directory to the Virtual AGC Resources directory
   1. Set the radio button launching option to tool visible detached
 
