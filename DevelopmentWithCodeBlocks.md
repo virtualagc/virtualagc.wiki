@@ -1,36 +1,34 @@
 ![logo](https://camo.githubusercontent.com/ab6f8de022eff578d52e242387d1f83ed6257ddc/687474703a2f2f7777772e696269626c696f2e6f72672f61706f6c6c6f2f41706f6c6c6f5061746368322e6a7067)
 
-|**NOTICE**: Code::Blocks has a problem showing the program counter in the IDE editor during debugging when the extension of the source files is `*.agc`.To get around this problem for now rename all the .agc files to .s and update the new MAIN.s to include the .s sources. After the rename you must recompile to have the symtab include the new source references.|
-|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-
 # 1. Development with Code::Blocks #
 
-The intent of this section is to guide you through the setup steps for developing and debugging AGC/AEA applications like Colossus,Artemis,Luminary,FP6 or your own application with the integrated develpoment environment Code::Blocks. This IDE (based on wxWidgets) is a cross platform development environment with a graphical debugger.
+The intent of this section is to guide you through the setup steps for developing and debugging AGC/AEA applications like Colossus,Artemis,Luminary,FP6 or your own application with the integrated development environment Code::Blocks. This IDE (based on wxWidgets) is a cross platform development environment with a graphical debugger. These steps have been verified on Linux (Code::Blocks version 13.12) and MacOS X 10.10 (Code::Blocks version 12.11)
 
 ## 1.1 Software Requirements ##
 You need the following software and files to develop and debug AGC/AEA applications:
   * A binary install of Virtual AGC (May 2009 or later)
-  * Code::Blocks 8.02
+  * Code::Blocks (12.11 or later)
   * AGC/AEA lexer files for source highlighting (See SVN Contributed).
 
 This tutorial assumes you have a properly working Virtual AGC setup (i.e. you can run yaAGC and interact with it using the virtual DSKY) and have Code::Blocks installed for your specific platform.
 
 ## 1.2 Configuring Code::Blocks ##
 
-To work with the AGC/AEA sources and development tools in Code:;Blocks one must:
-  * Setup AGC/AEA Syntax Highlighting
-  * Configure the AGC Toolchain for AGC development
-  * Configure the AEA Toolchain for AEA development
-  * Configure the pheriperal devices (e.g. yaDSKY2, yaACA3)
+To work with the AGC/AEA sources and development tools in Code::Blocks one must:
+  * (Optional) Configure AGC/AEA Syntax Highlighting
+  * Configure the AGC/AEA Debugger for development
+  * Configure the AGC/AEA Compiler for development
+  * Setup a Source Project in Code::Blocks
+  * (Optional) Configure the pheriperal devices (e.g. yaDSKY2, yaACA3)
 
-### 1.2.1 Configure Syntax Highlighting ###
-Code::Blocks uses Scintilla source editing and so uses the Scintilla methods for enabling syntax highlighting capabilities. To create a real AGC/AEA lexer would require patching the Code::Blocks lexer from Scintella to make it aware of the new lexer capabilities. Since this is not desireable the approach taken here is to reuse and existing lexer and only configure the lexer with a configuration file. The lexer configuration files provided as part of Virtual AGC for AGC/AEA are using the Makefile lexer. These files can be found in virtualagc/Contributed/SyntaxHighlight/CodeBlocks/lexer.
+The following sections outline how to configure the toolchain and project specifically for Colossus237
 
-To install the lexer configuration files just copy the .xml and .sample files for both the AGC and AEA to the lexer folder of Code::Blocks (e.g. /usr/share/codeblocks/lexer).
+### 1.2.1 (Optional) Configure Syntax Highlighting ###
+Code::Blocks uses Scintilla source editing and so uses the Scintilla methods for enabling syntax highlighting capabilities. To create a real AGC/AEA lexer would require patching the Code::Blocks lexer from Scintella to make it aware of the new lexer capabilities. Since this is not desirable the approach taken here is to reuse and existing lexer and only configure the lexer with a configuration file. The lexer configuration files provided as part of Virtual AGC for AGC/AEA are (ab)using the "Makefile" lexer. These files can be found in virtualagc/Contributed/SyntaxHighlight/CodeBlocks/lexer.
 
-Besides getting syntax highlighting this will enable Comment folding as well as enable source file filtering for AGC/AEA files in file selection dialogs.
+To install the lexer configuration files just copy the .xml and .sample files for both the AGC and AEA to the lexer folder of Code::Blocks (e.g. /usr/share/codeblocks/lexer or on ).
 
-To verify the proper installation start the Code::Blocks IDE and launch the Configure Editor dialog from the Settings menu (i.e. Option Editor...). In the diaglog select the Syntax highlighting section and subsequently select either AGC Assembly or AEA Assembly in the `Syntax highligthing for` field. A correct configuration will show sample code for either AEA or AGC with syntax highlighting. In addtition to verifying the installation you can also customize the colors to your liking.
+To verify the proper installation start the Code::Blocks IDE and launch the "Editor..." dialog from the Settings menu. In the dialog select the Syntax highlighting section and subsequently select either AGC Assembly or AEA Assembly in the `Syntax highlighting for` field. A correct configuration will show sample code for either AEA or AGC with syntax highlighting. In addition to verifying the installation you can also customize the colors to your liking.
 
 
 ### 1.2.2 Configure the AGC Toolchain ###
@@ -131,7 +129,7 @@ Now you are in principal ready to start debugging. If you don't have any breakpo
 
 ## 1.4 Debugging Exercises ##
 
-This section is intended only to show some capabilites of the GDBM/MI console interpreter being used within Code::Blocks.
+This section is intended only to show some capabilities of the GDBM/MI console interpreter being used within Code::Blocks.
 
   * Start Code::Blocks and load the Luminary131 project if you have not already done so
   * Ensure the Luminary131 build is up to date
