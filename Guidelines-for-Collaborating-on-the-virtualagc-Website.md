@@ -20,7 +20,7 @@ However, I haven't _quite_ decided to do so yet, and you are not authorized to c
 
 That doesn't mean that I assert copyright over things like pictures and what-not that people have sent in or that I've gotten from the web or other places, and certainly not to the documents in our document library.  It refers merely to the text on the web-pages and to their structuring.  Other materials which I did not create but have merely reproduced, I have done so under the rationale either that I think they are Public Domain (in jurisdictions where that concept is meaningful, such as the U.S.), or are used in a manner consistent with the copyright principle known as "Fair Use", or else that I believe the contributor has given their assent to the use I'm making of them.
 
-I think that any _new_ page created under this system should only be accepted for inclusion if it already has a Creative Commons CC0 license, and I would recommend rejecting any new pages that do not meet that requirement.
+I think that any _new_ page created under this system should only be accepted for inclusion if it already has a Creative Commons CC0 license, clearly displayed, and I would recommend rejecting any new pages that do not meet that requirement.
 
 # Repository Structure
 
