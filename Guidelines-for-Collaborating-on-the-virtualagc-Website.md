@@ -22,7 +22,7 @@ Thus, in order to work with the website, you would first need to clone the gh-pa
 
 # Storage Structure
 
-I do not know the limits of the storage provided to us by GitHub, but storing large quantities of large documents which archival in nature are not themselves subject to ongoing modification or collaboration seems to be to be an abuse of the system.  My preferences in terms of storage are as follows:
+I do not know the limits of the storage provided to us by GitHub, but storing large quantities of large documents which were frozen in the 1960's or 1970's, and thus are archival in nature, not subject to ongoing modification or collaboration, seems to be to be an abuse of the system.  My preferences in terms of storage are as follows:
 
 * In the gh-pages branch on GitHub:  HTML, images (JPG, PNG, GIF) used by HTML, enlarged images gotten by clicking on thumbnail images.
 * External sites:  archival storage, large PDF documents, page images of software listings, contributed materials concerning related projects not officially a part of virtualagc.
