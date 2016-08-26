@@ -12,6 +12,14 @@ However, as the founder of the project, I have certain ideas about the form the 
 
 At this writing, there happens to be a hopefully-temporary technical problem with ibiblio, in that it is no longer possible to log in and update the old website.  When this problem is fixed, the top-level web-page on the old site will simply redirect to the new site.  Unfortunately, though, until that occurs, the old website appears almost identical to the new one, except slightly more out-of-date, so it is impossible for a casual visitor to know that they are visiting the wrong site.
 
+# Licensing
+
+The web-pages as they were originally created and imported here, are copyrighted by me, Ronald S. Burkey.  Over the course of time, I will probably go in and change them all to a [Creative Commons CC0](https://creativecommons.org/share-your-work/public-domain/cc0/) license, which equates more-or-less to Public Domain in the U.S.  
+
+However, I haven't _quite_ decided to do so yet, and you are not authorized to change the licensing of those existing pages meantime.  You are, however, licensed to make other modifications to the material, retaining my existing copyright.
+
+I think that any _new_ page created under this system should only be accepted for inclusion if it already has a Creative Commons CC0 license, and I would recommend rejecting any new pages that do not meet that requirement.
+
 # Repository Structure
 
 The main branch of the repository contains the AGC source code and the support-code used for dealing with AGC source code, such as the assembler (yaYUL), the CPU simulator (yaAGC), and so on.
