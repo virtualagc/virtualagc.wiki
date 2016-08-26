@@ -46,4 +46,6 @@ I personally would prefer to maintain this way of dealing with the site.  I shou
 
 A little bit of JavaScript that will fail gracefully?  Sure ... as long as it's very little indeed and does not load any libraries from a non-virtualagc site.  (And by that I _don't_ mean that it's okay to use, say jQuery, if you first stick the JavaScript library into gh-page. It isn't. What I mean is that if I can't tell at a glance what your JavaScript is doing, I don't want it.  Big, faceless libraries do _not_ have the property of being transparent in how they operate.)
 
-Otherwise, if you can't abide by this restriction, feel free to clone the site and fancy it up for yourself.  But I personally would hope that such changes wouldn't be committed to our repository.
+For example, there are indeed places in the website as it exists now, where a little extra judicious JavaScript would be an enhancement to maintainability rather than a hindrance.  For example, the header that appears at the top of every page, is a pain to maintain on those rare occasions in which it has to be maintained; if it were drawn using a little JavaScript include-file, It would be hard to argue against.
+
+Otherwise, for the most part, if you can't abide by this restriction, feel free to clone the site and fancy it up for yourself.  But I personally would hope that such changes wouldn't be committed to our repository.
