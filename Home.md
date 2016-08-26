@@ -1,4 +1,8 @@
 ![http://www.ibiblio.org/apollo/ApolloPatch2.jpg](http://www.ibiblio.org/apollo/ApolloPatch2.jpg)
+# Website #
+
+This code repository is associated with [the website](https://rburkey2005.github.io/virtualagc/index.html), formerly [www.ibiblio.org/apollo](http://www.ibiblio.org/apollo), and most of the associated documentation library remains there.
+
 # Virtual AGC and AGS #
 
 The purpose of this project is to provide an emulation of the on-board Apollo guidance computers, along with some ancillary items needed to make the emulation do something interesting. "AGC" stands for Apollo Guidance Computer.  The AGC was the principal on-board computer for NASA's Apollo missions, including all of the lunar landings.  Both the Command Module (CM) and the Lunar Module (LM) had AGCs, so two AGCs were used on most of the Apollo missions, but with differing software.   The computer and its software were developed at MIT's Instrumentation Laboratory, also known as Draper Labs.
