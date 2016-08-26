@@ -8,6 +8,10 @@ The entire contents of the website, exclusive of the archival document/listing s
 
 However, as the founder of the project, I have certain ideas about the form the website should take, and I would like to express those thoughts here.
 
+# Temporary Technical Problem
+
+At this writing, there happens to be a hopefully-temporary technical problem with ibiblio, in that it is no longer possible to log in and update the old website.  When this problem is fixed, the top-level web-page on the old site will simply redirect to the new site.  Unfortunately, though, until that occurs, the old website appears almost identical to the new one, except slightly more out-of-date, so it is impossible for a casual visitor to know that they are visiting the wrong site.
+
 # Storage Structure
 
 TBD
