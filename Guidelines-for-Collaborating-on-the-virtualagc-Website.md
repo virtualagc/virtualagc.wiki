@@ -1,0 +1,17 @@
+# Introduction
+
+The former [Virtual AGC website](http://www.ibiblio.org/apollo) has been partially migrated to [its new, GitHub-hosted location](https://rburkey2005.github.io/virtualagc/index.html) primarily to all collaborative (as opposed to individual) maintenance.  As such, it is an experiment, and could migrate back to ibiblio in the future.
+
+The migration is only partial, because a large part of what ibiblio provides is storage for our large collection of AGC-related documentation and for the page-images the assembly listings of the various versions of the AGC software available to us.  At this writing, that amounts to about 5.5GB, and increases with every new set of AGC source code that becomes available to us.  What is hosted at GitHub is merely the "web" part, the user interface presented to users in a web-browser.
+
+The entire contents of the website, exclusive of the archival document/listing storage mentioned above, is contained in the GitHub repository, and can be collaborated upon just as the AGC software and AGC support software provided by the project can be, by cloning the repository, making pull requests, and so on.
+
+However, as the founder of the project, I have certain ideas about the form the website should take, and I would like to express those thoughts here.
+
+# Storage Structure
+
+TBD
+
+# Programming
+
+TBD
