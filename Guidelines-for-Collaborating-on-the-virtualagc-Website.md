@@ -22,6 +22,10 @@ That doesn't mean that I assert copyright over things like pictures and what-not
 
 I think that any _new_ page created under this system should only be accepted for inclusion if it already has a Creative Commons CC0 license, clearly displayed, and I would recommend rejecting any new pages that do not meet that requirement.
 
+# Other Options #
+
+You could, of course, add material directly to this wiki (by which I mean to create a page on the wiki, and not on this specific wiki page you're reading right now), rather than attempting to add it to the website, and I would encourage you to take this route if it makes any sense to do so.
+
 # Repository Structure
 
 The main branch of the repository contains the AGC source code and the support-code used for dealing with AGC source code, such as the assembler (yaYUL), the CPU simulator (yaAGC), and so on.
