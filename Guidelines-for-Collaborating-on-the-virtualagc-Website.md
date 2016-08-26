@@ -18,10 +18,30 @@ The main branch of the repository contains the AGC source code and the support-c
 
 The gh-pages branch of the repository contains the website materials.
 
+Thus, in order to work with the website, you would first need to clone the gh-pages branch, typically in to a _different_ directory than the main branch, if you are working with both.
+
 # Storage Structure
 
-TBD
+I do not know the limits of the storage provided to us by GitHub, but storing large quantities of large documents which archival in nature are not themselves subject to ongoing modification or collaboration seems to be to be an abuse of the system.  My preferences in terms of storage are as follows:
+
+* In the gh-pages branch on GitHub:  HTML, images (JPG, PNG, GIF) used by HTML, enlarged images gotten by clicking on thumbnail images.
+* External sites:  archival storage, large PDF documents, page images of software listings, contributed materials concerning related projects not officially a part of virtualagc.
+
+In the latter category I include materials such as those found on the ["Physical Implementations" page of the website](https://rburkey2005.github.io/virtualagc/Pultorak.html).  For example, if virtualags has motivated you to design your own physical DSKY and you want to make all your electrical schematics, FPGA designs, and so forth available to us in a huge zipfile ... well, that's great, please do so!  But don't add that to the gh-pages branch in GitHub.  A couple of options are instead:
+
+* Make the availability of the material known to use (say, by emailing us or using the Virtual AGC mailing list), and let us put the material on the ibiblio site; or
+* Add a link to a site of your own choosing which contains the material.  However, I'd point out that once stored at ibiblio is becomes "permanently" available for free, whereas most other choices have a lesser degree of permanence and a higher degree of price.  In other words, once you fail to pay the bills or choose to move to another site, the link you put on our site will no longer work. 
 
 # Programming
 
-TBD
+For most of its lifetime, the Virtual AGC website, on ibiblio, and prior to that on sandroid.org, has been entirely static.  That is, it has consisted of pure HTML, with no JavaScript, and indeed, not even any CSS.  The focus of the website has been _content_ and universal portability, not _superficial appearance_.  You were probably able to tell that by looking, without even being told.
+
+Over time, a certain amount of JavaScript has appeared, but only a minimal amount, which either should work everywhere, or else fail gracefully if JavaScript is unavailable for some reason.  (Is that even a thing any more?)  I can summarize that the situation in just a couple of words:
+
+* There is enough JavaScript, just a few lines, to create the Google search bars at the top of every page.
+* There is some JavaScript on the [change log](https://rburkey2005.github.io/virtualagc/changes.html) to enable optional hiding of very old change messages from prior years, to avoid page clutter.
+* There are _no_ external JavaScript files loaded, no jQuery, no model-controller-view nonsense, etc.
+
+I personally would prefer to maintain this way of dealing with the site.  I shouldn't have to learn an entire framework that somebody else has foisted on me just to maintain a website, and you shouldn't have to learn one I've foisted on you.  For a collaboration, simpler is better, even if it isn't as aesthetically pleasing.
+
+Feel free to clone the site and fancy it up for yourself.  But I personally would hope that those changes wouldn't be committed to our repository.
