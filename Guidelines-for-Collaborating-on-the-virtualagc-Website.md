@@ -30,7 +30,7 @@ I do not know the limits of the storage provided to us by GitHub, but storing la
 In the latter category I include materials such as those found on the ["Physical Implementations" page of the website](https://rburkey2005.github.io/virtualagc/Pultorak.html).  For example, if virtualags has motivated you to design your own physical DSKY and you want to make all your electrical schematics, FPGA designs, and so forth available to us in a huge zipfile ... well, that's great, please do so!  But don't add that huge zipfile to the gh-pages branch in GitHub.  Instead, you have a couple of options:
 
 * Make the availability of the material known to us (say, by emailing us or using the Virtual AGC mailing list), and let us put the material on the ibiblio site; or
-* Add a link to a site of your own choosing which contains the material.  However, I'd point out that once stored at ibiblio is becomes "permanently" available for free, whereas most other choices have a lesser degree of permanence and a higher degree of price.  In other words, once you fail to pay the bills or choose to move to another site, the link you put on our site will no longer work. 
+* Add a link to a site of your own choosing which contains the material.  However, I'd point out that once stored at ibiblio it becomes "permanently" available for free, whereas most other choices have a lesser degree of permanence and a higher degree of price.  In other words, once you fail to pay the bills or choose to move to another site, the link you put on our site will no longer work. 
 
 # Programming
 
