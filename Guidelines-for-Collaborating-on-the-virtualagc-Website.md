@@ -44,6 +44,6 @@ Over time, a certain amount of JavaScript has appeared, but only a minimal amoun
 
 I personally would prefer to maintain this way of dealing with the site.  I shouldn't have to learn an entire framework that somebody else has foisted on me just to maintain a website, and you shouldn't have to learn one I've foisted on you.  For a collaboration, simpler is better, even if it isn't as aesthetically pleasing.
 
-A little bit of JavaScript that will fail gracefully?  Sure ... as long as it's very little indeed and does not load any libraries from a non-virtualagc site.  (And by that I _don't_ mean that it's okay to use, say jQuery, if you first stick the JavaScript library into gh-page.  What I mean is that if I can't tell at a glance what your JavaScript is doing, I don't want it.  Big, faceless libraries do _not_ have the property of being transparent in how they operate.)
+A little bit of JavaScript that will fail gracefully?  Sure ... as long as it's very little indeed and does not load any libraries from a non-virtualagc site.  (And by that I _don't_ mean that it's okay to use, say jQuery, if you first stick the JavaScript library into gh-page. It isn't. What I mean is that if I can't tell at a glance what your JavaScript is doing, I don't want it.  Big, faceless libraries do _not_ have the property of being transparent in how they operate.)
 
 Otherwise, if you can't abide by this restriction, feel free to clone the site and fancy it up for yourself.  But I personally would hope that such changes wouldn't be committed to our repository.
