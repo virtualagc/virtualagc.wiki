@@ -18,7 +18,7 @@ The main branch of the repository contains the AGC source code and the support-c
 
 The gh-pages branch of the repository contains the website materials.
 
-Thus, in order to work with the website, you would first need to clone the gh-pages branch, typically in to a _different_ directory than the main branch, if you are working with both.
+Thus, in order to work with the website, you would first need to clone the gh-pages branch, typically into a _different_ directory than the main branch, if you are working with both.  For example, on my computer, I've cloned the main branch into git/virtualagc/ in my home directory, and I've cloned the gh-branch into git/virtualagc-website/.  Of course, those choices are up to you.
 
 # Storage Structure
 
