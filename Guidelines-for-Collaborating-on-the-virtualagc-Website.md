@@ -24,7 +24,7 @@ I think that any _new_ page created under this system should only be accepted fo
 
 # Other Options #
 
-You could, of course, add material directly to this wiki (by which I mean to create a page on the wiki, and not on this specific wiki page you're reading right now), rather than attempting to add it to the website, and I would encourage you to take this route if it makes any sense to do so.
+You could, of course, add material directly to the wiki, rather than attempting to add it to the website, and I would encourage you to take this route if it makes any sense to do so.  It is easier and more-convenient.  (By which I mean you could create a new page on the wiki or edit an existing one, but not, of course, to add unrelated material to this specific wiki page you're reading right now!)
 
 # Repository Structure
 
@@ -41,7 +41,7 @@ I do not know the limits of the storage provided to us by GitHub, but storing la
 * In the gh-pages branch on GitHub:  HTML, images (JPG, PNG, GIF) used by HTML, enlarged images gotten by clicking on thumbnail images.
 * External sites:  archival storage, large PDF documents, page images of software listings, contributed materials concerning related projects not officially a part of virtualagc.
 
-In the latter category I include materials such as those found on the ["Physical Implementations" page of the website](https://rburkey2005.github.io/virtualagc/Pultorak.html).  For example, if virtualags has motivated you to design your own physical DSKY and you want to make all your electrical schematics, FPGA designs, and so forth available to us in a huge zipfile ... well, that's great, please do so!  But don't add that huge zipfile to the gh-pages branch in GitHub.  Instead, you have a couple of options:
+In the latter category I include materials such as those found on the ["Physical Implementations" page of the website](https://rburkey2005.github.io/virtualagc/Pultorak.html).  For example, if the Virtual AGC project has motivated you to design your own physical DSKY and you want to make all your electrical schematics, FPGA designs, and so forth available to us in a huge zipfile ... well, that's great, please do so!  But don't add that huge zipfile to the gh-pages branch in GitHub.  Instead, you have a couple of options:
 
 * Make the availability of the material known to us (say, by emailing us or using the Virtual AGC mailing list), and let us put the material on the ibiblio site; or
 * Add a link to a site of your own choosing which contains the material.  However, I'd point out that once stored at ibiblio it becomes "permanently" available for free, whereas most other choices have a lesser degree of permanence and a higher degree of price.  In other words, once you fail to pay the bills or choose to move to another site, the link you put on our site will no longer work. 
