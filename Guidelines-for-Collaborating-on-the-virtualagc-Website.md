@@ -50,16 +50,14 @@ In the latter category I include materials such as those found on the ["Physical
 
 For most of its lifetime, the Virtual AGC website, on ibiblio, and prior to that on sandroid.org, has been entirely static.  That is, it has consisted of pure HTML, with no JavaScript, and indeed, not even any CSS.  The focus of the website has been _content_ and universal portability, not _superficial appearance_.  You were probably able to tell that by looking, without even being told.
 
-Over time, a certain amount of JavaScript has appeared, but only a minimal amount, which either should work everywhere, or else fail gracefully if JavaScript is unavailable for some reason.  (Is that even a thing any more?)  I can summarize the existing situation in just a couple of words:
+Over time, a certain amount of JavaScript has appeared, but only a minimal amount, which I can summarize the existing situation in just a couple of words:
 
-* There is enough JavaScript, just a few lines, to create the Google search bars at the top of every page.
+* There is a file called Header.js, used to create the menu banners and Google search bars at the top of every page.
 * There is some JavaScript on the [change log](https://rburkey2005.github.io/virtualagc/changes.html) to enable optional hiding of very old change messages from prior years, to avoid page clutter.
-* There are _no_ external JavaScript files loaded, no jQuery, no model-controller-view nonsense, etc.
+* There are _no_ giant JavaScript libraries or frameworks loaded, no jQuery, no model-controller-view nonsense, etc.
 
 I personally would prefer to maintain this way of dealing with the site.  I shouldn't have to learn an entire framework that somebody else has foisted on me just to maintain a website, and you shouldn't have to learn one I've foisted on you.  For a collaboration, simpler is better, even if it isn't as aesthetically pleasing.
 
-A little bit of JavaScript that will fail gracefully?  Sure ... as long as it's very little indeed and does not load any libraries from a non-virtualagc site.  (And by that I _don't_ mean that it's okay to use, say jQuery, if you first stick the JavaScript library into gh-page. It isn't. What I mean is that if I can't tell at a glance what your JavaScript is doing, I don't want it.  Big, faceless libraries do _not_ have the property of being transparent in how they operate.)
-
-But there are indeed places in the website as it exists now, where a little extra judicious JavaScript would be an enhancement to maintainability rather than a hindrance.  For example, the header that appears at the top of every page, is a pain to maintain on those rare occasions (every few years) when it has to be changed; if it were drawn using a little JavaScript include-file, and those changes could be made in a single file, it would be hard to argue against.
+A little bit of JavaScript?  Sure ... as long as it's very little indeed and does not load any libraries from a non-virtualagc site.  (And by that I _don't_ mean that it's okay to use, say jQuery, if you first stick the JavaScript library into gh-page. It isn't. What I mean is that if I can't tell at a glance what your JavaScript is doing, I don't want it.  Big, faceless libraries do _not_ have the property of being transparent in how they operate.)
 
 But in the main, changes which cannot be maintained without learning the characteristics of some library or framework are not welcome.  If you can't abide by this restriction, by all means feel free to clone the site and fancy it up for yourself, and make your own website from it.  But I personally would hope that such changes wouldn't be committed to our repository.
