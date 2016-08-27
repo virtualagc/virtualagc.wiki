@@ -99,8 +99,9 @@ not only shows you which files passed or failed the test, but indicates the offs
 The the 'checklink' utility can check hyperlinks for validity.  I use it in the following form:
 
     checklink -r -b -q \
-        -X ".*[.]agc[.]html" \
-        -X ".*[.]aea[.]html" \
+        --exclude ".*amazon[.]com.*" \
+        --exclude-docs ".*[.]agc[.]html" \
+        --exclude-docs ".*[.]aea[.]html" \
         index.html &>~/Desktop/checklink.log
     less checklink.log
 
