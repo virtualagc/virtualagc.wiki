@@ -1,16 +1,12 @@
 # Introduction
 
-The former [Virtual AGC website](http://www.ibiblio.org/apollo) has been partially migrated to [its new, GitHub-hosted location](https://rburkey2005.github.io/virtualagc/index.html) primarily to aid collaborative (as opposed to individual) maintenance.  As such, it is an experiment, and could migrate back to ibiblio in the future.
+The former [Virtual AGC website](http://www.ibiblio.org/apollo) has been partially migrated, or at least mirrored, to [its new, GitHub-hosted location](https://rburkey2005.github.io/virtualagc/index.html) primarily to aid collaborative (as opposed to individual) maintenance.  As such, it is rather experimental, and may or may not take over from ibiblio as the official website in the future.
 
-The migration is only partial, because a large part of what ibiblio provides is storage for our large collection of AGC-related documentation and for the page-images the assembly listings of the various versions of the AGC software available to us.  At this writing, that amounts to about 5.5GB, and increases with every new set of AGC source code that becomes available to us.  What is hosted at GitHub is merely the "web" part, the user interface presented to users in a web-browser.
+The migration will only ever be partial, because a large part of what ibiblio provides is storage for our large collection of AGC-related documentation and for the page-images the assembly listings of the various versions of the AGC software available to us.  At this writing, that amounts to about 5.5GB, and increases with every new set of AGC source code that becomes available to us.  What is hosted at GitHub is merely the "web" part, the user interface presented to users in a web-browser.
 
 The entire contents of the website, exclusive of the archival document/listing storage mentioned above, is contained in the GitHub repository, and can be collaborated upon just as the AGC software and AGC support software provided by the project can be, by cloning the repository, making pull requests, and so on.
 
 However, as the founder of the project, I have certain ideas about the form the website should take, and I would like to express those thoughts here.
-
-# Temporary Technical Problem
-
-At this writing, there happens to be a hopefully-temporary technical problem with ibiblio, in that it is no longer possible to log in and update the old website.  When this problem is fixed, the top-level web-page on the old site will simply redirect to the new site.  Unfortunately, though, until that occurs, the old website appears almost identical to the new one, except slightly more out-of-date, so it is impossible for a casual visitor to know that they are visiting the wrong site.
 
 # Licensing
 
@@ -36,7 +32,7 @@ Thus, in order to work with the website, you would first need to clone the gh-pa
 
 # Storage Structure
 
-I do not know the limits of the storage provided to us by GitHub, but storing large quantities of large documents which were frozen in the 1960's or 1970's, and thus are archival in nature, not subject to ongoing modification or collaboration, seems to be to be an abuse of the system.  My preferences in terms of storage are as follows:
+I'm told that GitHub wants to limit repository sizes to <1GB, but even if our total requirements were under this limit, I think that storing large quantities of large documents which were frozen in the 1960's or 1970's, and thus are archival in nature, not subject to ongoing modification or collaboration, on a site like GitHub seems to be to be an abuse of the system.  My preferences in terms of storage are as follows:
 
 * In the gh-pages branch on GitHub:  HTML, images (JPG, PNG, GIF) used by HTML, enlarged images gotten by clicking on thumbnail images.
 * External sites:  archival storage, large PDF documents, page images of software listings, contributed materials concerning related projects not officially a part of virtualagc.
@@ -61,3 +57,49 @@ I personally would prefer to maintain this way of dealing with the site.  I shou
 A little bit of JavaScript?  Sure ... as long as it's very little indeed and does not load any libraries from a non-virtualagc site.  (And by that I _don't_ mean that it's okay to use, say jQuery, if you first stick the JavaScript library into gh-page. It isn't. What I mean is that if I can't tell at a glance what your JavaScript is doing, I don't want it.  Big, faceless libraries do _not_ have the property of being transparent in how they operate.)
 
 But in the main, changes which cannot be maintained without learning the characteristics of some library or framework are not welcome.  If you can't abide by this restriction, by all means feel free to clone the site and fancy it up for yourself, and make your own website from it.  But I personally would hope that such changes wouldn't be committed to our repository.
+
+Yes, I'm a grumpy old-timer.  It's sad, I know!
+
+# Validation of Changes
+
+With a website, it's incredibly easy to have a website that works fine on your local machine, but then immediately fails once moved to the web-server.  For example, there could be missing files, which exist in local local git repo, but you forgot to do a "git add" for them, so they never get pushed to github.  There are a number of other problems of that kind that occur routinely.
+
+We don't want problems of this kind (i.e., a broken website) to get push to public exposure.  One thing helps is if you attempt to validate your changes before pushing them to the upstream repository.  Some things to check for:
+
+* Valid UTF-8.  (Our pages use charset="UTF-8".)
+* All hyperlinks valid.
+* Syntax-check all *.html files.
+* Syntax-check all *.js files and javascript embedded in the html.
+* Syntax-check all *.css files and css embedded in the html.
+* (But even this doesn't cover special case like invalid html or css created by the javascript!)
+
+Even though I've written enough of a Virtual AGC website to choke a medium-sized horse, I am not a web-developer, and don't know all of the tools that are available for accomplishing the above.  Since I work almost entirely on Linux, that's my perspective, and I'll discuss what little I know about it.
+
+Before doing a "git commit -a ; git push", you'll always want to do the following to make sure any files you've added are included:
+
+    git add *
+
+though perhaps it might be good to get rid of any backup files created by editor programs before doing that.
+
+In terms of checking the UTF-8, the common 'iconv' utility can be used.  Running the following from the command line,
+
+    for f in *.html *.js
+    do
+        echo $f
+        if ! iconv -f UTF-8 $f -o /dev/null
+        then
+            echo fail
+        else
+            echo success
+        fi
+    done
+
+not only shows you which files passed or failed the test, but indicates the offsets into the files at which failures occurred.
+
+The the 'checklink' utility can check hyperlinks for validity.  I use it in the following form:
+
+    checklink -r -b -q \
+        -X ".*[.]agc[.]html" \
+        -X ".*[.]aea[.]html" \
+        index.html &>~/Desktop/checklink.log
+    less checklink.log
