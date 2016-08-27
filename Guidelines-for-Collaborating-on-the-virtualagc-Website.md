@@ -62,9 +62,9 @@ Yes, I'm a grumpy old-timer.  It's sad, I know!
 
 # Validation of Changes
 
-With a website, it's incredibly easy to have a website that works fine on your local machine, but then immediately fails once moved to the web-server.  For example, there could be missing files, which exist in local local git repo, but you forgot to do a "git add" for them, so they never get pushed to github.  There are a number of other problems of that kind that occur routinely.
+With a website, it's incredibly easy to have a website that works fine on your local machine, but then immediately fails once moved to the web-server.  For example, there could be missing files, which exist in local local git repo, but which you forgot to do a "git add" for, so they never get pushed to github.  There are a number of other problems of that kind that occur routinely.
 
-We don't want problems of this kind (i.e., a broken website) to get push to public exposure.  One thing helps is if you attempt to validate your changes before pushing them to the upstream repository.  Some things to check for:
+We don't want problems of this kind (i.e., a broken website) to get pushed into our repository or into public view.  One thing that helps is if you attempt to validate your changes before pushing them to the upstream repository.  Some things to check for:
 
 * Valid UTF-8.  (Our pages use charset="UTF-8".)
 * All hyperlinks valid.
