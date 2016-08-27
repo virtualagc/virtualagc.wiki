@@ -44,7 +44,7 @@ In the latter category I include materials such as those found on the ["Physical
 
 # Programming
 
-For most of its lifetime, the Virtual AGC website, on ibiblio, and prior to that on sandroid.org, has been entirely static.  That is, it has consisted of pure HTML, with no JavaScript, and indeed, not even any CSS.  The focus of the website has been _content_ and universal portability, not _superficial appearance_.  You were probably able to tell that by looking, without even being told.
+For most of its lifetime, the Virtual AGC website, on ibiblio.org, and prior to that on sandroid.org, has been entirely static.  That is, it has consisted of pure HTML, with no JavaScript, and indeed, not even any CSS.  The focus of the website has been _content_ and universal portability, not _superficial appearance_.  You were probably able to tell that by looking, without even being told.
 
 Over time, a certain amount of JavaScript has appeared, but only a minimal amount, which I can summarize the existing situation in just a couple of words:
 
@@ -103,3 +103,5 @@ The the 'checklink' utility can check hyperlinks for validity.  I use it in the 
         -X ".*[.]aea[.]html" \
         index.html &>~/Desktop/checklink.log
     less checklink.log
+
+As far as "lint" checking of the html, javascript, and css, I believe there are web-based services that can assist with that, though I am not knowledgeable enough to make any recommendations.
