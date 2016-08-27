@@ -1,7 +1,7 @@
 ![http://www.ibiblio.org/apollo/ApolloPatch2.jpg](http://www.ibiblio.org/apollo/ApolloPatch2.jpg)
 # Website #
 
-This code repository is associated with [the virtualagc website](https://rburkey2005.github.io/virtualagc/index.html), formerly [www.ibiblio.org/apollo](http://www.ibiblio.org/apollo), and most of the associated documentation library remains there.
+This code repository is associated with [the virtualagc website] (http://www.ibiblio.org/apollo), which is also currently using [the website associated with this repository] (https://rburkey2005.github.io/virtualagc/index.html) as a staging ground for updates to the main website.  (Hence the two websites are roughly identical in content.)
 
 # Virtual AGC and AGS #
 
