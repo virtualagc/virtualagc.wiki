@@ -60,6 +60,18 @@ But in the main, changes which cannot be maintained without learning the charact
 
 Yes, I'm a grumpy old-timer.  It's sad, I know!
 
+# Google Search Bar
+
+As mentioned in the preceding section, the javascript for the Google search bar is placed in the file Header.js.  At this writing, the search bar is configured to search merely www.ibiblio.org/apollo (which is appropriate as long as the content is duplicated at both sites), but could be made to search any combination of URLs, such as www.ibiblio.org/apollo + rburkey2005.github.io/virtualagc (which is appropriate if the web page is no longer duplicated at ibiblio), or those sites + other appropriate Apollo sites.
+
+To create the search-bar javascript, you have to do this:
+
+1. In Chrome, log into a Google account.
+2. Browse to https://cse.google.com.
+3. Choose the free plan w/ads, or (if you're willing to pay for it) a plan without ads.
+4. Choose the sites that are supposed to be searched.
+5. Replace the corresponding javascript in Header.js with the javascript you will be given.
+
 # Validation of Changes
 
 With a website, it's incredibly easy to have a website that works fine on your local machine, but then immediately fails once moved to the web-server.  For example, there could be missing files, which exist in local local git repo, but which you forgot to do a "git add" for, so they never get pushed to github.  There are a number of other problems of that kind that occur routinely.
