@@ -3,6 +3,7 @@
 # 1. Development with Code::Blocks #
 
 The intent of this section is to guide you through the setup steps for developing and debugging AGC/AEA applications like Colossus,Artemis,Luminary,FP6 or your own application with the integrated development environment Code::Blocks. This IDE (based on wxWidgets) is a cross platform development environment with a graphical debugger. These steps have been verified on Linux (Code::Blocks version 13.12) and MacOS X 10.10 (Code::Blocks version 12.11)
+> Note: readline (version 6.3-5) may corrupt the values in the watches window. To solve this build yaAGC with NOREADLINE=yes.
 
 ## 1.1 Software Requirements ##
 You need the following software and files to develop and debug AGC/AEA applications:
