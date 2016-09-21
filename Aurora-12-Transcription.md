@@ -35,6 +35,9 @@ Outside of the general formatting concerns, here is what you should keep in mind
 
 When in doubt about how to handle a situation, just ask us on the issue, or look at how it was done for other listings. They are all available [here](http://www.ibiblio.org/apollo/ScansForConversion/).
 
+## 5. Open a Pull Request
+Once you're happy with your work, open a pull request back to us, and reference the issue it corresponds to. We'll give your changes a quick review and merge them in... and give you another task, if you're willing to stick with it!
+
 # Formatting
 ## Reformatting
 Before getting into specifics, it is worth pointing out that yaYUL, our assembler, is now capable of reformatting code. To get yourself going with it, do the following in your clone of the repository:
