@@ -1,0 +1,19 @@
+# Overview
+With many thanks to Don Eyles (for providing the listing) and the Internet Archive (for performing the scanning), we are currently in the process of transcribing the Lunar Module System Test program **AURORA Revision 12**. Transcribing listings like this one is a big task, so please read on if you're interested in helping us out!
+
+# How to Contribute
+
+## The GitHub Way
+
+# Formatting
+
+A source-code file is an ASCII (text) file, consisting of a series of lines.
+Blank lines are ignored.
+The character '#' is used to begin comments. Everything on a source line following the '#' symbol is discarded. (In the original YUL, the source code was on punch cards, with one line of code per card. I believe that the entire card was a comment if a certain non-blank character appeared in column 1. I'm not certain how comments at the end of a line of source code were recognized; they were either column-dependent, or else the parser simply gave up after all valid fields had been parsed. In any case, yaYUL does not support any of the original YUL's specific commenting methods.)
+If the character '$' is encountered in column 1 of a line, then the line contains the name of a source file which is to be inserted at that point. For example, if "$INTERRUPT_LEAD_INS.agc" is encountered in column 1, then yaYUL will process all of the file INTERRUPT_LEAD_INS.agc before proceeding to process the remainder of the original source file. (The original YUL had no such source-code directive, since it did not process "files".)
+Programmer-defined names (such as program labels and constants being defined) begin in column 1. They are 8 characters or less in size, and may contain any character except '#', and may not begin with the character '$'. (For example, "-1/(D)+A" would be a legal constant name or program label.)
+A typical arrangement of items on a line of assembly-code would be this: optional program label, followed by an AGC opcode or interpreter instruction, followed by an operand for the opcode, followed by an optional comment. In some cases, additional option fields may appear between the operand and the comment. All fields are separated by whitespace, except that no space needs to precede the '#' delimiter for a comment.  Stylistically, my preference is for the opcode or interpreter instruction to begin at the second tab stop, the operand (if any) at the third tab stop, options to the operand are separated by spaces, and the comment (if any) to begin at the fifth tab stop, assuming that tab stops are 8 characters apart.
+In some cases, a line may have no program label but may have a field such as "-1", "+1", "+110", etc., preceding the opcode. These notations appear to serve merely as comments, and are simply ignored by yaYUL. These notations cannot begin in column 1, or else they would be taken for program labels.  Stylistically, I prefer that these notations begin at the first tab stop.
+There is two column-based dependences, which must be observed:  
+The assembly language operator or pseudo-op, or the first interpreter command on a line, must begin at the 17th column, and will not be recognized as a an operator, pseudo-op, or command otherwise.  Tab stops are assumed by the assembler to advance by multiples of 8 columns, so the 17th column is the one after 16 non-tab characters, or two tab characters, or any of the usual combinations of non-tab characters and tab characters you would expect.
+Sometimes, a '-' character appears in the 16th column, i.e., the character preceding the assembly-language operator if there is one.  The is a directive to logically-complement the output binary at that location, and is not recognized at any other column position.
