@@ -68,12 +68,12 @@ Comments on their own line should start in column 1. Comments on the same line a
 ## Include page numbers at page breaks
 Include in your transcription the beginning of each page. An example from Luminary 099:
 ```ApolloGuidanceComputer
-SETTIME5        CAF     MS100
-                TS      TIME5
+SETTIME5                CAF             MS100
+                        TS              TIME5
 ## Page 1413
-                TCF     RESUME
-                EBANK=  AOSQ
-IDLERADR        2CADR   DAPIDLER
+                        TCF             RESUME
+                        EBANK=          AOSQ
+IDLERADR                2CADR           DAPIDLER
 ```
 
 ## Labels start at column 1
@@ -84,8 +84,15 @@ In some cases, a line may have no program label but may have a field such as "-1
 ## Instructions/pseudo-ops start at column 17
 AKA two indentation levels in. If preceded by a "-", the "-" should go in column 17.
 
-## Instruction arguments start at column 25
-AKA three indentation levels in. Options to these operands (+1, etc.) can be added add the next indentation level with spaces separating them.
+## Instruction arguments start at column 33
+AKA four indentation levels in. 
+
+## Instruction operand options (+1, B-2, etc.) start at column 49
+AKA six indentation levels in. Multiple options are separated by spaces.
+```ApolloGuidanceComputer
+S40.136         2DEC            .4671           B-9     # .4671 M NEWTONS (DPS)
+```
+## Comments start at column 57
 
 ## Annotations
 A *#**#* comment can be inserted to denote comments written by us humans, rather than by listing itself. We use it for the page breaks, as seen above, and various other discussions about the code.
