@@ -70,7 +70,7 @@ Include in your transcription the beginning of each page. An example from Lumina
 ```ApolloGuidanceComputer
 SETTIME5        CAF     MS100
                 TS      TIME5
-# Page 1413
+## Page 1413
                 TCF     RESUME
                 EBANK=  AOSQ
 IDLERADR        2CADR   DAPIDLER
