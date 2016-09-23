@@ -100,5 +100,5 @@ A *#**#* comment can be inserted to denote comments written by us humans, rather
 
 For Aurora, we also intend to use this feature to capture the notes written onto the listing by the DAP Group developers. If you find an instruction crossed out, with stuff scribbled next to it, make a note of it and copy it all down with a *#**#* comment.
 
-# I want to help, but I hate GitHub
+# I want to help, but I don't want to go through GitHub
 We'll still gladly accept your help! Just email us as described in the "Getting an Assignment" section and we can handle things that way.
