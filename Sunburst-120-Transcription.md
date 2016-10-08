@@ -56,7 +56,7 @@ Swapping out DAPIDLER_PROGRAM for whatever you're working on, of course. yaYUL p
 With all that said, here's what it actually does:
 
 ## Indent using 8 spaces
-We're trying to standardize on a single indentation for Aurora, and 8 space indents is what was chosen. Set your editor for 8 spaces, and please try to avoid tabs!
+We're trying to standardize on a single indentation for new listings, and 8 space indents is what was chosen. Set your editor for 8 spaces, and please try to avoid tabs!
 
 ## Comments begin with *#*
 The character '#' is used to begin comments. This wasn't the case for the original YUL, so you'll need to add it at the front of every comment. 
