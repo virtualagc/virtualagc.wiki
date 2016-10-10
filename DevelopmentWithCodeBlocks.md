@@ -104,6 +104,14 @@ Now the appropriate sources are part of your project and can be opened in the ed
 
 ### 1.3.4 Project Properties ###
 
+To properly display AGC or AEA source code, tab-stops will have to be set to 8, rather than the default 4:
+  1. In the Projects pane Right click on the Luminary131 project
+  2. Select the Properties option from the Popup Menu
+  3. Select the EditorConfig tab.
+  4. Click "Activate for Project" if not already checked.
+  5. Set tab width and indent width to 8.
+  6. Set the end-of-line marker to LF.
+
 To allow the IDE to compile and debug the code some of the Project Properties must be changed:
   1. In the Projects pane Right click on the Luminary131 project
   2. Select the Properties option from the Popup Menu
