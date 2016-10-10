@@ -24,9 +24,9 @@ To work with the AGC/AEA sources and development tools in Code::Blocks one must:
 The following sections outline how to configure the toolchain and project specifically for Luminary131 and the AGC debugger but similar steps need to be made for AEA tools.
 
 ### 1.2.1 (Optional) Configure Syntax Highlighting ###
-Code::Blocks uses Scintilla source editing and so uses the Scintilla methods for enabling syntax highlighting capabilities. To create a real AGC/AEA lexer would require patching the Code::Blocks lexer from Scintella to make it aware of the new lexer capabilities. Since this is not desirable the approach taken here is to reuse and existing lexer and only configure the lexer with a configuration file. The lexer configuration files provided as part of Virtual AGC for AGC/AEA are (ab)using the "Makefile" lexer. These files can be found in virtualagc/Contributed/SyntaxHighlight/CodeBlocks/lexer.
+Code::Blocks uses Scintilla source editing and so uses the Scintilla methods for enabling syntax highlighting capabilities. To create a real AGC/AEA lexer would require patching the Code::Blocks lexer from Scintella to make it aware of the new lexer capabilities. Since this is not desirable the approach taken here is to reuse and existing lexer and only configure the lexer with a configuration file. The lexer configuration files provided as part of Virtual AGC for AGC/AEA are (ab)using the "Makefile" lexer. These files can be found in virtualagc/Contributed/SyntaxHighlight/CodeBlocks/lexers.
 
-To install the lexer configuration files just copy the .xml and .sample files for both the AGC and AEA to the lexer folder of Code::Blocks (e.g. /usr/share/codeblocks/lexer or on ).
+To install the lexer configuration files just copy the .xml and .sample files for both the AGC and AEA to the lexer folder of Code::Blocks (e.g. /usr/share/codeblocks/lexers or on ).
 
 To verify the proper installation start the Code::Blocks IDE and launch the "Editor..." dialog from the Settings menu. In the dialog select the Syntax highlighting section and subsequently select either AGC Assembly or AEA Assembly in the `Syntax highlighting for` field. A correct configuration will show sample code for either AEA or AGC with syntax highlighting. In addition to verifying the installation you can also customize the colors to your liking.
 
