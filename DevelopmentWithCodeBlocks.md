@@ -131,10 +131,10 @@ Next you must set the proper make commands:
   1. Right click on the Project icon in the treeview and select "Build options..."
   2. select the "default" target and then the "Make" Commands tab
   3. Set the following for the 4 fields:
-        Build project/target: $make $target
-        Compile Single file: $make
-        Clean project/target: $make clean
-        Ask if rebuild: $make -q
+       *  Build project/target: $make $target
+       *  Compile Single file: $make
+       *  Clean project/target: $make clean
+       *  Ask if rebuild: $make -q
 
 Once these steps are completed you should be able to build and clean the target files. To try use the Ctrl-F9 or select from the Build menu the option Build. You should get two warnings when building Luminary131. Check the Build Messages to see these warnings and double click to jump to the specific location in the assembly source file where the warning occurred. If you get an error you might want to remove the diff command from the default target in the Makefile
 
