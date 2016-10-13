@@ -113,7 +113,7 @@ And with that, we get the final output of Octopus, ready for Tesseract!
 ![](http://i.imgur.com/JhidK8r.png)
 
 ## Cleaning Up Images
-Octopus "just works" as-is on the majority of the Sunburst images. However, some need manual cleaning up. Most simply need to have some straggler lines edited out to make sure they don't through off the words they go through. There are some instances, though, where enough of a line makes it through to through off the column determination described above:
+Octopus "just works" as-is on the majority of the Sunburst images. However, some need manual cleaning up. Most simply need to have some straggler lines edited out to make sure they don't through off the words they go through. There are some instances, though, where enough of a line makes it through to throw off the column determination described above:
 
 ![](http://i.imgur.com/1RynN2t.png)
 
