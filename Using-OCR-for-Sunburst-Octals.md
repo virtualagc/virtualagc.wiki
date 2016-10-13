@@ -29,6 +29,8 @@ mstewart@archturus:~/ocr$ for i in $(seq 1173 1292); do python ~/virtualagc/Tool
 ```
 
 ## How Octopus Works
+(Disclaimer: I know very little about image processing, so this is almost certainly not the best way to do this. If you know of a better way, I'd love to hear it!)
+
 Octopus uses basic OpenCV features to isolate and crop down to the octals in each image. To demonstrate, we'll look at all the intermediate steps of processing page 1180. The raw page looks like this:
 
 ![](http://www.ibiblio.org/apollo/ScansForConversion/Sunburst120/Sunburst120-1180.jpg)
