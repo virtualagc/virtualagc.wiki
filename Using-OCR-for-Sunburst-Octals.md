@@ -231,4 +231,83 @@ Writing unicharset to file output_unicharset
 mstewart@archturus:~/ocr/training$
 ``` 
 
-Next, we create a file defining the properties of the font used. The possible properties are italic, bold, fixed, serif, fraktur.
+Next, we create a file defining the properties of the font used. The possible properties are italic, bold, fixed, serif, fraktur. Our character quality is too poor for most of these to matter, but it's certainly still fixed, width. Create the file **font_properties** and give it the following contents to tell it "burst" is fixed-width:
+
+```
+burst 0 0 1 0 0
+```
+
+Now, it's time to perform the meat of the character training. The two commands used to do this are **mftraining** and **cntraining**. 
+
+```
+mstewart@archturus:~/ocr/training$ mftraining -F font_properties -U output_unicharset -O octal.unicharset octal.burst.exp0.tr
+Warning: No shape table file present: shapetable
+Reading octal.burst.exp0.tr ...
+Flat shape table summary: Number of shapes = 8 max unichars = 1 number with multiple unichars = 0
+Warning: no protos/configs for Joined in CreateIntTemplates()
+Warning: no protos/configs for |Broken|0|1 in CreateIntTemplates()
+Done!
+
+mstewart@archturus:~/ocr/training$ cntraining octal.burst.exp0.tr
+Reading octal.burst.exp0.tr ...
+Clustering ...
+
+Writing normproto ...
+mstewart@archturus:~/ocr/training$
+```
+
+The last data we need to provide is dictionary information. We'll make use of two of the possible dictionary: a set of "dictionary words" (which will just be all possible 5-digit words, and both possible parity bits), and a "frequency list" that lists the most frequent word values. I've included both of these files in [the Tools/ocr](https://github.com/rburkey2005/virtualagc/tree/master/Tools/ocr) folder in the repository. We simply need to convert them to DAWG format:
+
+```
+mstewart@archturus:~/ocr/training$ wordlist2dawg ~/virtualagc/Tools/ocr/words_list octal.words-dawg octal.unicharset
+Loading unicharset from 'octal.unicharset'
+Reading word list from '/home/mstewart/virtualagc/Tools/ocr/words_list'
+Reducing Trie to SquishedDawg
+Writing squished DAWG to 'octal.words-dawg'
+
+mstewart@archturus:~/ocr/training$ wordlist2dawg ~/virtualagc/Tools/ocr/frequent_words_list octal.freq-dawg octal.unicharset
+Loading unicharset from 'octal.unicharset'
+Reading word list from '/home/mstewart/virtualagc/Tools/ocr/frequent_words_list'
+Reducing Trie to SquishedDawg
+Writing squished DAWG to 'octal.freq-dawg'
+```
+
+And that's it! The final step is to rename a few files to have the `octal.` prefix, and bundle it all up.
+
+```
+mstewart@archturus:~/ocr/training$ mv shapetable octal.shapetable
+mstewart@archturus:~/ocr/training$ mv normproto octal.normproto
+mstewart@archturus:~/ocr/training$ mv inttemp octal.inttemp
+mstewart@archturus:~/ocr/training$ mv pffmtable octal.pffmtable
+mstewart@archturus:~/ocr/training$ combine_tessdata octal.
+Combining tessdata files
+TessdataManager combined tesseract data files.
+Offset for type  0 (octal.config                ) is -1
+Offset for type  1 (octal.unicharset            ) is 140
+Offset for type  2 (octal.unicharambigs         ) is -1
+Offset for type  3 (octal.inttemp               ) is 749
+Offset for type  4 (octal.pffmtable             ) is 130514
+Offset for type  5 (octal.normproto             ) is 130610
+Offset for type  6 (octal.punc-dawg             ) is -1
+Offset for type  7 (octal.word-dawg             ) is -1
+Offset for type  8 (octal.number-dawg           ) is -1
+Offset for type  9 (octal.freq-dawg             ) is 131752
+Offset for type 10 (octal.fixed-length-dawgs    ) is -1
+Offset for type 11 (octal.cube-unicharset       ) is -1
+Offset for type 12 (octal.cube-word-dawg        ) is -1
+Offset for type 13 (octal.shapetable            ) is 133298
+Offset for type 14 (octal.bigram-dawg           ) is -1
+Offset for type 15 (octal.unambig-dawg          ) is -1
+Offset for type 16 (octal.params-model          ) is -1
+Output octal.traineddata created successfully.
+mstewart@archturus:~/ocr/training$
+```
+
+We've got a fully defined language file now! It can be installed by copying it into the tessdata folder.
+
+```
+mstewart@archturus:~/ocr/training$ sudo cp octal.traineddata /usr/share/tessdata
+```
+
+## Creating a Better Training Set
+TBD
