@@ -231,10 +231,12 @@ Writing unicharset to file output_unicharset
 mstewart@archturus:~/ocr/training$
 ``` 
 
-Next, we create a file defining the properties of the font used. The possible properties are italic, bold, fixed, serif, fraktur. Our character quality is too poor for most of these to matter, but it's certainly still fixed, width. Create the file **font_properties** and give it the following contents to tell it "burst" is fixed-width:
+Next, we create a file defining the properties of the font used. The possible properties are italic, bold, fixed, serif, fraktur. Our character quality is too poor for most of these to matter, except for fixed-ness. Unfortunately, though, setting fixed-width seems to cause crashes for me. 
+
+Create the file **font_properties** and give it the following contents to tell it "burst" is nothing special (or set the middle 0 to a 1 if you want to try to get fixed-width to work):
 
 ```
-burst 0 0 1 0 0
+burst 0 0 0 0 0
 ```
 
 Now, it's time to perform the meat of the character training. The two commands used to do this are **mftraining** and **cntraining**. 
