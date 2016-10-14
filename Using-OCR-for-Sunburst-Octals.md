@@ -122,4 +122,113 @@ Octopus "just works" as-is on the majority of the Sunburst images. However, some
 In such cases, Octopus needs to be lightly modified and re-run on the original image. The way I did it was to drop the exclusion zone to the left of the octal columns from 100px to 40px, and then just manually edited out any metadata that made it through (along with the lines that caused the problem!).
 
 # OCR with Tesseract
-Coming soon...
+Tesseract does a somewhat okay job out of the box. But compared to what it's been taught to recongize, the images we're feeding into it are, plainly speaking, total crap. Here's some representative digits from what we've cobbled together above:
+
+![](http://i.imgur.com/gCCprC1.png)
+
+You can't really blame it for getting those wrong. However, there's a couple observations we can make.
+
+1. The badness is fairly uniform, and only rarely are characters worse than those above.
+2. More importantly, these are all still easily readable and visually still quite unique.
+
+These two qualities, and the fact that Tesseract is trainable, mean we can tell it to forget everything it knows about reading English, and teach it how to read Sunburst octals. So, let's start teaching!
+
+Most information presented here is taken from [the official training documentation for Tesseract](https://github.com/tesseract-ocr/tesseract/wiki/TrainingTesseract).
+
+## Bootstrapping
+### Preparing the Box File
+The easiest way to train Tesseract is to do so iteratively. Basically, you start with a small set of training data, and take it all the way through the training process. You then use the new language created by through that process to produce a bunch more training data. This can be repeated indefinitely, with increasingly accurate results (though past a certain point you get diminishing returns).
+
+Unfortunately, that means we get stuck using the stock English language to create our first training set. There is one thing we can do to help this situation -- we can create a character whitelist to use in conjunction with English OCR so at least it only selects octal digits. I've provided such a whitelist [in the Tools/ocr directory of the repository](https://github.com/rburkey2005/virtualagc/blob/master/Tools/ocr/octals). Its contents are pretty simple:
+
+`tessedit_char_whitelist 01234567`
+
+To make use of this whitelist, you must place it in your tessdata directory. For me, that's /usr/share/tessdata.
+
+```bash
+mstewart@archturus:~/virtualagc/Tools/ocr$ sudo cp octals /usr/share/tessdata/
+```
+
+That's all we can really do, so it's time to generate a box file for the page we'll be training on. For starters, let's make a sandbox in which we'll do the training.
+
+```bash
+mstewart@archturus:~/virtualagc/Tools/ocr$ cd ~/ocr
+mstewart@archturus:~/ocr$ mkdir training
+```
+
+Next, we need to create a properly named multi-page TIFF containing all of the pages we'll be training with. This is going to be painful, so it's best to just stick with a single page at this point. Let's just use the very first page of the octals.
+
+```bash
+mstewart@archturus:~/ocr$ cp prepared/1165.tif training/octal.burst.exp0.tif
+```
+
+The basic format for the name of this file, and others like it that we'll be making, is `<language>.<font>.exp<training set number>.tif`. It's best that Tesseract not think about what we're doing here like any other language, so we're making up a new language called "Octal" that people from the AGC Nebula speak. The particular issues with forms of the characters is bound to be unique to Sunburst's printer, so we'll just call the font "burst". Lastly, since "burst" is the only font we're training with, we only ever need a single training set (with multiple pages all being combined into the same TIFF), so for our purposes the third position will always be exp0.
+
+Now, we're ready to create a box file. Box files correspond one-to-one to TIFFs in the training set. They contain, for every character in the TIFF, a bounding box for each character detected, the character in that bounding box, and the page number that character is on, one per line. This is a lot of data, and luckily Tesseract can generate one for us. It'll probably get most of the characters wrong, but most of the other stuff will be correct.
+
+```bash
+mstewart@archturus:~/ocr$ cd training
+mstewart@archturus:~/ocr/training$ tesseract octal.burst.exp0.tif octal.burst.exp0 -psm 6 batch.nochop makebox octals
+Tesseract Open Source OCR Engine v3.04.01 with Leptonica
+Page 1
+mstewart@archturus:~/ocr/training$
+```
+Breaking this down, we're using the TIFF file we created to make a box file with the prefix octal.burst.exp0. The whitelist we prepared earlier is applied by simply appending "octals" to the command. And, most importantly, we set the page segmentation method to 6. This tells Tesseract to consider the image as a single uniform block of text. **Whenever you invoke the "tesseract" program, no matter what you're having it do, ALWAYS pass in `-psm 6`.** If you don't, the performance is significantly decreased.
+
+### Correcting the Box File
+Next, we need to correct everything Tesseract got wrong in the box file. The digits are in order in the box file, so it's possible to just edit it directly if you really want to. But it's much, much easier to use a box file editor. I used [jTessBoxEditor](http://vietocr.sourceforge.net/training.html). To use jTessBoxEditor, open it up and switch to the **Box Editor** tab. Click **Open File** and select the TIFF you trained on -- it'll automatically pull in the box file of the same name.
+
+![](http://i.imgur.com/yanwv9e.png)
+
+Next, you need to go through every single character and fix whatever it got wrong. Luckily restricting it to the octal set got it to do a reasonably well job. I've highlighted the first error in the above image.
+
+Before you get going, it's a good idea to check the number of characters detected. For a full page of octals, the number should be **1536**. If you get more than that, or if the final parity bit is in an odd location, then Tesseract split one of the bounding boxes into two characters. Search around until you find it, and then select both and click the "Merge" button. The easiest way to find a split box is to click on parity bits, looking for the place where they move from even positions to odd positions.
+
+The fastest way I've found to check every digit is to highlight the first row in the **Box Coordinates** pane, and then pressing the down arrow to advance to the next character, watching the **Character** box at the top for differences from whatever is currently highlighted.
+
+Once you're satisfied that every single character is correct, hit the **Save** button to overwrite the old box file. The hard part is now over!
+
+### Performing the Training
+It's finally time to actually perform the training. The first step is to run Tesseract in training mode. Don't forget the `-psm 6`!
+
+```bash
+mstewart@archturus:~/ocr/training$ tesseract octal.burst.exp0.tif octal.burst.exp0 -psm 6 box.train
+Tesseract Open Source OCR Engine v3.04.01 with Leptonica
+Page 1
+row xheight=16.1539, but median xheight = 19.25
+row xheight=16.1539, but median xheight = 19.25
+row xheight=15, but median xheight = 19.25
+APPLY_BOXES:
+   Boxes read from boxfile:    1536
+   Found 1536 good blobs.
+Generated training data for 512 words
+
+mstewart@archturus:~/ocr/training$
+```
+
+It's a bit concerned about the size of some of the characters, but it's not a big deal. What's important is that it found and accepted all 1536 characters in the image.
+
+Next, we need to create a basic unicharset file, which tells Tesseract the list of possible characters in our language. This is automatically determined from the contents of the box files.
+
+```bash
+mstewart@archturus:~/ocr/training$ unicharset_extractor octal.burst.exp0.box
+Extracting unicharset from octal.burst.exp0.box
+Wrote unicharset file ./unicharset.
+
+mstewart@archturus:~/ocr/training$ set_unicharset_properties -U unicharset -O output_unicharset --script_dir=.
+Loaded unicharset of size 11 from file unicharset
+Setting unichar properties
+Warning: properties incomplete for index 3 = 0
+Warning: properties incomplete for index 4 = 4
+Warning: properties incomplete for index 5 = 3
+Warning: properties incomplete for index 6 = 5
+Warning: properties incomplete for index 7 = 1
+Warning: properties incomplete for index 8 = 6
+Warning: properties incomplete for index 9 = 2
+Warning: properties incomplete for index 10 = 7
+Writing unicharset to file output_unicharset
+
+mstewart@archturus:~/ocr/training$
+``` 
+
+Next, we create a file defining the properties of the font used. The possible properties are italic, bold, fixed, serif, fraktur.
