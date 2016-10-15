@@ -1,7 +1,5 @@
 ![http://www.ibiblio.org/apollo/ApolloPatch2.jpg](http://www.ibiblio.org/apollo/ApolloPatch2.jpg)
 
-[<img src="https://rburkey2005.github.io/virtualagc/small-wikiSearchButton.png">](https://rburkey2005.github.io/virtualagc/wikiSearch.html)
-
 # Website #
 
 This code repository is associated with [the virtualagc website] (http://www.ibiblio.org/apollo), which is also currently using [the website associated with this repository] (https://rburkey2005.github.io/virtualagc/index.html) as a staging ground for updates to the main website.  (Hence the two websites are roughly identical in content.)
