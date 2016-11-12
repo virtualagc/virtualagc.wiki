@@ -36,7 +36,7 @@ To work with the AGC tools one must setup and configure the AGC Debugger first. 
 
 In the Debugger settings select the GDB/CDB Debugger to be used as the basis for our new compiler definition. Use the Create Config button to create the AGC Debugger configuration. Next select the newly create configuration and set the executable path to point to the yaAGC binary and set the type to GDB. Only select the "Do *not* run debugee" option.
 
-Now from the Debug menu select the active debugger-> GDB/CDB Debugger: AGC Debugger
+Now from the Debug menu select the active debugger-> GDB/CDB Debugger: AGC Debugger.  In the Arguments box, make sure that --inhibit-alarms is one of the command-line switches used, and add it if not.  This disables the simulated "night watchman" (watchdog timer) circuit in the simulation, which might otherwise reboot the simulated AGC whilst you are debugging it.  (On the other hand, note that if you have software from 9/2016 or prior, this functionality wasn't present, so the --inhibit-alarms switch is neither supported nor usable.)
 
 
 ### 1.2.2 Configure the AGC Compiler ###
