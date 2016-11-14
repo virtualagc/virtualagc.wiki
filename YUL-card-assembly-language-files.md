@@ -53,7 +53,11 @@ yaYUL can also _convert_ a .agc file to a .yul file:
 
 > `yaYUL --to-yul=N,LOG` _INPUT_.agc >_OUTPUT_.yul
 
-In this usage, _N_ is the starting card-sequence number, which yaYUL more-or-less increments with every card, and _LOG_ (must be in quotes if it contains spaces) is the name of the "log section" for that P cards, of which yaYUL inserts precisely one, near the beginning of the output file.
+Or vice-versa:
+
+> `yaYUL --format` _INPUT_.yul >_OUTPUT_.agc
+
+In the former usage, _N_ is the starting card-sequence number, which yaYUL more-or-less increments with every card, and _LOG_ (must be in quotes if it contains spaces) is the name of the "log section" for that P cards, of which yaYUL inserts precisely one, near the beginning of the output file.
 
 However, not all features supported by .yul files are supported by .agc files, or vice-versa, so there are some tradeoffs involved in this process.
 
