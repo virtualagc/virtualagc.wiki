@@ -10,7 +10,7 @@ That is the topic of this wiki page.
 
 # YUL-card File Format
 
-The punch-card format accepted by YUL is as follows.  The card can nominally hold 80 characters, numbered 1-80 though for some reason certain types of comment cards seem to be able hold 120 characters.  The cards are strictly interpreted in terms of what appears in fixed columns:
+The punch-card format accepted by YUL is as follows.  The card can nominally hold 80 characters, numbered 1-80, though for some reason certain types of comment cards seem to be able hold 120 characters.  The cards are strictly interpreted in terms of what appears in fixed columns:
 
 * Column 1:  The card type is determined by the character appearing in column 1.  There are a number of card types, and the following may not be a complete list:
 ** blank:  A regular source-code card, with program label, operator, operand, and comment, as described earlier.
