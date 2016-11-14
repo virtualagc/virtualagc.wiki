@@ -69,7 +69,7 @@ The native yaYUL .agc format supports several features not supported natively by
 * Include-files, in which assembly-language files can "include" other assembly-language files.
 * HTML insertions, used for producing decorations when syntax-highlighted HTML is product by the "yaYUL --html" command.
 
-Since yaYUL supports or partially supports several of these features in .yul files, .yul files may need a little processing before being fed into YUL itself.  Specifically, all lines in .yul files beginning with one of the following character combinations aligned at column 1 need to be discarded for YUL
+Since yaYUL supports or partially supports several of these features in .yul files, .yul files may need a little processing before being fed into YUL itself.  Specifically, all lines in .yul files beginning with one of the following character combinations aligned at column 1 need to be discarded for YUL:
 
 * "##"
 * "#>"
@@ -77,7 +77,7 @@ Since yaYUL supports or partially supports several of these features in .yul fil
 
 The "##" lines are either ##-style comments or ###-style HTML inclusions, and appear in the .yul files identically to the way that appear in .agc files.
 
-There is an alternate kind of HTML inclusion supported in .agc files, namely "<html>" style inclusions, and yaYUL does not support these in .yul files at all.  However, they have long been deprecated, and are not actually used in any current .agc files anyway.
+There is an alternate kind of HTML inclusion supported in .agc files, namely "\<html>" style inclusions, and yaYUL does not support these in .yul files at all.  However, they have long been deprecated, and are not actually used in any current .agc files anyway.
 
 The "#>" lines are ##-style comments that do _not_ begin at column 1, and are intended to align with the comments in regular lines of source code.  Regardless of which column (other than column 1) a ##-style comment begins in a .agc file, in a .yul file, the comment always begins at column 41 of the corresponding "#>" card.  But note that this only applies to ##-style comments preceded on the line entirely by blanks.  There is no provision at all in .yul files for ##-style comments that follow regular assembly-language source code on a line, even though .agc files support this case just fine.  Conversion like "yaYUL --to-yul" supports this case by creating a "#>" card _followed by_ a source-code card having no comment at all.
 
