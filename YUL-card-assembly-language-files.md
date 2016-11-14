@@ -31,4 +31,40 @@ The punch-card format accepted by YUL is as follows.  The card can nominally hol
 * Columns 25-40: the assembly-language operand, packed 2nd interpretive instruction, etc.
 * Columns 41-80: the program comment (_not_ prefixed by a '#' character).
 
+# Usage with yaYUL
 
+As I said, yaYUL traditionally accepts only .agc files as input, but can also (as of recent versions anyway) interchangeably accept YUL-card files.  It distinguishes between these by the file extension, with ".yul" indicating a YUL-card file, and anything else (though nominally ".agc") indicating a .agc file.
+
+yaYUL can also _convert_ a .agc file to a .yul file:
+
+> `yaYUL --to-yul=_N_,_LOG_` _INPUT_.agc >_OUTPUT_.yul
+
+In this usage, _N_ is the starting card-sequence number, which yaYUL more-or-less increments with every card, and _LOG_ (must be in quotes if it contains spaces) is the name of the "log section" for that P cards, of which yaYUL inserts precisely one, near the beginning of the output file.
+
+However, not all features supported by .yul files are supported by .agc files, or vice-versa, so there are some tradeoffs involved in this process.
+
+## Features Supported by Native yaYUL Format (.agc) but not by YUL-Card Format (.yul)
+
+The native yaYUL .agc format supports several features not supported natively by YUL.  These features are:
+
+* A special kind of program comment, the ##-style, which is distinguished from the regular #-style comments in that the #-style is used for the comments originally placed into the AGC software by the actual Apollo developers, whereas the ##-style is used for comments added instead by "modern" (Virtual AGC project) developers.
+* Include-files, in which assembly-language files can "include" other assembly-language files.
+* HTML insertions, used for producing decorations when syntax-highlighted HTML is product by the "yaYUL --html" command.
+
+Since yaYUL supports or partially supports several of these features in .yul files, .yul files may need a little processing before being fed into YUL itself.  Specifically, all lines in .yul files beginning with one of the following character combinations aligned at column 1 need to be discarded for YUL
+
+* "##"
+* "#>"
+* "$"
+
+The "##" lines are either ##-style comments or ###-style HTML inclusions, and appear in the .yul files identically to the way that appear in .agc files.
+
+There is an alternate kind of HTML inclusion supported in .agc files, namely "<html>" style inclusions, and yaYUL does not support these in .yul files at all.  However, they have long been deprecated, and are not actually used in any current .agc files anyway.
+
+The "#>" lines are ##-style comments that do _not_ begin at column 1, and are intended to align with the comments in regular lines of source code.  Regardless of which column (other than column 1) a ##-style comment begins in a .agc file, in a .yul file, the comment always begins at column 41 of the corresponding "#>" card.  But note that this only applies to ##-style comments preceded on the line entirely by blanks.  There is no provision at all in .yul files for ##-style comments that follow regular assembly-language source code on a line, even though .agc files support this case just fine.  Conversion like "yaYUL --to-yul" supports this case by creating a "#>" card _followed by_ a source-code card having no comment at all.
+
+Finally, the "$" lines appear identically in .agc and .yul files. The represent source-code inclusion files.  Either a .agc or .yul file may include either .agc or .yul files.
+
+## Features Supported by YUL-Card Format (.yul) but not Natively by yaYUL Format (.agc)
+
+## Consequences and Tradeoffs
