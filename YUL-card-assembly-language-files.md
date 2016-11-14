@@ -37,7 +37,7 @@ As I said, yaYUL traditionally accepts only .agc files as input, but can also (a
 
 yaYUL can also _convert_ a .agc file to a .yul file:
 
-> `yaYUL --to-yul=_N_,_LOG_` _INPUT_.agc >_OUTPUT_.yul
+> `yaYUL --to-yul=N,LOG` _INPUT_.agc >_OUTPUT_.yul
 
 In this usage, _N_ is the starting card-sequence number, which yaYUL more-or-less increments with every card, and _LOG_ (must be in quotes if it contains spaces) is the name of the "log section" for that P cards, of which yaYUL inserts precisely one, near the beginning of the output file.
 
@@ -67,4 +67,18 @@ Finally, the "$" lines appear identically in .agc and .yul files. The represent 
 
 ## Features Supported by YUL-Card Format (.yul) but not Natively by yaYUL Format (.agc)
 
+The card sequence-number field and the spacing field in .yul files are simply discarded by yaYUL, and do not affect the assembly or outputs in any way.
+
+All card types other than blank (regular source code), R (full-line comments), or A (half-line comments) are just treated as blank lines by yaYUL.
+
 ## Consequences and Tradeoffs
+
+In assembling .agc or .yul files ("yaYUL"), converting .yul to .agc ("yaYUL --format"), or in converting from .agc to .yul ("yaYUL --to-yul"), you can expect octals to be preserved precisely and general program appearance to be quite similar.
+
+But you should not expect that features not common to the two formats will be preserved:
+
+* Log-section name
+* Card sequence numbers
+* ##-style comments at the end of source-code lines
+* True blank lines vs blank full-line comments
+* etc.
