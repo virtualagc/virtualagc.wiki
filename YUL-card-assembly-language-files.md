@@ -12,24 +12,38 @@ That is the topic of this wiki page.
 
 The punch-card format accepted by YUL is as follows.  The card can nominally hold 80 characters, numbered 1-80, though for some reason certain types of comment cards seem to be able hold 120 characters.  The cards are strictly interpreted in terms of what appears in fixed columns:
 
-* Column 1:  The card type is determined by the character appearing in column 1.  There are a number of card types, and the following may not be a complete list:
-** blank:  A regular source-code card, with program label, operator, operand, and comment, as described earlier.
-** R:  Full-line program comment.  The comment begins at column 9 and may extend to column 120.
-** P:  Page name.  By "page", I mean the name that's printed at the top of every page printed out in an assembly-listing.  It is the same for all of the pages in a single "log section", and thus is generally the name of the log section.  Again, this name starts at column 9.
-** A:  Half-line program comment.  This is a comment which, when printed, is intended to align with the comments printed out in source-code lines.  In other words, it is like a source-code line in which the program label, operator, and operand are all blank, but the comments is not.  The comment begins at column 41.
+* Column 1:  The card type is determined by the character appearing in column 1.  There are a number of card types, and the following may not be a complete list.
+
+    blank:  A regular source-code card, with program label, operator, operand, and comment, as described earlier.
+
+    R:  Full-line program comment.  The comment begins at column 9 and may extend to column 120.
+
+    P:  Page name.  By "page", I mean the name that's printed at the top of every page printed out in an assembly-listing.  It is the same for all of the pages in a single "log section", and thus is generally the name of the log section.  Again, this name starts at column 9.
+
+    A:  Half-line program comment.  This is a comment which, when printed, is intended to align with the comments printed out in source-code lines.  In other words, it is like a source-code line in which the program label, operator, and operand are all blank, but the comments is not.  The comment begins at column 41.
 * Columns 2-7:  The card sequence number.  These need not be strictly sequential (i.e., there could be missing numbers), but are intended to be in increasing order for a set of cards that go together.  Though 6 columns are provided for this, the card numbers seem to normally be 4-digit, zero-padded numbers, left aligned.  In other words, the field normally has two blank spaces at the end.  Additional digits can be put into those normally-blank spaces, however, and I guess you can think of those as fractional numbers.  In other words, if you have a sequence of cards 0043, 0044, 0045, then perhaps you might stick a card in between 0043 and 0044, and number it 00435 (43.5).
 * Column 8: Spacing. Basically indicates the number of line feeds following the line:
-** blank:  The normal case, a single line-feed.
-** 2:  Two line-feeds; i.e., an extra blank line is printed out after the current line.
-** 4:  Four line-feeds.
-** 8:  A page feed.
+
+    blank:  The normal case, a single line-feed.
+
+    2:  Two line-feeds; i.e., an extra blank line is printed out after the current line.
+
+    4:  Four line-feeds.
+
+    8:  A page feed.
 * For the normal source-code lines (i.e., blank in column 1), the remaining fields on the card are defined as follows:
-** Columns 9-16:  the line-label.  I.e., the variable name, name of the function, etc.  A unique symbolic name for the current memory location.
-* Column 17: blank
-* Columns 18-23: the assembly-language operator, pseudo-op, interpretive instruction, etc.
-* Column 24: blank
-* Columns 25-40: the assembly-language operand, packed 2nd interpretive instruction, etc.
-* Columns 41-80: the program comment (_not_ prefixed by a '#' character).
+
+    Columns 9-16:  the line-label.  I.e., the variable name, name of the function, etc.  A unique symbolic name for the current memory location.
+
+    Column 17: blank
+
+    Columns 18-23: the assembly-language operator, pseudo-op, interpretive instruction, etc.
+
+    Column 24: blank
+
+    Columns 25-40: the assembly-language operand, packed 2nd interpretive instruction, etc.
+
+    Columns 41-80: the program comment (_not_ prefixed by a '#' character).
 
 # Usage with yaYUL
 
