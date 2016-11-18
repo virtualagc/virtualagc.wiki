@@ -231,12 +231,12 @@ Writing unicharset to file output_unicharset
 mstewart@archturus:~/ocr/training$
 ``` 
 
-Next, we create a file defining the properties of the font used. The possible properties are italic, bold, fixed, serif, fraktur. Our character quality is too poor for most of these to matter, except for fixed-ness. Unfortunately, though, setting fixed-width seems to cause crashes for me. 
+Next, we create a file defining the properties of the font used. The possible properties are italic, bold, fixed, serif, fraktur. Our character quality is too poor for most of these to matter, except for fixed-ness.
 
-Create the file **font_properties** and give it the following contents to tell it "burst" is nothing special (or set the middle 0 to a 1 if you want to try to get fixed-width to work):
+Create the file **font_properties** and give it the following contents to tell it "burst" is fixed-width:
 
 ```
-burst 0 0 0 0 0
+burst 0 0 1 0 0
 ```
 
 Now, it's time to perform the meat of the character training. The two commands used to do this are **mftraining** and **cntraining**. 
@@ -349,4 +349,49 @@ Page 1
 It's still not perfect, but there's a marked improvement over the untrained results. There are lingering 1<->7, 3<->0, and probably other errors in it. Those can be further reduced with a bigger better training set.
 
 ## Creating a Better Training Set
-TBD
+Once a bank has been proofed, the process becomes much easier, as it becomes possible to start training tesseract directly off of the binsource file. To get going, create a new folder to be used for the second round of training.
+```
+mstewart@archturus:~/ocr$ mkdir round2
+mstewart@archturus:~/ocr$ 
+```
+
+Tesseract thinks in multi-paged tiffs, so use ImageMagick to combine all of the tiffs of the proofed pages into one file:
+```
+mstewart@archturus:~/ocr$ convert prepared/{1165..1168}.tif round2/octal2.burst.exp0.tif
+```
+
+Next, generate a box file from the tiff. This time around, since you've already created a language file, you can use it to get slightly better box results.
+```
+mstewart@archturus:~/ocr$ cd round2
+mstewart@archturus:~/ocr/round2$ tesseract octal2.burst.exp0.tif octal2.burst.exp0 -psm 6 -l octal batch.nochop makebox
+Tesseract Open Source OCR Engine v3.04.01 with Leptonica
+Page 1
+Page 2
+Page 3
+Page 4
+mstewart@archturus:~/ocr/round2$
+```
+
+Now, rather than manually correcting the boxfile, we can automatically do so using the script **correct_box_from_binsource.py** in virtualagc/Tools/ocr. The script is fairly stupid. It expects input in the form:
+`python correct_box_from_binsource.py <box_file> <binsource_file> <page1> <page2> <page3> ...
+
+So, to correct the four pages making up the first bank we've proofed:
+```
+mstewart@archturus:~/ocr/round2$ python correct_box_from_binsource.py octal2.burst.exp0.box ~/virtualagc/Sunburst120/Sunburst120.binsource {1165..1168}
+Found 1536 digits for page 1165
+Replaced 1536 characters for page 1165
+Found 1536 digits for page 1166
+Replaced 1536 characters for page 1166
+Found 1536 digits for page 1167
+Replaced 1536 characters for page 1167
+Found 1536 digits for page 1168
+Replaced 1428 characters for page 1168
+Success! Saving changes to octal2.burst.exp0.box.
+mstewart@archturus:~/ocr/round2$
+```
+
+And that's all there is to it! It may crash if the boxfile has more boxes than the binsource has characters; usually this means one of the bounding boxes has been split in two, or junk has received a box, or something similar. If this happens, open the box file in jTessBoxEditor and track down the problem bounding box, merging and/or deleting as necessary, then rerun the correction script. 
+
+Once it succeeds, I highly recommend giving every page a glance over in jTessBoxEditor, just to make sure all of the characters found their way into the right place. I typically just look at the last couple of words; if all of their digits are correct, it's highly likely that the rest of the page is correct too.
+
+Once the box file is corrected, you can proceed as normal from "Performing the Training" above.
