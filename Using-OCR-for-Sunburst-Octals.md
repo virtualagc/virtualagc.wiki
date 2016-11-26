@@ -143,7 +143,7 @@ Unfortunately, that means we get stuck using the stock English language to creat
 
 `tessedit_char_whitelist 01234567`
 
-To make use of this whitelist, you must place it in your tessdata directory. For me, that's /usr/share/tessdata. (While for me, a _different_ "me", it's in /usr/share/tesseract-ocr/tessdata.)
+To make use of this whitelist, you must place it in your tessdata directory. For me, that's /usr/share/tessdata. (While for me, a _different_ "me", it's in /usr/share/tesseract-ocr/tessdata.  However, for me, tesseract wasn't actually able to find the file in that directory anyway, and I ended up copying it directly into the training/ directory discussed a few lines below.)
 
 ```bash
 mstewart@archturus:~/virtualagc/Tools/ocr$ sudo cp octals /usr/share/tessdata/
