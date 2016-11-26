@@ -122,7 +122,7 @@ Octopus "just works" as-is on the majority of the Sunburst images. However, some
 In such cases, Octopus needs to be lightly modified and re-run on the original image. The way I did it was to drop the exclusion zone to the left of the octal columns from 100px to 40px, and then just manually edited out any metadata that made it through (along with the lines that caused the problem!).
 
 # OCR with Tesseract
-Tesseract does a somewhat okay job out of the box. But compared to what it's been taught to recongize, the images we're feeding into it are, plainly speaking, total crap. Here's some representative digits from what we've cobbled together above:
+Tesseract does a somewhat okay job out of the box. But compared to what it's been taught to recognize, the images we're feeding into it are, plainly speaking, total crap. Here's some representative digits from what we've cobbled together above:
 
 ![](http://i.imgur.com/gCCprC1.png)
 
@@ -143,7 +143,7 @@ Unfortunately, that means we get stuck using the stock English language to creat
 
 `tessedit_char_whitelist 01234567`
 
-To make use of this whitelist, you must place it in your tessdata directory. For me, that's /usr/share/tessdata.
+To make use of this whitelist, you must place it in your tessdata directory. For me, that's /usr/share/tessdata. (While for me, a _different_ "me", it's in /usr/share/tesseract-ocr/tessdata.)
 
 ```bash
 mstewart@archturus:~/virtualagc/Tools/ocr$ sudo cp octals /usr/share/tessdata/
