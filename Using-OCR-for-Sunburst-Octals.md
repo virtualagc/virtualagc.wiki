@@ -3,6 +3,10 @@ This page details the methods I used to perform OCR on the Sunburst 120 octal li
 
 The tools used in this process are Python, [OpenCV](http://opencv.org/), [Tesseract](https://github.com/tesseract-ocr/tesseract/wiki), and [jTessBoxEditor](http://vietocr.sourceforge.net/training.html).
 
+Incidentally, if using Linux, do not be fooled by the fact that Tesseract may appear in the software repository for your Linux distribution.  In my case for example (namely Linux Mint 17.2), while Tesseract was in the repository, Tesseract's training tools (needed eventually below) were not, and I was forced to uninstall the repo version of Tesseract and rebuild it from source instead, which fortunately is not difficult.  the version in the Linux repository was also very far behind the times (3.02 vs 4.00 from source).
+
+I also had unpleasant experiences with the latest version of jTessBoxEditor, which was 1.7 at the time, in that it would read some of my image files and not others, so I had to resort to using an earlier version (1.6.x) just to load my files.  Your mileage may vary, of course.
+
 # Image Preparation
 Before feeding images into Tesseract, they must be taken from the beautiful high-quality images to black-on-white digits, ideally just the octal words and nothing else. This presents a particular challenge for listings such as Sunburst, which have dark lines printed on the page that can run through the digits.
 
