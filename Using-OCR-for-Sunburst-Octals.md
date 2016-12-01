@@ -285,6 +285,7 @@ mstewart@archturus:~/ocr/training$ mv shapetable octal.shapetable
 mstewart@archturus:~/ocr/training$ mv normproto octal.normproto
 mstewart@archturus:~/ocr/training$ mv inttemp octal.inttemp
 mstewart@archturus:~/ocr/training$ mv pffmtable octal.pffmtable
+mstewart@archturus:~/ocr/training$ mv unicharset octal.unicharset
 mstewart@archturus:~/ocr/training$ combine_tessdata octal.
 Combining tessdata files
 TessdataManager combined tesseract data files.
