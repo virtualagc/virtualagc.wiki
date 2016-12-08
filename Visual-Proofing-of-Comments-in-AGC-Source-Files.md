@@ -21,7 +21,7 @@ Regardless of what proofing methods is used, there are two inputs to it:
 2. The AGC source-code files transcribed from of those images, which we either hope to verify as accurate,
    or else in which to locate and repair errors.  For example, we provide [the transcribed source code for Sunburst 120 here](https://github.com/virtualagc/virtualagc/tree/master/Sunburst120).
 
-
+_...to be continued..._
 
 # Specifics of the Method
 
