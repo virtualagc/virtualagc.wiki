@@ -4,8 +4,8 @@ The Virtual AGC project transcribes AGC programs, given to us only as hardcopies
 
 Insuring the accuracy of this transcription process is extremely important.  The accuracy of the code itself is actually very easy to insure with a high degree of confidence, because:
 
-1. The "octals" (the executable form or "rope" of the program) are transcribed and proofed separately from (and independently of) the source code.
-2. In addition to being proofed, the octals often have parity bits and checksums that provide additional means     of providing confidence in them.
+1. The "octals" (the executable form or "rope" of the program) are transcribed and proofed separately from (and independently of) the source code.  The comment-text-proofing method described in the remainder of this wiki page can also be used to efficiently proof the so-called .binsource file containing the octals, though that is not a focus of this wiki page.
+2. In addition to being proofed, the octals often have parity bits and checksums that provide additional means     of providing confidence in them. 
 3. After the source code is transcribed, it is assembled, and the assembled "rope" is byte-for-byte compared to the transcribed octal rope.  The process is complete only when there is 100% agreement between the two.
 
 However, accuracy of the _comments_ in the transcribed AGC source code is a different matter.  For the purpose of discussion, there are two aspects of the program comments which are of interest:
