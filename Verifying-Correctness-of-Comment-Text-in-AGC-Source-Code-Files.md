@@ -23,7 +23,7 @@ The topic of this wiki page is efficient proofing of AGC comment text to achieve
 
 In brief, the efficient proofing method &mdash; referred to as the octopus/ProoferComments method &mdash; is as follows:
 
-1. The page-imagery of the AGC program listing is processed so that:  a) the background (green and white bars or white page with black horizontal rulings) and the textual contrast is enhanced so that all is left is pure black text on a pure white background; and b) the B&W image is cropped so that only program comments remain on it.
+1. The page-imagery of the AGC program listing is processed so that:  a) the background (green and white bars or white page with black horizontal rulings) is removed and the textual contrast is enhanced so that all is left is pure black text on a pure white background; and b) the B&W image is cropped so that only program comments remain on it.
 2. The comment text is taken from the transcribed AGC source-code files, and superimposed on a character by character basis, in a color-coded way, on the B&W image.  The colors are chosen so that if there is a perfect match between the page image and the source file the color is hardly noticeable, whereas the greater the mismatch the more the color and malformation of the characters are blatant.  
 
 The images created in this way are referred to as "proofing images".
