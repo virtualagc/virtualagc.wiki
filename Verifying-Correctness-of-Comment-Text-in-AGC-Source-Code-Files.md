@@ -64,10 +64,10 @@ In this section, I provide (and hopefully keep updated) a list of links to that 
 * Colossus237 &mdash; not proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.
 * Colossus249 &mdash; not proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.
 * Comanche055 &mdash; only partially proofed so far.
-* Luminary069 &mdash; not proofed yet
+* Luminary069 &mdash; not proofed yet.  The octals were also proofed using this method, but the proofing images have not yet been published.
 * Luminary099 &mdash; [proofing images here.](http://www.ibiblio.org/apollo/Downloads/Luminary099-CommentProofingData.zip)
 * Luminary131 &mdash; not proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.
-* Luminary210 &mdash; only partially proofed so far.
+* Luminary210 &mdash; only partially proofed so far.  The octals were also proofed using this method, but the proofing images have not yet been published.
 * Retread44 &mdash; not proofed yet.  Note that the octals were also proofed using this method and [the proofing images are here.](http://www.ibiblio.org/apollo/Downloads/proofingRetread44.zip)
 * Solarium055 &mdash; not proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.
 * Sunburst120 &mdash; proofed but proofing images not yet published.
