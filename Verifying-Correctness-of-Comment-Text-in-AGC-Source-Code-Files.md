@@ -55,6 +55,22 @@ However, helping to understand the color codes does help you a little bit in kno
 * In the line "BITS (15 ...", there's a red '='.  This is usually _not_ a transcription error, but rather a side-effect of the removal of the background (green-and-white bars or black horizontal rules) in the image-processing that produces the proofing images.  Sometimes this process also removes isolated equals signs.  In this case, you need to consult the original page scan (_not_ the processed image) to make sure the '=' is supposed to be there.
 * Magenta vertical bar near the left edge.  Stuff in magenta represents stuff that the process has identified as being a stray marking, and has not tried to match it with any comment text.  These usually don't need to be checked out any further, unless they clearly seem to be affecting stuff that follows it on the page.  If it does, then usually the only available fix is to edit the imagery itself, which is outside the scope of this "quick start" explanation.
 
+# Published Proofing Images and Completed Proofing
+
+As mentioned earlier, one great advantage of this method is that proofing images can be posted online, and can thus become the basis of future additional proofing passes.  In this section, I provide (and hopefully keep updated) a list of links to that published proofing data, as well as the status of the comment-text proofing for all AGC program versions.  That's my intent, anyhow:
+
+* Artemis072 &mdash; not proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.
+* Aurora12 &mdash; proofed but proofing images not yet published.
+* Colossus237 &mdash; not proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.
+* Colossus249 &mdash; not proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.
+* Comanche055 &mdash; only partially proofed so far.
+* Luminary069 &mdash; not proofed yet
+* Luminary099 &mdash; [proofing images here.](http://www.ibiblio.org/apollo/Downloads/Luminary099-CommentProofingData.zip)
+* Luminary131 &mdash; not proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.
+* Luminary210 &mdash; only partially proofed so far.
+* Retread44 &mdash; not proofed yet.  Note that the octals were also proofed using this method and [the proofing images are here.](http://www.ibiblio.org/apollo/Downloads/proofingRetread44.zip)
+* Solarium055 &mdash; not proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.
+* Sunburst120 &mdash; proofed but proofing images not yet published.
 
 # Brief Outline of the octopus/ProoferComments Method
 
