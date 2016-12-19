@@ -1,5 +1,3 @@
-_(This page is under construction.)_
-
 # Introduction
 
 The Virtual AGC project transcribes AGC programs, given to us only as hardcopies or scanned/photographs page images, into source-code files which can be assembled into executable form and run on the project's AGC simulator software if desired.  
@@ -57,7 +55,9 @@ However, helping to understand the color codes does help you a little bit in kno
 
 # Published Proofing Images and Completed Proofing
 
-As mentioned earlier, one great advantage of this method is that proofing images can be posted online, and can thus become the basis of future additional proofing passes.  In this section, I provide (and hopefully keep updated) a list of links to that published proofing data, as well as the status of the comment-text proofing for all AGC program versions.  That's my intent, anyhow:
+As mentioned earlier, one great advantage of this method is that proofing images can be posted online, and can thus become the basis of future additional proofing passes.  Also, for someone who wants to help out but not to go through the process of installing the software provided in the next section, doing one of these extra proofing passes is a simple, not very strenuous way of doing so.  Besides, since every known error has always been corrected in _published_ proofing images, almost all of the published proofing images are like the first of the two samples in the preceding section (which basically looks just like normal text), and almost nothing like the second one (which is a riotous rainbow of error).
+
+In this section, I provide (and hopefully keep updated) a list of links to that published proofing data, as well as the status of the comment-text proofing for all AGC program versions.  That's my intent, anyhow:
 
 * Artemis072 &mdash; not proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.
 * Aurora12 &mdash; proofed but proofing images not yet published.
@@ -72,21 +72,22 @@ As mentioned earlier, one great advantage of this method is that proofing images
 * Solarium055 &mdash; not proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.
 * Sunburst120 &mdash; proofed but proofing images not yet published.
 
-# Brief Outline of the octopus/ProoferComments Method
+# Brief Technical Outline of the octopus/ProoferComments Method
 
-Regardless of what proofing methods is used, there are two inputs to it:
+Regardless of what proofing methods is used, whether manual or octopus/ProoferComments, there are two inputs to it:
 
 1. The actual scanned or photographed images of the hardcopy of the relevant AGC program.  For example, we provide the
    scans for the LGC program Sunburst 120 [in low-but-convenient resolution here](http://www.ibiblio.org/apollo/ScansForConversion/Sunburst120/) and [in high-resolution here](https://archive.org/details/yulsystemforagcr00nasa).
 2. The AGC source-code files transcribed from of those images, which we either hope to verify as accurate,
    or else in which to locate and repair errors.  For example, we provide [the transcribed source code for Sunburst 120 here](https://github.com/virtualagc/virtualagc/tree/master/Sunburst120).
 
-_...to be continued..._
+The program octopus.py performs the first step, which is processing the pages of the scanned AGC program listing, to remove the green-and-white bars or black horizontal rules, converting the image into pure black text on a pure-white background, and then cropping off everything that isn't a program comment.  Actually, while octopus is pretty good at doing this, it's better at the first (creating the pure black&white text) than the second (cropping it), so sometimes you encounter a page where you need to have octopus do just the first step, and then manually crop with (say) GIMP.  Usually, it's obvious from the proofing images themselves which is which.
 
-# Specifics of the Method
+I won't go into great detail about how to install or use octopus.py, which is in our source tree at Tools/ocr/.  Mike Stewart, the author, [covers it all in this wiki page](https://github.com/virtualagc/virtualagc/wiki/Using-OCR-for-Sunburst-Octals).  Suffice it to say that you need two command-line switches to control octopus.  One switch tunes the algorithm for a specific program listing (--luminary99, --comanche55, --luminary210A, etc.).  The second switch determines whether you simply want to create the black&white image (--no-crop) or else to crop the image to leave only comments (--comments).
 
-As mentioned above, the octopus/ProoferComments method involves two computation steps, followed by a visual inspection of the imagery produced by those steps.  As the name implies, this processing involves two programs, octopus.py and ProoferComments.py.
+My (Ron) program ProoferComments.py, in our source tree at Tools/ProoferComments/ is what's used to actually create the proofing images.  I won't go into a lot of detail about it here, because there's a lot of description [in the README](https://github.com/virtualagc/virtualagc/tree/master/Tools/ProoferComments). 
 
-octopus.py is a Python program created by Mike Stewart for the purpose of assisting optical character recognition (OCR) processing of scanned AGC imagery, by removing the backgrounds (green-and-white barred paper or white paper with black horizontal lines) from such images, and providing the printed material as bi-level black&white.  Although no OCR'ing as such is done as part of the comment-proofing process, octopus.py has been coopted to perform some of the processing necessary for it.
+In general, you need both of these programs, and all of their prerequisites, if you're going to proof a program listing from scratch.  If you're just going to redo a proofing pass, you'll generally only need ProoferComments.
 
-_... to be continued..._
+Finally, I'll note that a variant on the octopus/ProoferComments method can be used for proofing transcriptions of octal listings rather than program comments.  In this case, octopus is used somewhat differently, and rather than ProoferComments, one uses ProoferBox.py, in the source tree at Tools/Proofer/, with [its own, separate README](https://github.com/virtualagc/virtualagc/tree/master/Tools/Proofer).
+
