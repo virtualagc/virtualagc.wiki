@@ -38,7 +38,11 @@ In the second sample proofing image, p. 951, however, a number of _real_ transcr
 
 ![Page 951.](https://github.com/virtualagc/virtualagc/blob/master/Tools/ProoferComments/Comanche055-0951.jpg?raw=true)
 
-What you do with a proofing image such as this, in brief, is to edit [the corresponding AGC source file](https://github.com/virtualagc/virtualagc/blob/master/Comanche055/TVCMASSPROP.agc) to get rid of the errors.  While the sample doesn't show _every_ possible problem, the rule is simple:  Wherever you see color, there _might_ be an error, and wherever you do not there isn't.
+What you do with a proofing image such as this, in brief, is follow 3 simple rules:
+
+1.  Edit [the corresponding AGC source file](https://github.com/virtualagc/virtualagc/blob/master/Comanche055/TVCMASSPROP.agc) to get rid of the errors.  
+2.  Wherever you see color in a proofing image, there _might_ be an error, and wherever you do not there isn't.
+3.  Always consult the original scans when checking out a possible error; the proofing image may be missing text which appears in the original scans, or (rarely) vice-versa as well.
 
 However, helping to understand the color codes does help you a little bit in knowing what's going on, so let's discuss this sample image from top to bottom:
 
@@ -59,18 +63,18 @@ As mentioned earlier, one great advantage of this method is that proofing images
 
 In this section, I provide (and hopefully keep updated) a list of links to that published proofing data, as well as the status of the comment-text proofing for all AGC program versions.  That's my intent, anyhow:
 
-* Artemis072 &mdash; not proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.
-* Aurora12 &mdash; proofed but proofing images not yet published.
-* Colossus237 &mdash; not proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.
-* Colossus249 &mdash; not proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.
-* Comanche055 &mdash; only partially proofed so far.
-* Luminary069 &mdash; not proofed yet.  The octals were also proofed using this method, but the proofing images have not yet been published.
-* Luminary099 &mdash; [proofing images here.](http://www.ibiblio.org/apollo/Downloads/Luminary099-CommentProofingData.zip)
-* Luminary131 &mdash; not proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.
-* Luminary210 &mdash; only partially proofed so far.  The octals were also proofed using this method, but the proofing images have not yet been published.
-* Retread44 &mdash; not proofed yet.  Note that the octals were also proofed using this method and [the proofing images are here.](http://www.ibiblio.org/apollo/Downloads/proofingRetread44.zip)
-* Solarium055 &mdash; not proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.
-* Sunburst120 &mdash; proofed but proofing images not yet published.
+* Artemis072 &mdash; not comment-proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.  The octals were proofed by an alternate method.
+* Aurora12 &mdash; [comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Aurora12-CommentProofingData.zip)  The octals were proofed by an alternate method.
+* Colossus237 &mdash; not comment-proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.  The octals were proofed by an alternate method.
+* Colossus249 &mdash; not comment-proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.  The octals were proofed by an alternate method.
+* Comanche055 &mdash; only partially comment-proofed so far.  The octals were proofed by an alternate method.
+* Luminary069 &mdash; not comment-proofed yet.  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Luminary069-OctalProofingData.zip)
+* Luminary099 &mdash; [the comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Luminary099-CommentProofingData.zip)  The octals were proofed by an alternate method.
+* Luminary131 &mdash; not comment-proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.  The octals were proofed by an alternate method.
+* Luminary210 &mdash; only partially comment-proofed so far.  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Luminary210-OctalProofingData.zip)
+* Retread44 &mdash; not comment-proofed yet.  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Retread44-OctalProofingData.zip)
+* Solarium055 &mdash; not comment-proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.  The octals were proofed by an alternate method.
+* Sunburst120 &mdash;  [comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Sunburst120-CommentProofingData.zip)  The octals were proofed by an alternate method.
 
 # Brief Technical Outline of the octopus/ProoferComments Method
 
