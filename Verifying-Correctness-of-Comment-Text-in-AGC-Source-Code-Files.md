@@ -8,6 +8,8 @@ Insuring the accuracy of this transcription process is extremely important.  The
 2. In addition to being proofed, the octals often have parity bits and checksums that provide additional means     of providing confidence in them. 
 3. After the source code is transcribed, it is assembled, and the assembled "rope" is byte-for-byte compared to the transcribed octal rope.  The process is complete only when there is 100% agreement between the two.
 
+It's true that errors in the source code are still possible, as long as they occur in a way that doesn't affect the contents of the rope.  For example, an error we've historically made here is to confuse the subroutine name GOTOPOOH with GOTOP00H, and as long as the same name is used _consistently_ throughout any given AGC program version, the same rope octals are produced; thus, some of our transcriptions have used the one, and some the other.  (As a point of interest, the latter reflects the actual purpose of the subroutine, but the former is a kind of pun with multiple possible associations, and whether or not for that reason, is the name the original developers actually used.) 
+
 However, accuracy of the _comments_ in the transcribed AGC source code is a different matter.  For the purpose of discussion, there are three aspects of the program comments which are of interest:
 
 * The text of the comments.
