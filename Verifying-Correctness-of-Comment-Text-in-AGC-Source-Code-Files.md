@@ -8,14 +8,17 @@ Insuring the accuracy of this transcription process is extremely important.  The
 2. In addition to being proofed, the octals often have parity bits and checksums that provide additional means     of providing confidence in them. 
 3. After the source code is transcribed, it is assembled, and the assembled "rope" is byte-for-byte compared to the transcribed octal rope.  The process is complete only when there is 100% agreement between the two.
 
-However, accuracy of the _comments_ in the transcribed AGC source code is a different matter.  For the purpose of discussion, there are two aspects of the program comments which are of interest:
+However, accuracy of the _comments_ in the transcribed AGC source code is a different matter.  For the purpose of discussion, there are three aspects of the program comments which are of interest:
 
 * The text of the comments.
 * The whitespace (blank spaces, blank lines, columnar alignment) within the comments.
+* The _standard_ of correctness.  Our standard of correctness is that the transcribed source code literally match the original hardcopy, character by character, even if that includes misprints, misspellings, or outright errors.  For example, if the original printout says "TEH" rather than "THE", then "TEH" is correct.
 
 Manual inspection of the transcribed source code and manual comparison to the AGC scanned page images is, of course, possible, but it is tedious and difficult and time-consuming, and there are no metrics in place providing any assurance that such efforts converge to an accurate goal.  Recall that a typical AGC program listing has ~1500 pages of source code.  Experience with these program listings shows that human-proofed program comments typically average 3-5 comment errors in the comment text per page, so the human-proofed AGC source files for any given AGC program version will contain thousands of errors in the comment text.  Similar comments presumably apply to the comment whitespace.
 
 The topic of this wiki page is efficient proofing of AGC comment text to achieve much-lower error rates than unaided human proofing.  (At present, we have no more efficient method of insuring the whitespace than brute-force human proofing, though if/when a better tool presents itself, it will be covered here.)
+
+By way of apology, I should note that the standard of correctness &mdash; 100% textual match to the printout &mdash; is _not_ the standard I used originally, back in the days when I was transcribing Luminary 131 and Colossus 249 all by myself, and never had the slightest suspicion than any other AGC versions would ever become available.  Back then, I saw my role as correcting, improving, and standardizing the comment text, to make it more smoothly readable ... and a large part of the proofing process that's going on now is to undo all of those supposed improvements, which have since propagated throughout many, many AGC versions.  I think that such an improvement process is perfectly valid, _if_ you want to do so as a completely separate source tree, clearly indicated as _not_ being the original AGC source code.  However, such an altered version has the great disadvantage that there's literally no way to check it for correctness; if some improver chose to change every occurrence of "OVERFLOW DETECTED" to "MY BUM HURTS" (which is conceivably something that one of the original developers could have said :smile:), there's no way to know it.  However, an assurance that the text is as faithful a representation of the original as possible is what we're trying to achieve with this process.
 
 # Quick Start
 
