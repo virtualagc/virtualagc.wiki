@@ -14,7 +14,7 @@ However, accuracy of the _comments_ in the transcribed AGC source code is a diff
 
 * The text of the comments.
 * The whitespace (blank spaces, blank lines, columnar alignment) within the comments.
-* The _standard_ of correctness.  Our standard of correctness is that the transcribed source code literally match the original hardcopy, character by character, even if that includes misprints, misspellings, or outright errors.  For example, if the original printout says "TEH" rather than "THE", then "TEH" is correct.
+* The _standard_ of correctness.  Our standard of correctness is that the transcribed source code literally match the original hardcopy, character by character, even if that includes misprints, misspellings, or outright errors.  For example, if the original printout says "TEH" rather than "THE", then "TEH" is correct.  If one wishes to supply their own commentary as to why the original is wrong, the appropriate manner is the ##-style comment.
 
 Manual inspection of the transcribed source code and manual comparison to the AGC scanned page images is, of course, possible, but it is tedious and difficult and time-consuming, and there are no metrics in place providing any assurance that such efforts converge to an accurate goal.  Recall that a typical AGC program listing has ~1500 pages of source code.  Experience with these program listings shows that human-proofed program comments typically average 3-5 comment errors in the comment text per page, so the human-proofed AGC source files for any given AGC program version will contain thousands of errors in the comment text.  Similar comments presumably apply to the comment whitespace.
 
