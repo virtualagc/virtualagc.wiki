@@ -85,7 +85,7 @@ In this section, I provide (and hopefully keep updated) a list of links to that 
 * Comanche055 &mdash; [the comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Comanche055-CommentProofingData.zip)  The octals were proofed by an alternate method.
 * Luminary069 &mdash; not comment-proofed yet.  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Luminary069-OctalProofingData.zip)
 * Luminary099 &mdash; [the comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Luminary099-CommentProofingData.zip)  The octals were proofed by an alternate method.
-* Luminary116 &mdash; neither octals nor source code transcribed yet, so no proofing data exists.
+* Luminary116 &mdash; the source code has not been transcribed yet, so no comment-proofing data exists so far.  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Luminary116-OctalProofingData.zip)
 * Luminary131 &mdash; not comment-proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.  The octals were proofed by an alternate method.
 * Luminary210 &mdash; only partially comment-proofed so far.  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Luminary210-OctalProofingData.zip)
 * Retread44 &mdash; not comment-proofed yet.  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Retread44-OctalProofingData.zip)
