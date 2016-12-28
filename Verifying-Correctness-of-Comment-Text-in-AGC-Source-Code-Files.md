@@ -46,10 +46,12 @@ In the second sample proofing image, p. 951, however, a number of _real_ transcr
 What you do with a proofing image such as this, in brief, is follow 3 simple rules:
 
 1.  Edit [the corresponding AGC source file](https://github.com/virtualagc/virtualagc/blob/master/Comanche055/TVCMASSPROP.agc) to get rid of the errors.  
-2.  Wherever you see color in a proofing image, there _might_ be an error, and wherever you do not there isn't.
+2.  Wherever anything looks messed up (i.e., there's something that doesn't look like a correctly-formed character, or especially if you see color in a proofing image), there _might_ be an error, and wherever you do not see any color, there isn't.
 3.  Always consult the original scans when checking out a possible error; the proofing image may be missing text which appears in the original scans, or (rarely) vice-versa as well.
 
-However, understanding the color codes does help you a little bit in knowing what's going on, so let's discuss this sample image from top to bottom:
+And of course, there are always exceptions.  For example, if the actual printout has an O but the transcribed source code mistakenly has a C, then you'll see a black O superimposed on a red C, with the end result being that you'll just see a black O, and the error will be invisible to you!  Well, too bad, life's not perfect, and that's just one error the tool can't help detect.
+
+However, understanding the details does help you a little bit in knowing what's going on, so let's discuss this sample image from top to bottom:
 
 * Down to where it says "L TC BANKCALL", it's 100% correct.  There's a little bit of red or green fringe, but no character jumps out as been misshapen, so it's all fine.  Actually, if you zoom in, you'll see that _every_ character has a colored fringe, but that you usually just can't see it at a normal scale.  But why is the fringe sometimes green and sometimes red?  The image-processing that creates the proofing image does a primitive form of optical character recognition, and as a side-effect uses green when the OCR matches the transcribed file, but red when it does not.  This isn't very significant, but just helps to highlight probable errors a little better, and downplay probable non-errors somewhat.  The crummier the image quality, of course, the more-often the fringe is red.
 * The word OR with a solid-red background:  This would usually indicate that illegal characters, not present in the original printer's character-set, appeared in the transcription.  And indeed, though it will have been fixed by the time you read this, an illegal lower-case "or" appears in the transcription in place of a legal upper-case "OR".
@@ -87,8 +89,8 @@ In this section, I provide (and hopefully keep updated) a list of links to that 
 * Luminary099 &mdash; [the comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Luminary099-CommentProofingData.zip)  The octals were proofed by an alternate method.
 * Luminary116 &mdash; the source code has not been transcribed yet, so no comment-proofing data exists so far.  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Luminary116-OctalProofingData.zip)
 * Luminary131 &mdash; not comment-proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.  The octals were proofed by an alternate method.
-* Luminary210 &mdash; only partially comment-proofed so far.  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Luminary210-OctalProofingData.zip)
-* Retread44 &mdash; not comment-proofed yet.  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Retread44-OctalProofingData.zip)
+* Luminary210 &mdash; [the comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Luminary210-CommentProofingData.zip)  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Luminary210-OctalProofingData.zip)
+* Retread44 &mdash; [the comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Retread44-CommentProofingData.zip)  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Retread44-OctalProofingData.zip)
 * Solarium055 &mdash; not comment-proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.  The octals were proofed by an alternate method.
 * Sunburst120 &mdash;  [comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Sunburst120-CommentProofingData.zip)  The octals were proofed by an alternate method.
 
