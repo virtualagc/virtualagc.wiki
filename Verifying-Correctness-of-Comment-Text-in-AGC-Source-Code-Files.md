@@ -91,7 +91,7 @@ In this section, I provide (and hopefully keep updated) a list of links to that 
 * Luminary131 &mdash; not comment-proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.  The octals were proofed by an alternate method.
 * Luminary210 &mdash; [the comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Luminary210-CommentProofingData.zip)  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Luminary210-OctalProofingData.zip)
 * Retread44 &mdash; [the comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Retread44-CommentProofingData.zip)  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Retread44-OctalProofingData.zip)
-* Solarium055 &mdash; not comment-proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.  The octals were proofed by an alternate method.
+* Solarium055 &mdash; [the comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Solarium055-CommentProofingData.zip)  The octals were proofed by an alternate method.
 * Sunburst120 &mdash;  [comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Sunburst120-CommentProofingData.zip)  The octals were proofed by an alternate method.
 
 # Brief Technical Outline of the octopus/ProoferComments Method
