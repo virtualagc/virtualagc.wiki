@@ -22,7 +22,7 @@ Thus, in order to work with the website, you would first need to clone the gh-pa
 
 # Storage Structure
 
-I'm told that GitHub wants to limit repository sizes to <1GB, but even if our total requirements were under this limit, I think that storing large quantities of large documents which were frozen in the 1960's or 1970's, and thus are archival in nature, not subject to ongoing modification or collaboration, on a site like GitHub seems to be to be an abuse of the system.  My preferences in terms of storage are as follows:
+I'm told that GitHub wants to limit repository sizes to <1GB, but even if our total requirements were under this limit, I think that storing large quantities of large documents which were frozen in the 1960's or 1970's, and thus are archival in nature, not subject to ongoing modification or collaboration, on a site like GitHub, seems to be to be an abuse of the system.  My preferences in terms of storage are as follows:
 
 * In the gh-pages branch on GitHub:  HTML, images (JPG, PNG, GIF) used by HTML, Javascript, CSS, enlarged images gotten by clicking on thumbnail images.
 * At http://www.ibiblio.org/apollo or https://archive.org/details/virtualagcproject:  archival storage, large PDF documents, page images of software listings, contributed materials concerning related projects not officially a part of virtualagc.
@@ -45,7 +45,7 @@ As far as Javascript is concerned, "minimal" is what we're aiming for, and "none
 
 # Google Search Bar
 
-As mentioned in the preceding section, the javascript for the Google search bar is placed in the file Header.js.  At this writing, the search bar is configured to search merely www.ibiblio.org/apollo (which is appropriate as long as the content is duplicated at both sites), but could be made to search any combination of URLs, such as www.ibiblio.org/apollo + rburkey2005.github.io/virtualagc (which is appropriate if the web page is no longer duplicated at ibiblio), or those sites + other appropriate Apollo sites.
+As mentioned in the preceding section, the javascript for the Google search bar is placed in the file Header.js.  At this writing, the search bar is configured to search merely www.ibiblio.org/apollo (which is appropriate as long as the content is duplicated at both sites), but could be made to search any combination of URLs.
 
 To create the search-bar javascript, you have to do this:
 
@@ -108,34 +108,30 @@ As far as "lint" checking of the html, javascript, and css, I believe there are 
 
 # Creating New Pages
 
-There is a file called template.html which can be used to create a new, "empty" web-page for the site.  Simply copy it and rename it.  The pages aren't really empty, because they have the same banner, Google search bar, background image, and page footer as all of the other pages on the site, but but have no other content yet.
+There is a file called template.html which can be used to create a new, "empty" web-page for the site.  Simply copy it and rename it.  The pages aren't really empty, because they have the same banner, Google search bar, background image, and page footer as all of the other pages on the site, but have no other content yet.
 
 There are seven TBD's within your new HTML file that you have to fill in:
 
-* HTML metadata:
-** The \<title> of the page.
-** The author of the page.
-* Banner:
-** The displayed title of the page.
-** The displayed subtitle of the page.
-* Footer:
-** Your name.
-** Your email address (or info@sandroid.org).
-** The date you last edited it.
+* HTML metadata \<title> of the page.
+* HTML metadata author of the page.
+* The displayed title of the page.
+* The displayed subtitle of the page.
+* Your name and email address in the page footer.  If you don't want to use your real email address, you can use info@sandroid.org, or you can change this so it's not a hyperlink (e.g., "Ron Burkey \<info AT sandroid DOT org>").
+* The date you last edited the file.
 
 The banner will already have stylistically-consistent sizing and font, relative to the remainder of the pages, but you can use markup like \<i>, \<br>, and so on, if you feel the need.
 
 You can then fill in any HTML content you want, and presumably any CSS.  No existing page uses any CSS styling at all, so you would be consistent with the current styling if you used none in your new page.  The content all goes below the Google search box, and above the \<hr> (horizontal rule) for the page footer.
 
-All currently HTML, Javascript, and image files are simply stored at the root of the virtualagc-web branch.  If you feel that's too complex or that you'd like to isolate the material you're writing, feel free to create a directory under virtualagc-web to store your Javascript or images.  It would be best for your HTML to remain in the root, however, so that all of the links within the template continue to work!
+Currently all HTML, Javascript, and image files are simply stored at the root of the virtualagc-web branch.  If you feel that's too complex or that you'd like to isolate the material you're writing, feel free to create a directory under virtualagc-web to store your Javascript or images.  It would be best for your HTML to remain in the root, however, so that all of the links within the template continue to work!
 
 # Editing Your New Page
 
-I would strongly suggesting using [Seamonkey](http://www.seamonkey-project.org/) to edit your page (and _my_ pages too).  Seamonkey is the descendent of the Mozilla browser, as it was prior to becoming Firefox.  The significance, however, is that has a very good WSIWYG editor, which makes editing the HTML a snap.  
+From my experience, I would strongly suggest using [Seamonkey](http://www.seamonkey-project.org/) to edit your page (and _my_ pages too).  Seamonkey is the descendent of the Mozilla browser, as it was prior to becoming Firefox.  The significance, however, is that it has a very good WSIWYG editor, which makes editing the HTML a snap.  
 
 To get from the Seamonkey browser to the Seamonkey editor, simply do File/EditPage.  You'll notice in doing so that the banner and Google search box disappear ... but no problem, they're really still there, but the Javascript that creates them isn't being run whilst in the editor.
 
-Of course, you are a nerd god who thinks that editing the HTML directly in vi means you are the bee's knees, then feel free to do that instead.
+Of course, if you are a nerd god who thinks that editing the HTML directly in vi means you are the bee's knees, then feel free to do that instead.
 
 # Accessibility of Your New Page
 
