@@ -2,7 +2,7 @@
 
 The main [Virtual AGC website](http://www.ibiblio.org/apollo) is now mirrored [here at GitHub location](https://rburkey2005.github.io/virtualagc/index.html) to facilitate maintenance, particularly collaborative authorship.
 
-Only the user-visible portion of the website is managed in the GitHub repository, because there are many gigabytes of downloadable material (primarily scanned documents such as AGC program listings), exceeding GitHub limitation.  However, all HTML, Javascript, and images appearing in the web-pages are maintained in the GitHub repository.
+Only the user-visible portion of the website is managed in the GitHub repository, because there are many gigabytes of downloadable material (primarily scanned documents such as AGC program listings), exceeding GitHub's limitations.  However, all HTML, Javascript, and images appearing in the web-pages are maintained in the GitHub repository.
 
 However, as the founder of the project and the original author of the website, I have certain ideas about the form the website should take, and I would like to express those thoughts here, though I have no way enforce any of these notions other than flapping my gums.
 
