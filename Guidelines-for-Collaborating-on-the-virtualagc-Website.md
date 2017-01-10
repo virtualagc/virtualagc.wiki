@@ -4,11 +4,11 @@ The main [Virtual AGC website](http://www.ibiblio.org/apollo) is now mirrored [h
 
 Only the user-visible portion of the website is managed in the GitHub repository, because there are many gigabytes of downloadable material (primarily scanned documents such as AGC program listings), exceeding GitHub's limitations.  However, all HTML, Javascript, and images appearing in the web-pages are maintained in the GitHub repository.
 
-However, as the founder of the project and the original author of the website, I have certain ideas about the form the website should take, and I would like to express those thoughts here, though I have no way enforce any of these notions other than flapping my gums.
+As the founder of the project and the original author of the website, I have certain ideas about the form the website should take, and I would like to express those thoughts here, though I have no way enforce any of these notions other than flapping my gums.
 
 # Licensing
 
-The web-pages as they were originally created and imported here, are copyrighted by me, Ronald S. Burkey.  Over the course of time, I will go in and change the existing pages to a [Creative Commons CC0](https://creativecommons.org/share-your-work/public-domain/cc0/) license, which equates more-or-less to Public Domain in the U.S.  If you create new pages, feel free to use this CC0 license. The upshot of this is that I don't want to sue anybody for reusing this material, and therefore the license should reflect that (but doesn't yet).
+The web-pages as they were originally created and imported here, are copyrighted by me, Ronald S. Burkey.  Over the course of time, I will go in and change the existing pages to a [Creative Commons CC0](https://creativecommons.org/share-your-work/public-domain/cc0/) license, which equates more-or-less to Public Domain in the U.S.  If you create new pages, I'd prefer to use the CC0 license. The upshot of this is that I don't want to sue anybody for reusing this material, and therefore the license should reflect that (but doesn't yet).
 
 Any imagery or other external material included in these webpages should be chosen to be compatible with that CC0 licensing.  Admittedly, that's not always easy with rather old material for which there's nobody who can be contacted, but I asked people to try their best.
 
