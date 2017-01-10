@@ -10,7 +10,7 @@ As the founder of the project and the original author of the website, I have cer
 
 The web-pages as they were originally created and imported here, are copyrighted by me, Ronald S. Burkey.  Over the course of time, I will go in and change the existing pages to a [Creative Commons CC0](https://creativecommons.org/share-your-work/public-domain/cc0/) license, which equates more-or-less to Public Domain in the U.S.  If you create new pages, I'd prefer to use the CC0 license. The upshot of this is that I don't want to sue anybody for reusing this material, and therefore the license should reflect that (but doesn't yet).
 
-Any imagery or other external material included in these webpages should be chosen to be compatible with that CC0 licensing.  Admittedly, that's not always easy with rather old material for which there's nobody who can be contacted, but I asked people to try their best.
+Any imagery or other external material included in these webpages should be chosen to be compatible with that CC0 licensing.  Admittedly, that's not always easy with rather old material for which there's nobody who can be contacted, but I ask people to try their best.  The license, of course, applies only to the material on the web-page itself.
 
 # Repository Structure
 
