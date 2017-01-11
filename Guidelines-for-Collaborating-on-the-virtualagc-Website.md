@@ -133,6 +133,13 @@ To get from the Seamonkey browser to the Seamonkey editor, simply do File/EditPa
 
 Of course, if you are a nerd god who thinks that editing the HTML directly in vi means you are the bee's knees, then feel free to do that instead.
 
+Note continued editing can cause the HTML to become increasingly unwieldy as far as a human editor is concerned.  Typical problems are unwanted blank lines, improperly-nested HTML tags, empty opening/closing tag pairs, HTML that's appropriate for a different HTML version than specified in the DOCTYPE, and so on, as well as stuff that's simply poorly arranged in terms of horizontal indentation.  One potential solution to this is to occasionally process the HTML files with some kind of "pretty-printing" process, similar to the way we might occasionally run GNU 'indent' to clean up our C or C++ files.  The solution I have implemented is a Makefile that depends on [the 'tidy' utility, for Linux, Windows, or Mac OS X](http://www.html-tidy.org/).  The HTML files are all cleaned up in place, by doing this:
+
+     cd Path/to/the/Directory/Containing/the/HTML/Files
+     make
+
+I have no reason to doubt that this is a safe operation, but since there's no way to verify that the files are still okay after this procedure other than to laboriously view each one, I'd recommend that this procedure be used sparingly rather than as a regular thing.
+
 # Accessibility of Your New Page
 
 When you are initially creating your page, you may simply want to access it with a direct link, and not have any way of easily reaching it from the remainder of the website.
