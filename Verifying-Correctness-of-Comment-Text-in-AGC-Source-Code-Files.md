@@ -93,6 +93,7 @@ In this section, I provide (and hopefully keep updated) a list of links to that 
 * Retread44 &mdash; [the comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Retread44-CommentProofingData.zip)  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Retread44-OctalProofingData.zip)
 * Solarium055 &mdash; [the comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Solarium055-CommentProofingData.zip)  The octals were proofed by an alternate method.
 * Sunburst120 &mdash;  [comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Sunburst120-CommentProofingData.zip)  The octals were proofed by an alternate method.
+* SuperJob &mdash; comments were not proofed by this method.  [The octal-proofing images are here](http://www.ibiblio.org/apollo/Downloads/SuperJob-OctalProofingData.zip), but note that 7/223 pages (even-numbered pages from 32-44) were not proofed by this method, because the quality of the scanned printout was too poor to support it; so if those pages were proofed, an alternate method was used.
 
 # Brief Technical Outline of the octopus/ProoferComments Method
 
