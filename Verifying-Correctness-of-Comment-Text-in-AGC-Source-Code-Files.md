@@ -80,14 +80,14 @@ As mentioned earlier, one great advantage of this method is that proofing images
 
 In this section, I provide (and hopefully keep updated) a list of links to that published proofing data, as well as the status of the comment-text proofing for all AGC program versions.  That's my intent, anyhow:
 
-* Artemis072 &mdash; not comment-proofed yet; octopus/ProoferComments may not be applicable due to poor image quality.  The octals were proofed by an alternate method.
+* Artemis072 &mdash; due to poor image quality, comment-proofing was done using a diff vs Comanche 55, rather than via octopus/ProoferComments.  The octals were proofed by an alternate method as well.
 * Aurora12 &mdash; [comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Aurora12-CommentProofingData.zip)  The octals were proofed by an alternate method.
 * Colossus237 &mdash; [comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Colossus237-CommentProofingData.zip)  The octals were proofed by an alternate method.
 * Colossus249 &mdash; comment text was proofed using a 3-way diff vs Colossus237 and Comanche055, rather than by the method described in this wiki article; octopus/ProoferComments may not be applicable due to poor image quality.  The octals were proofed by an alternate method.
 * Comanche055 &mdash; [the comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Comanche055-CommentProofingData.zip)  The octals were proofed by an alternate method.
 * Luminary069 &mdash; [the comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Luminary069-CommentProofingData.zip)  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Luminary069-OctalProofingData.zip)
 * Luminary099 &mdash; [the comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Luminary099-CommentProofingData.zip)  The octals were proofed by an alternate method.
-* Luminary116 &mdash; the source code has not been transcribed yet, so no comment-proofing data exists so far.  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Luminary116-OctalProofingData.zip)
+* Luminary116 &mdash; the source code has not been transcribed yet, but due to poor image quality, comment-text proofing will be via a 3-way diff of Luminary 99, 116, and 131 rather than via octopus/ProoferComments.  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Luminary116-OctalProofingData.zip)
 * Luminary131 &mdash; [the comment-proofing images here](http://www.ibiblio.org/apollo/Downloads/Luminary131-CommentProofingData.zip); proofing was performed against the 2017 scan vs the original ~2000 scan.  The octals were proofed by an alternate method.
 * Luminary210 &mdash; [the comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Luminary210-CommentProofingData.zip)  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Luminary210-OctalProofingData.zip)
 * Retread44 &mdash; [the comment-proofing images here.](http://www.ibiblio.org/apollo/Downloads/Retread44-CommentProofingData.zip)  [The octal-proofing images are here.](http://www.ibiblio.org/apollo/Downloads/Retread44-OctalProofingData.zip)
