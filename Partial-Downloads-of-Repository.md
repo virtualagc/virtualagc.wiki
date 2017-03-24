@@ -4,7 +4,7 @@ Well, here's ONE WEIRD TRICK you can use, assuming you have [subversion](http://
 
 > svn export https://github.com/virtualagc/virtualagc/trunk/PATHWITHINREPO LOCALNAME
 
-where PATWITHINREPO is the pathname within the repository to the file or directory you want, and LOCALNAME is the name you want to give it on your local machine.  For example, here are commands to fetch just the contributed LM_Simulator/ directory and the Luminary 116 ASCENT_GUIDANCE.agc file, giving them similar names locally:
+where PATHWITHINREPO is the pathname within the repository to the file or directory you want, and LOCALNAME is the name you want to give it on your local machine.  For example, here are commands to fetch just the contributed LM_Simulator/ directory and the Luminary 116 ASCENT_GUIDANCE.agc file, giving them similar names locally:
 
 > svn export https://github.com/virtualagc/virtualagc/trunk/Contributed/LM_Simulator LM_Simulator
 
