@@ -1,3 +1,5 @@
+# _This transcription is now complete, so thanks to everybody who helped!_
+
 # Overview
 With many thanks to Don Eyles (for providing the listing) and the Internet Archive (for performing the scanning), we are currently in the process of transcribing the Apollo 12 LM flight software **Luminary 116**. Transcribing listings like this one is a big task, so please read on if you're interested in helping us out!
 
