@@ -7,7 +7,7 @@ The scans are available in full resolution in **[our archive.org collection](htt
 ## 1. Getting an Assignment
 Chunks of work that are available are in the Sunburst 37 milestone, and marked as "help wanted".
 
-**[This filtered issue view](https://github.com/virtualagc/virtualagc/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20milestone%3A%Sunburst%2037%22%20label%3A%22help%20wanted%22%20)** shows all such tasks.
+**[This filtered issue view](https://github.com/virtualagc/virtualagc/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20milestone%3A%22Sunburst%2037%22%20label%3A%22help%20wanted%22)** shows all such tasks.
 
 You can pick out any of these to work on that you'd like -- just leave a comment on the issue saying that you'd like to take on the task. For first-contributors, we recommend starting with shorter sections. There's plenty that are only 2-5 pages long!
 
