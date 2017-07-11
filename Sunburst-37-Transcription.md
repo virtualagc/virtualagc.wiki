@@ -1,3 +1,7 @@
+# This transcription effort has been completed. Thanks to all who helped out!
+
+***
+
 # Overview
 With many thanks to Don Eyles (for providing the listing), the Internet Archive (for performing the scanning), and Peter McDermott (for sponsoring the scanning), we are currently in the process of transcribing **Shepatin 0**, or **Sunburst 37**, an early development version of the Apollo 5 software. Transcribing listings like this one is a big task, so please read on if you're interested in helping us out!
 
