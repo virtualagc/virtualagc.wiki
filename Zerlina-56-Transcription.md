@@ -1,7 +1,7 @@
 # Overview
 With many thanks to Don Eyles (for providing the listing), the Internet Archive (for performing the scanning), and Linden Sims (for sponsoring the scanning), we are currently in the process of transcribing **Zerlina 56**, an advanced off-line development program by Don Eyles, forked from Luminary. Transcribing listings like this one is a big task, so please read on if you're interested in helping us out!
 
-The scans are available in full resolution in **[our archive.org collection](https://archive.org/details/virtualagcproject)**, and a smaller, reduced quality PDF is available **[at the ibiblio site](http://www.ibiblio.org/apollo/ScansForConversion/Zerlina56/)**.
+The scans are available in full resolution in **[our archive.org collection](https://archive.org/details/zerlina00done)**, and a smaller, reduced quality PDF is available **[at the ibiblio site](http://www.ibiblio.org/apollo/ScansForConversion/Zerlina56/)**.
 
 # How to Contribute
 ## 1. Getting an Assignment
