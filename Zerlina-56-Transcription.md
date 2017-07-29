@@ -1,17 +1,13 @@
-# This transcription effort has been completed. Thanks to all who helped out!
-
-***
-
 # Overview
-With many thanks to Don Eyles (for providing the listing), the Internet Archive (for performing the scanning), and Peter McDermott (for sponsoring the scanning), we are currently in the process of transcribing **Shepatin 0**, or **Sunburst 37**, an early development version of the Apollo 5 software. Transcribing listings like this one is a big task, so please read on if you're interested in helping us out!
+With many thanks to Don Eyles (for providing the listing), the Internet Archive (for performing the scanning), and Linden Sims (for sponsoring the scanning), we are currently in the process of transcribing **Zerlina 56**, an advanced off-line development program by Don Eyles, forked from Luminary. Transcribing listings like this one is a big task, so please read on if you're interested in helping us out!
 
-The scans are available in full resolution in **[our archive.org collection](https://archive.org/details/virtualagcproject)**, and a smaller, reduced quality PDF is available **[at the ibiblio site](http://www.ibiblio.org/apollo/ScansForConversion/Sunburst37.pdf)**.
+The scans are available in full resolution in **[our archive.org collection](https://archive.org/details/virtualagcproject)**, and a smaller, reduced quality PDF is available **[at the ibiblio site](http://www.ibiblio.org/apollo/ScansForConversion/Zerlina56/)**.
 
 # How to Contribute
 ## 1. Getting an Assignment
-Chunks of work that are available are in the Sunburst 37 milestone, and marked as "help wanted".
+Chunks of work that are available are in the Zerlina 56 milestone, and marked as "help wanted".
 
-**[This filtered issue view](https://github.com/virtualagc/virtualagc/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20milestone%3A%22Sunburst%2037%22%20label%3A%22help%20wanted%22)** shows all such tasks.
+**[This filtered issue view](https://github.com/virtualagc/virtualagc/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20milestone%3A%22Zerlina%2056%22%20label%3A%22help%20wanted%22)** shows all such tasks.
 
 You can pick out any of these to work on that you'd like -- just leave a comment on the issue saying that you'd like to take on the task. For first-contributors, we recommend starting with shorter sections. There's plenty that are only 2-5 pages long!
 
@@ -20,13 +16,13 @@ Once a task has been picked out, we'll drop the "help wanted" tag and mark it as
 ## 2. Get the Code
 The recommended way to get going is to [fork this repository](https://help.github.com/articles/fork-a-repo/).
 
-Once you've got a local copy of your fork, you can find the skeleton file for the code you'll be transcribing in the Sunburst37 folder.
+Once you've got a local copy of your fork, you can find the skeleton file for the code you'll be transcribing in the Zerlina56 folder.
 
 ## 3. Read Over the Formatting Section Below
 Do it before you really get going. You'll save yourself (and us) a lot of time!
 
 ## 4. Perform the Transcription
-Using the scans available at the links above, start transcribing. We expect things to be largely quite similar to Sunburst 120 (which we'll be basing this transcription off of), but with numerous small differences scattered throughout. Stay vigilant and try not to miss any differences!
+Using the scans available at the links above, start transcribing. We expect things to be largely quite similar to Luminary 210 (which we'll be basing this transcription off of), but with numerous small differences scattered throughout. Stay vigilant and try not to miss any differences!
 
 ![](http://i.imgur.com/NmmXJ3e.jpg)
 
@@ -49,7 +45,7 @@ mstewart:~/virtualagc/yaYUL$ make
 ```
 And that's it! To reformat your code, you can do the following:
 ```bash
-mstewart:~/virtualagc/Sunburst37$ yaYUL --format DAPIDLER_PROGRAM.agc > DAPIDLER_PROGRAM.agc.new
+mstewart:~/virtualagc/Zerlina56$ yaYUL --format DAPIDLER_PROGRAM.agc > DAPIDLER_PROGRAM.agc.new
 ```
 Swapping out DAPIDLER_PROGRAM for whatever you're working on, of course. yaYUL prints out the reformatted code to its standard output, so you need to redirect it to a new file. You can then review the changes in your .new file to make sure you're happy with the results, and then copy it over the original un-reformatted code.
 
