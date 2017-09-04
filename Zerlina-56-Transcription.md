@@ -1,3 +1,6 @@
+---
+This transcription has been completed. Thanks to those who helped out!
+---
 # Overview
 With many thanks to Don Eyles (for providing the listing), the Internet Archive (for performing the scanning), and Linden Sims (for sponsoring the scanning), we are currently in the process of transcribing **Zerlina 56**, an advanced off-line development program by Don Eyles, forked from Luminary. Transcribing listings like this one is a big task, so please read on if you're interested in helping us out!
 
