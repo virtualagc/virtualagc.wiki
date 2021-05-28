@@ -1,9 +1,17 @@
 # Introduction
 
 The "official" instructions on [the Virtual AGC download page](http://www.ibiblio.org/apollo/download.html) for building Virtual AGC from source don't currently cover one of the available alternatives, which is to use [CMake](https://cmake.org/).  For now, this wiki page will cover that topic.
+Generally, CMake may be easier to use than Make by itself.
 
-The CMake build works on Windows, MacOS and Linux, at least with GCC and Clang.
-Other platforms are also of interest, so please let us know if your system isn't handled by CMake.
+The CMake build works on Windows, MacOS and Linux.
+GCC and Clang are known to work.
+Please let us know if your system isn't handled by CMake.
+
+Some targets use WxWidgets or Curses--CMake attempts to locate these libraries and builds those targets if available.
+
+CMake can use yaYUL to build .agc code.
+
+Let us know if something is missing you'd like--often they're straightforward to add.
 
 # Build Instructions
 
