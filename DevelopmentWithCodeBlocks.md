@@ -65,7 +65,7 @@ To add these tools select the Configure Tools option from the Tools menu:
   1. Set the Working directory to the Virtual AGC Resources directory
   1. Set the radio button launching option to tool visible detached
 
-To launch the user tool make sure you start with a running AGC or AEA. Continue adding the DEDA as well as the ACA (The ACA you may want to launch from a console if you use ACA3).If you experience connection issue with the AGC or EAE try varying the base port.
+To launch the user tool make sure you start with a running AGC or AEA. Continue adding the DEDA as well as the ACA (The ACA you may want to launch from a console if you use ACA3). If you experience connection issue with the AGC or EAE try varying the base port.
 
 ## 1.3 Working on a Project ##
 When you work on a AGC project you need to define in Code::Blocks the project space, which sources are part of the project and what tool chain is used. The steps below help you to accomplish these steps.
@@ -87,10 +87,10 @@ Specify the compiler tool and which configuration to enable for your project:
   1. Press the Finish button.
 
 ### 1.3.2 Configure file categories and extensions ###
-First configure the new assembly extension *.agc and *.aea before associating these extensions with the internal Code::Blocks editor.
-Right-click on your project (e.g. Luminary131) and navigate to the _Project Tree_ option. On the sub-menu select the option _'Edit file types and categories...'_. This brings up a category window. Select the _'ASM Sources'_ category and add the '*.agc' and '*.aea' extensions.
+First configure the new assembly extension '\*.agc' and '\*.aea' before associating these extensions with the internal Code::Blocks editor.
+Right-click on your project (e.g. Luminary131) and navigate to the _Project Tree_ option. On the sub-menu select the option _'Edit file types and categories...'_. This brings up a category window. Select the _'ASM Sources'_ category and add the '\*.agc' and '\*.aea' extensions.
 
-Next configure which editor can open these new extensions: From the main menu select the _'Settings'_ menu and pick the _'Environment'_ option. In the dialog's left pane select the _'Files extension handling'_ section. Then add the '*.agc' and '*.aea' and specify that these extensions shall be opened with the Code::Blocks editor. You maybe required to add the star wildcard in front of the period of the extension.
+Next configure which editor can open these new extensions: From the main menu select the _'Settings'_ menu and pick the _'Environment'_ option. In the dialog's left pane select the _'Files extension handling'_ section. Then add the '\*.agc' and '\*.aea' and specify that these extensions shall be opened with the Code::Blocks editor. You maybe required to add the star wildcard in front of the period of the extension.
 
 ### 1.3.3 Adding Sources to a Project ###
 Add the Sources:
@@ -146,13 +146,13 @@ This section is intended only to show some capabilities of the GDBM/MI console i
 
   * Start Code::Blocks and load the Luminary131 project if you have not already done so
   * Ensure the Luminary131 build is up to date
-  * Start bebugging by twice executing the Step-into function of the Debugger (notice the change in pane layout)
+  * Start debugging by twice executing the Step-into function of the Debugger (notice the change in pane layout)
   * From the Debug menu go to the Debug windows option and enable the CPU Registers,Call Stack and Running threads windows. You can either dock them all in the main window or leave them floating.
   * Now continue single stepping (i.e. press F7) for some time and examine the CPU registers and Call Stack as you go.
   * Open the File INTERRUPT\_LEAD\_INS.s and set a breakpoint at line 35 (i.e. T3RUPT)
   * Now select Continue (i.e. Ctrl-F7)
   * The system will halt execution when the TIMER3 interrupt occurs.
-  * Examing the Running threads window
+  * Examining the Running threads window
   * As you single step the T3RUPT handler watch the CPU register values.
   * In the Call Stack window double click the visible stack frames to jump to the line of code from where the jump was made to the next stack frame.
   * Continue single stepping.
