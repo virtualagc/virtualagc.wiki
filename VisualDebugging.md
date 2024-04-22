@@ -13,7 +13,7 @@ One of the goals of this project is to fully enable the emulator to exhibit the 
 
 Supporting documentation for each of these Front-ends will be provided on a separate distinct Wiki page for each supporting IDE explaining how to setup the environment to use the respective IDE with the Virtual AGC tools. Over time the tool set will be made compatible with the gcc and gdb tool-set where possible to allow for seamless integrations with these third party tools. The following additional documentation exist:
 
-  * [Development with Code Blocks](http://code.google.com/p/virtualagc/wiki/DevelopmentWithCodeBlocks)
+  * [Development with Code Blocks](DevelopmentWithCodeBlocks)
 
 Of course you don't need a debug front-end you can also just launch yaAGC in in debug mode and interact with the AGC using gdb command line options. Type help all for all supported commands and for detailed documentation refer to the [GDB Documentation](http://www.gnu.org/software/gdb/documentation/).
 
