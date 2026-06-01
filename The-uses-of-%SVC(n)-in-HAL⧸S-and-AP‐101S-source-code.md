@@ -1,6 +1,7 @@
 ## Contents
 
 * [Introduction](#introduction)
+* [`SVC` How-To](#svc-how-to)
 * [Inventory of Explicit Usage in PASS](#inventory-of-explicit-usage-in-pass)
 * [Inventory of Passive Usage in PASS](#inventory-of-passive-usage-in-pass)
 * [`%SVCI(n)`](#svci(n))
@@ -12,9 +13,89 @@ Adequate documentation about this topic is not available anywhere, in so far as 
 
 First, the easy stuff:  In general, an `%SVC(n);` statement in HAL/S compiles essentially directly to an invocation of the AP-101S instruction `SVC`.  
 
-The `SVC` instruction ("supervisor call") itself is in fact documented well in the [Space Shuttle Model AP-101S Principles of Operation](https://www.ibiblio.org/apollo/Shuttle/Shuttle%20GPC%20Software%20Model%20AP-101S.pdf#page=200), and thus doesn't need further explanation.  But what the "supervisor call" does is to trigger an interrupt, and what the interrupt service routine is supposed to do when that happens is the part that's not documented, i.e. the part we try to understand here we try to understand here.
+The `SVC` instruction ("supervisor call") itself is somewhat in the [Space Shuttle Model AP-101S Principles of Operation](https://www.ibiblio.org/apollo/Shuttle/Shuttle%20GPC%20Software%20Model%20AP-101S.pdf#page=200).  Basically, what the "supervisor call" does is to trigger an interrupt, and what the interrupt service routine is supposed to do when that happens is the part that's not documented, i.e. the part we try to understand here we try to understand here.
+
+## `SVC` How-To
+
+Here's now I _think_ it works, though I'm not sure that my simple description below captures every usage case in surviving software.  
+
+A HAL/S statement like `%SVC(n)` is processed by the compiler like this:
+
+* In PASS/PFS, `n` represents a kind of array or structure in which the first halfword is a code indicating the type of service requested, and the subsequent entries or fields provide a parameter list for processing that service.  
+* In BFS, `n` is a literal string of the form 'ATTACH _ProgramName_' or 'DETACH _ProgramName_', and I'm not sure yet how much it follows my description here in this section.  See ["Inventory of Usage in BFS"](#inventory-of-usage-in-bfs) below.
+* The compiler's AP-101S code-generator emits a `SVC` instruction whose operand is a pointer to the object `n` described above.
+
+> **Note**: It occasionally happens in PASS/PFS that `n` is simply an integer literal representing the `SVC` type.  `SVC` types are all _small_ numbers in the range 0-255, so any such literal would be processed by the HAL/S compiler by storing it in memory (as a 16-bit `INTEGER`), and presenting its address as the actual argument to `%SVC(...)`.  Thus at the AP-101S assembly-language level the the `SVC` instruction, it still corresponds to the description given above where `n` is a structure or array ... but a structure or array containing a single halfword field or entry.  In other words, using just an integer literal for `n` would be appropriate if the service required no additional data beyond the service type.
+
+Typically in PASS/PFS, this scheme is implemented by macros (i.e., `REPLACE` statements) that hide the complexity from the programmer, while simultaneously but less-helpfully hiding it also from us.
+
+Consider the example of I/O via `SVC`.  From the viewpoint of the PASS/PFS coder, I/O operations are not handled via `%SVC(n);` statements, but rather by `DIO(n);` statements.  However, `DIO` is really just defined (via include-file IOMACS.hal) as
+<pre>
+  REPLACE DIO(SN) BY "%SVC (SN)" ;                                      000008  
+</pre>
+so the coder is being tricked ... in a nice way.
+
+A sample invocation of `DIO(n)` might be the following,
+<pre>
+      DIO(CDIV_DATA_WRT); /* WRITE AFTER CHECKSUM SVC CALL */           022400CE
+</pre>
+There are many possibilities for `n` other than `CDIV_DATA_WRT`.  However, confining our attention in this example just to `CDIV_DATA_WRT`, it's defined by the statement
+<pre>
+  MMURMUW(CDIV_DATA_WRT,0,VMM_NAME1,VMM_NAME1-STRUCTURE,                011100CF
+  VMM_CMPLT,NO_WATE,STAT,0,BIN'001' )                                   011101CF
+  ;                                                                     011100CF
+</pre>
+whose immediate meaning is obscured by the use of the macro `MMURMUW`, which is defined as
+<pre>
+  REPLACE MMURMUW(SN, WDCT, LOC, ATRB, EVNT, WTFLG, STFLG, BLK, MFID) BY000111  
+  "STRUCTURE `SN`_PL RIGID DENSE: 1 DSVCNO INTEGER, 1 DUNUSED BIT(3),   000112  
+ 1 DNOCS BIT(1),                                                        000113  
+ 1 DRMTE BIT(1), 1 DSYNT BIT(1), 1 DCOMF BIT(1), 1 DICCR BIT(1),        000114  
+ 1 DTTAG BIT(1), 1 DWAIT BIT(1), 1 DPRTR BIT(1), 1 DSTRQ BIT(1),        000115  
+ 1 DOTTY BIT(1), 1 DMFID BIT(3), 1 DDEV INTEGER, 1 DOPCODE INTEGER,     000116  
+ 1 DPRIO INTEGER, 1 DWDCT INTEGER, 1 DLOC NAME ATRB, 1 DEVNT NAME       000117  
+   EVENT LATCHED, 1 DBLOCK INTEGER;                                     000118  
+ DECLARE SN `SN`_PL-STRUCTURE INITIAL(IOSVC,OFF,OFF,ON,OFF,OFF,OFF,OFF, 000119  
+   WTFLG,ON,STFLG,ON,MFID,MMUDEV,MMUWCD,MMUPRI,WDCT,NAME(LOC),          000120  
+   NAME(EVNT),BLK)" ;                                                   000121  
+</pre>
+And there are a few other macros thrown in there too, such as `REPLACE IOSVC BY "24"`, but this example is getting rather lengthy, so I won't pursue all of those to their ultimate definitions here.
+
+Pulling all of that altogether, after expansions of all the macros, the invocation of `%SVC` really looks like this (as cleaned up a bit for readability:
+<pre>
+ STRUCTURE CDIV_DATA_WRT_PL RIGID DENSE: 
+     1 DSVCNO INTEGER, 
+     1 DUNUSED BIT(3),
+     1 DNOCS BIT(1),
+     1 DRMTE BIT(1), 
+     1 DSYNT BIT(1), 
+     1 DCOMF BIT(1), 
+     1 DICCR BIT(1),
+     1 DTTAG BIT(1), 
+     1 DWAIT BIT(1), 
+     1 DPRTR BIT(1), 
+     1 DSTRQ BIT(1),
+     1 DOTTY BIT(1), 
+     1 DMFID BIT(3), 
+     1 DDEV INTEGER, 
+     1 DOPCODE INTEGER,
+     1 DPRIO INTEGER, 
+     1 DWDCT INTEGER, 
+     1 DLOC NAME VMM_NAME1-STRUCTURE, 
+     1 DEVNT NAME EVENT LATCHED, 
+     1 DBLOCK INTEGER;
+ DECLARE CDIV_DATA_WRT CDIV_DATA_WRT_PL-STRUCTURE 
+         INITIAL(24,OFF,OFF,ON,OFF,OFF,OFF,OFF,
+         VMM_CMPLT,ON,ON,ON,BIN'001',11,5,000,
+         0,NAME(VMM_NAME1),NAME(VMM_CMPLT),0); 
+ ...
+ %SVC(CDIV_DATA_WRITE); /* SVC 24 */
+</pre>
+Recall that in Intermetrics HAL/S, the `INTEGER` datatype is a halfword (16 bits), while `INTEGER DOUBLE` is a fullword (32 bits).  So as I posited earlier, the very first halfword of the structure `n` does indeed contain the `SVC` type in this example, namely 24.
 
 ## Inventory of Explicit Usage in PASS
+
+Lacking adequate FCOS or PASS documentation to describe all of the `SVC` type and their associated parameter arrays, it falls to us in this section to perform an inventory of all PASS source code using the procedure described in the example in the preceding section for every `SVC` type appearing in actual PASS source code.  (It is predictable that after a substantial portion of this very-difficult task has been accomplished, contemporary documentation will magically appear which simply gives all of the answers and obsoletes the work already done, but we can't concern ourselves with that near-certainty.)
 
 * 0x2C (44), `DISABPL`
 * 0x2D (45), `ENABPL`
