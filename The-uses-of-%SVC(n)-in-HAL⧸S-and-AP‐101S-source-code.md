@@ -13,7 +13,7 @@ Adequate documentation about this topic is not available anywhere, in so far as 
 
 First, the easy stuff:  In general, an `%SVC(n);` statement in HAL/S compiles essentially directly to an invocation of the AP-101S instruction `SVC`.  
 
-The `SVC` instruction ("supervisor call") itself is somewhat in the [Space Shuttle Model AP-101S Principles of Operation](https://www.ibiblio.org/apollo/Shuttle/Shuttle%20GPC%20Software%20Model%20AP-101S.pdf#page=200).  Basically, what the "supervisor call" does is to trigger an interrupt, and what the interrupt service routine is supposed to do when that happens is the part that's not documented, i.e. the part we try to understand here we try to understand here.
+The `SVC` instruction ("supervisor call") itself is documented somewhat in the [Space Shuttle Model AP-101S Principles of Operation](https://www.ibiblio.org/apollo/Shuttle/Shuttle%20GPC%20Software%20Model%20AP-101S.pdf#page=200).  Basically, what the "supervisor call" does is to trigger an interrupt, and what the interrupt service routine is supposed to do when that happens is the part that's not documented, i.e. the part we try to understand here we try to understand here.
 
 ## `SVC` How-To
 
