@@ -95,7 +95,7 @@ Recall that in Intermetrics HAL/S, the `INTEGER` datatype is a halfword (16 bits
 
 ## Inventory of Explicit Usage in PASS
 
-Lacking adequate FCOS or PASS documentation to describe all of the `SVC` type and their associated parameter arrays, it falls to us in this section to perform an inventory of all PASS source code using the procedure described in the example in the preceding section for every `SVC` type appearing in actual PASS source code.  (It is predictable that after a substantial portion of this very-difficult task has been accomplished, contemporary documentation will magically appear which simply gives all of the answers and obsoletes the work already done, but we can't concern ourselves with that near-certainty.)
+Lacking adequate FCOS or PASS documentation to describe all of the `SVC` types and their associated parameter arrays, it falls to us in this section to perform an inventory of all PASS source code using the procedure described in the example in the preceding section for every `SVC` type appearing in actual PASS source code.  (It is predictable that after a substantial portion of this very-difficult task has been accomplished, contemporary documentation will magically appear which simply gives all of the answers and obsoletes the work already done, but we can't concern ourselves with that near-certainty.)
 
 * 0x2C (44), `DISABPL`
 * 0x2D (45), `ENABPL`
