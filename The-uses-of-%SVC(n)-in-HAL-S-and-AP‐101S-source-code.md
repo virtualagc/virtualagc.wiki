@@ -16,7 +16,11 @@ The `SVC` instruction ("supervisor call") itself is in fact documented well in t
 
 ## Inventory of Explicit Usage in PASS
 
-TBD
+* 0x2C (44), `DISABPL`
+* 0x2D (45), `ENABPL`
+* 0x2E (46), `DISABNSPL`
+
+TBD: See BMOMACS.hal
 
 ## Inventory of Passive Usage in PASS
 
