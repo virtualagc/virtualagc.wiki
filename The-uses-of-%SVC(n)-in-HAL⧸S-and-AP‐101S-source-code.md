@@ -109,9 +109,30 @@ TBD
 
 ## `%SVCI(n)`
 
-Besides `%SVC(n)`, the Backup Flight Software (BFS) version of the HAL/S compiler &mdash; i.e., **HALSFC** invoked with the command-line switch `--bfs` &mdash; additionally recognizes invocations of the form `%SVCI(n)`.  Indeed, they are _required_ sometimes by the BFS compiler, but are not recognized or supported in any way by the Primary Flight Software (PFS) version of the compiler.  They too translate ultimately to `SVC` instructions after compilation, but not quite in the same way as `%SVC(n)` would.
+Besides `%SVC(n)`, the Backup Flight Software (BFS) version of the HAL/S compiler &mdash; i.e., **HALSFC** invoked with the command-line switch `--bfs` &mdash; additionally recognizes invocations of the form `%SVCI(n)`.  Indeed, `%SVCI(n)` is _required_ sometimes by the BFS compiler, but is not recognized or supported in any way by the Primary Flight Software (PFS) version of the compiler.  It too translates ultimately to an `SVC` instructions after compilation, but not quite in the same way as `%SVC(n)` would.
 
-These `%SVCI(n)` invocations appear the end of a `PROGRAM`.  In BFS, execution is organized into chains in which one `PROGRAM` after another is executed in sequence, and an `%SVCI(n)` informs the operating system either that chaining is being done to the next `PROGRAM` in the sequence (`%SVCI(NEXT)`, where `NEXT` is equal to 0) or that the chain has come to an end (`%SVCI(QUIT)`, where `QUIT` is equal to -1).
+The distinction is that:
+
+* `%SVC(n)` compiles to the AP-101S instruction `SVC d(R1)`.  What this means is that the object `n` is supposed to reside in the program's _data section_, whose address is conventionally stored in the CPU's general-register `R1`.  In this scheme, `d` is the numerical displacement into the data section at which object `n` is stored.  So in other words, `d(R1)` is the address of `n` in memory.
+* `%SVCI(n)` compiles to the AP-101S instruction `SVC n(R3)`.  This is similar to the above, except that when `R3` is used as the base register (versus `R1` as used above), it is treated by the CPU to mean "don't use any base register".  Or in different words, `n` is essentially treated as an _immediate value_ passed directly to the CPU rather than being used to construct an address.  My guess would be that "SVCI" actually stands for "SVC Immediate".
+
+What "immediate values" can be used with `%SVCI`?  I think that the allowed values and some clue as to their interpretation can be found in this table in BFS's EQU.asm:
+<pre>
+*        FOLLOWING MNEMONICS FOR 'SVC' LISTING CROSS-REFERENCE          00012700
+*  CALL    WD 0 OF PARAMETER LIST/DESCRIPTION                           00012900
+QUIT     EQU   X'FFFF'        RETURN TO DISPATCHER & DETACH SELF.       00013100
+*                             NO PARAMETER LIST                         00013200
+NEXT     EQU   0              RETURN TO DISPATCHER. NO PARAMETER LIST   00013400
+RESTART  EQU   X'000F'        SOFTWARE RESTART                          00013600
+SUBLIBER EQU   X'0014'        HAL/S SUBROUTINE LIBRARY ERROR RECOVERY   00013800
+APIO     EQU   X'0015'        APERIODIC I/O REQUEST                     00014000
+ATTACH   EQU   X'0016'        INSERT MODULE IN SCHEDULE &/OR SET        00014200
+*                             INITIAL ENTRY (CARRY=1)                   00014300
+DETACH   EQU   X'0017'        REMOVE MODULE FROM SCHEDULE               00014500
+STOP     EQU   X'0018'        HALT MODULE & DETACH                      00014700
+</pre>
+
+In practice, every invocation of `%SVCI` in the surviving BFS source code is either `%SVCI(NEXT)` or `%SVCI(QUIT)`.  These `%SVCI(n)` invocations appear the end of a `PROGRAM`.  In BFS, execution is organized into chains in which one `PROGRAM` after another is executed in sequence.  I believe that `%SVCI(NEXT)` informs the operating system either that chaining is being done to the next `PROGRAM` in the sequence, whereas `%SVCI(QUIT)` informs it that the chain has come to an end.
 
 In HAL/S test programs here at Virtual AGC that are intended to be compilable with both the PFS and BFS forms of the HAL/S compiler, we'll typically end these programs with a line that looks like:
 <pre>
@@ -123,7 +144,7 @@ This is a form of [conditional compilation (CARDTYPE)](https://www.ibiblio.org/a
 
 It may happen that people are confused when seeing this into thinking that perhaps they should end their own source code with `%SVC(0)`.  They should _not_ do so.
 
-`%SVCI(n)` will probably not need to be discussed any further here, but some additional explanation can be [found here](https://www.ibiblio.org/apollo/HAL.html#dangers).  You will, however, find that the info just given about `%SVCI(n)` is relevant in the next section below.
+Some additional explanation can be [found here](https://www.ibiblio.org/apollo/HAL.html#dangers).
 
 ## Inventory of Usage in BFS
 
@@ -161,18 +182,4 @@ What's going on here is speculation, but I think that it relates to the discussi
 
 Both `ABT_CNTL` and `BEC` themselves end with `%SVCI(NEXT)`, so it's easy to imagine them being run with an depleted execution chain, setting up the execution chain with some desired sequence of `PROGRAM`'s, and finally ending with `%SVCI(NEXT)` to proceed to the beginning of the now-full execution chain.
 
-There is additional info supporting my theory if we look into uses of the `SVC` instruction in BFS AP-101S assembly-language source code.  For one thing, we find this table in EQU.asm:
-<pre>
-*        FOLLOWING MNEMONICS FOR 'SVC' LISTING CROSS-REFERENCE          00012700
-*  CALL    WD 0 OF PARAMETER LIST/DESCRIPTION                           00012900
-QUIT     EQU   X'FFFF'        RETURN TO DISPATCHER & DETACH SELF.       00013100
-*                             NO PARAMETER LIST                         00013200
-NEXT     EQU   0              RETURN TO DISPATCHER. NO PARAMETER LIST   00013400
-RESTART  EQU   X'000F'        SOFTWARE RESTART                          00013600
-SUBLIBER EQU   X'0014'        HAL/S SUBROUTINE LIBRARY ERROR RECOVERY   00013800
-APIO     EQU   X'0015'        APERIODIC I/O REQUEST                     00014000
-ATTACH   EQU   X'0016'        INSERT MODULE IN SCHEDULE &/OR SET        00014200
-*                             INITIAL ENTRY (CARRY=1)                   00014300
-DETACH   EQU   X'0017'        REMOVE MODULE FROM SCHEDULE               00014500
-STOP     EQU   X'0018'        HALT MODULE & DETACH                      00014700
-</pre>
+> **Aside**:  You may wonder how the actual interrupt-service routine that's triggered when the `SVC` instruction is eventually executed knows how to distinguish between `%SVC` (which passes an address to `SVC`) and `%SVCI` (which passes an immediate number to `SVC`).  The answer is that I don't know for sure, but I feel pretty confident that neither 0 (`NEXT`) nor -1 (`QUIT`) is going to be a memory address at which a string can reside, so it may be just as simple as range-checking the operand.
