@@ -17,19 +17,18 @@ The `SVC` instruction ("supervisor call") itself is documented somewhat in the [
 
 ## `SVC` How-To
 
-Here's now I _think_ it works, though I'm not sure that my simple description below captures every usage case in surviving software.  
+Here's now I _think_ it works in PASS. For BFS, you should instead see the section ["Inventory of Usage in BFS"](#inventory-of-usage-in-bfs) below.
 
 A HAL/S statement like `%SVC(n)` is processed by the compiler like this:
 
-* In PASS/PFS, `n` represents a kind of array or structure in which the first halfword is a code indicating the type of service requested, and the subsequent entries or fields provide a parameter list for processing that service.  
-* In BFS, `n` is a literal string, or else a `CHARACTER` variable, of the form 'ATTACH _ProgramName_' or 'DETACH _ProgramName_', and I'm not sure yet how much it follows my description here in this section.  See ["Inventory of Usage in BFS"](#inventory-of-usage-in-bfs) below.
+* `n` represents a kind of array or structure in which the first halfword is a code indicating the type of service requested, and the subsequent entries or fields provide a parameter list for processing that service.  
 * The compiler's AP-101S code-generator emits a `SVC` instruction whose operand is a pointer to the object `n` described above.
 
-> **Note**: It occasionally happens in PASS/PFS that `n` is simply an integer literal representing the `SVC` type.  `SVC` types are all _small_ numbers in the range 0-255, so any such literal would be processed by the HAL/S compiler by storing it in memory (as a 16-bit `INTEGER`), and presenting its address as the actual argument to `%SVC(...)`.  Thus at the AP-101S assembly-language level of the `SVC` instruction, it still corresponds to the description given above where `n` is a structure or array ... but a structure or array containing a single halfword field or entry.  In other words, using just an integer literal for `n` would be appropriate if the service required no additional data beyond the service type.
+> **Note**: It occasionally happens in PASS/PFS that `n` is simply an integer literal representing the `SVC` type.  `SVC` types are all numbers in the range 0-255, and any such literal would be processed by the HAL/S compiler by storing it in memory (as a 16-bit `INTEGER`), and presenting its address as the actual argument to `%SVC(...)`.  Thus at the AP-101S assembly-language level of the `SVC` instruction, it still corresponds to the description given above where `n` is a structure or array ... but a structure or array containing a single halfword field or entry.  In other words, using just an integer literal for `n` would be appropriate if the service required no additional data beyond the service type.
 
 Typically in PASS/PFS, this scheme is implemented by macros (i.e., `REPLACE` statements) that hide the complexity from the programmer, while simultaneously but less-helpfully hiding it also from us.
 
-Consider the example of I/O via `SVC`.  From the viewpoint of the PASS/PFS coder, I/O operations are not handled via `%SVC(n)`, but rather by `DIO(n)` statements.  However, `DIO` is really just defined (via include-file IOMACS.hal) as
+As an illustration, consider the example of I/O via `SVC`.  From the viewpoint of the PASS/PFS coder, I/O operations are not handled via `%SVC(n)`, but rather by `DIO(n)` statements.  However, `DIO` is really just defined (via include-file IOMACS.hal) as
 <pre>
   REPLACE DIO(SN) BY "%SVC (SN)" ;                                      000008  
 </pre>
@@ -93,6 +92,12 @@ Pulling all of that altogether, after expansions of all the macros, the invocati
 </pre>
 Recall that in Intermetrics HAL/S, the `INTEGER` datatype is a halfword (16 bits), while `INTEGER DOUBLE` is a fullword (32 bits).  So as I posited earlier, the very first halfword of the structure `n` does indeed contain the `SVC` type in this example, namely 24.
 
+Thus:  The interrupt-service routine triggered by `%SVC(CDIV_DATA_WRT)` would be expected to:
+
+1. Check the address it's given.
+2. Looking at the first halfword, see that service 24 is requested.
+3. Knowing that a `CDIV_DATA_WRT_PL-STRUCTURE` is used for service 24, it should do whatever's required based on the parameters in that structure. 
+
 ## Inventory of Explicit Usage in PASS
 
 Lacking adequate FCOS or PASS documentation to describe all of the `SVC` types and their associated parameter arrays, it falls to us in this section to perform an inventory of all PASS source code using the procedure described in the example in the preceding section for every `SVC` type appearing in actual PASS source code.  (It is predictable that after a substantial portion of this very-difficult task has been accomplished, contemporary documentation will magically appear which simply gives all of the answers and obsoletes the work already done, but we can't concern ourselves with that near-certainty.)
@@ -140,7 +145,7 @@ Y %SVCI(0);
 </pre> 
 This is a form of [conditional compilation (CARDTYPE)](https://www.ibiblio.org/apollo/HAL.html#cardtype), in which the `Y` in column 1 is automatically turned into a `C` (full-line comment) for the PFS form of the compiler, but to a blank for the BFS form of the compiler.
 
-> **Aside**:  You may observe that it would have been more logical to use `%SVCI(-1)` above.  You are correct, but the HAL/S compiler technically requires an integer literal or a variable as the parameter for `%SVCI(n)`.  But as you may recall `-1` is not a literal integer in HAL/S, but rather is an arithmetical expression in which the operator `-` acts on the literal number `1`. So `%SVCI(-1)` is a syntactical error in HAL/S.  An alternative would be to use `DECLARE I INTEGER INITIAL(-1)` along with `%SVCI(I)`.  Ultimately, though, with no underlying BOS to interpret any of it anyway, I just went with `%SVCI(0)` as the technically-misleading but least-invasive alternative.
+> **Aside**:  You may observe that it would have been more logical to use `%SVCI(-1)` above.  You are correct, but the HAL/S compiler technically requires an integer literal or a variable as the parameter for `%SVCI(n)`.  But as you may recall `-1` is not a literal integer in HAL/S, but rather is an arithmetical expression in which the operator `-` acts on the literal number `1`. So `%SVCI(-1)` is a syntactical error in HAL/S.  With no underlying BOS to interpret any of it anyway, I just went with `%SVCI(0)`.
 
 It may happen that people are confused when seeing this into thinking that perhaps they should end their own source code with `%SVC(0)`.  They should _not_ do so.
 
