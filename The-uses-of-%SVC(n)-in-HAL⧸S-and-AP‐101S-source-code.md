@@ -22,7 +22,7 @@ Here's now I _think_ it works, though I'm not sure that my simple description be
 A HAL/S statement like `%SVC(n)` is processed by the compiler like this:
 
 * In PASS/PFS, `n` represents a kind of array or structure in which the first halfword is a code indicating the type of service requested, and the subsequent entries or fields provide a parameter list for processing that service.  
-* In BFS, `n` is a literal string of the form 'ATTACH _ProgramName_' or 'DETACH _ProgramName_', and I'm not sure yet how much it follows my description here in this section.  See ["Inventory of Usage in BFS"](#inventory-of-usage-in-bfs) below.
+* In BFS, `n` is a literal string, or else a `CHARACTER` variable, of the form 'ATTACH _ProgramName_' or 'DETACH _ProgramName_', and I'm not sure yet how much it follows my description here in this section.  See ["Inventory of Usage in BFS"](#inventory-of-usage-in-bfs) below.
 * The compiler's AP-101S code-generator emits a `SVC` instruction whose operand is a pointer to the object `n` described above.
 
 > **Note**: It occasionally happens in PASS/PFS that `n` is simply an integer literal representing the `SVC` type.  `SVC` types are all _small_ numbers in the range 0-255, so any such literal would be processed by the HAL/S compiler by storing it in memory (as a 16-bit `INTEGER`), and presenting its address as the actual argument to `%SVC(...)`.  Thus at the AP-101S assembly-language level of the `SVC` instruction, it still corresponds to the description given above where `n` is a structure or array ... but a structure or array containing a single halfword field or entry.  In other words, using just an integer literal for `n` would be appropriate if the service required no additional data beyond the service type.
@@ -140,7 +140,19 @@ In BFS HAL/S source code we have, all `%SVC(n);` statements can be found in one 
 * `%SVC('DETACH ABT_CNTL');`
 * `%SVC('DETACH ME_HIP_IN');`
 
-These statements are interesting, in that what is passed as an argument to `%SVC(n)` is a literal character string rather than a number.  Recall, though, that in HAL/S each string is represented by a so-called "string designator", which is a 32-bit integer that provides the string's length (minus 1) and its location in memory, so that `%SVC(n)` is actually still being fed a number.
+These statements are interesting, in that what is passed as an argument to `%SVC(n)` is a literal character string rather than a number.  
+
+Also interestingly, though purely of academic interest, the HAL/S User's Guide states the following:
+
+<img width="610" height="220" alt="Screenshot at 2026-06-01 22-53-55" src="https://github.com/user-attachments/assets/1a755d63-3aa6-46fd-9965-c0a3a7d73a1e" />
+
+However, that document is quite PASS-centric, so it's unclear how seriously we should apply its comments to BFS.  In fact, `%SVC('...')` statements with literal strings do fail to compile in the PASS/PFS version of the HAL/S compiler, though compilation with `n` as a `CHARACTER` variable does succeed.
+
+But theoretical points about PASS/PFS aside, in the expression `%SVC(n)`, `n` is actually a _pointer_ to the particular character string, which is encoded in memory as:
+
+* First byte:  Maximum allocated length for the string (0-255).
+* Second byte:  Current number of characters in the string.
+* Third byte and beyond:  The actual characters of the string, encoded in the DEU character set.
 
 What's going on here is speculation, but I think that it relates to the discussion of `%SVCI(n)` in the preceding section.  I think that the interrupt-service routine in BOS that is triggered by `%SVC(n)` is capable of interpreting strings like these, and that the action it takes is:
 
