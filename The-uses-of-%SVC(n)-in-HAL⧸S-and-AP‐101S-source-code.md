@@ -142,7 +142,7 @@ In BFS HAL/S source code we have, all `%SVC(n)` invocations can be found in one 
 
 These statements are interesting, in that what is passed as an argument to `%SVC(n)` is a literal character string rather than a number.  
 
-Also interestingly, though purely of academic interest, the HAL/S User's Guide states the following:
+Also interestingly, though purely of academic interest, the [_HAL/S-FC User's Manual_](https://www.ibiblio.org/apollo/Shuttle/HAL_S-FC%20User's%20Manual%20Nov%202005.pdf#page=91) states the following:
 
 > <img width="610" height="220" alt="Screenshot at 2026-06-01 22-53-55" src="https://github.com/user-attachments/assets/1a755d63-3aa6-46fd-9965-c0a3a7d73a1e" />
 
