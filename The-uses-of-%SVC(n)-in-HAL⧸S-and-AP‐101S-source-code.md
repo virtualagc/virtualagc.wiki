@@ -4,7 +4,7 @@
 * [`SVC` How-To](#svc-how-to)
 * [Inventory of Explicit Usage in PASS](#inventory-of-explicit-usage-in-pass)
 * [Inventory of Passive Usage in PASS](#inventory-of-passive-usage-in-pass)
-* [`%SVCI(n)`](#svci(n))
+* [`%SVCI(n)`](#svcin)
 * [Inventory of Usage in BFS](#inventory-of-usage-in-bfs)
 
 ## Introduction
