@@ -11,7 +11,7 @@
 
 Adequate documentation about this topic is not available anywhere, in so far as I'm aware, so I thought it might be useful to collect what little we understand or can guess about it in wiki form as it's discovered.  
 
-First, the easy stuff:  In general, an `%SVC(n);` statement in HAL/S compiles essentially directly to an invocation of the AP-101S instruction `SVC`.  
+First, the easy stuff:  In general, an `%SVC(n)` invocation in HAL/S compiles essentially directly to an invocation of the AP-101S instruction `SVC`.  
 
 The `SVC` instruction ("supervisor call") itself is documented somewhat in the [Space Shuttle Model AP-101S Principles of Operation](https://www.ibiblio.org/apollo/Shuttle/Shuttle%20GPC%20Software%20Model%20AP-101S.pdf#page=200).  Basically, what the "supervisor call" does is to trigger an interrupt, and what the interrupt service routine is supposed to do when that happens is the part that's not documented, i.e. the part we try to understand here.
 
@@ -29,11 +29,11 @@ A HAL/S statement like `%SVC(n)` is processed by the compiler like this:
 
 Typically in PASS/PFS, this scheme is implemented by macros (i.e., `REPLACE` statements) that hide the complexity from the programmer, while simultaneously but less-helpfully hiding it also from us.
 
-Consider the example of I/O via `SVC`.  From the viewpoint of the PASS/PFS coder, I/O operations are not handled via `%SVC(n);` statements, but rather by `DIO(n);` statements.  However, `DIO` is really just defined (via include-file IOMACS.hal) as
+Consider the example of I/O via `SVC`.  From the viewpoint of the PASS/PFS coder, I/O operations are not handled via `%SVC(n)`, but rather by `DIO(n)` statements.  However, `DIO` is really just defined (via include-file IOMACS.hal) as
 <pre>
   REPLACE DIO(SN) BY "%SVC (SN)" ;                                      000008  
 </pre>
-so the coder is being tricked ... in a nice way.
+so the coder is being tricked into using `%SVC` ... in a nice way.
 
 A sample invocation of `DIO(n)` might be the following,
 <pre>
@@ -109,9 +109,9 @@ TBD
 
 ## `%SVCI(n)`
 
-Besides `%SVC(n)`, the Backup Flight Software (BFS) version of the HAL/S compiler &mdash; i.e., **HALSFC** invoked with the command-line switch `--bfs` &mdash; additionally recognizes statements of the form `%SVCI(n);`.  Indeed, they are _required_ sometimes by the BFS compiler, but are not recognized or supported in any way by the Primary Flight Software (PFS) version of the compiler.  They too translate ultimately to `SVC` instructions after compilation, but not quite in the same way as `%SVC(n);` would.
+Besides `%SVC(n)`, the Backup Flight Software (BFS) version of the HAL/S compiler &mdash; i.e., **HALSFC** invoked with the command-line switch `--bfs` &mdash; additionally recognizes invocations of the form `%SVCI(n)`.  Indeed, they are _required_ sometimes by the BFS compiler, but are not recognized or supported in any way by the Primary Flight Software (PFS) version of the compiler.  They too translate ultimately to `SVC` instructions after compilation, but not quite in the same way as `%SVC(n)` would.
 
-These `%SVCI(n);` statements appear the end of a `PROGRAM`.  In BFS, execution is organized into chains in which one `PROGRAM` after another is executed in sequence, and an `%SVCI(n);` informs the operating system either that chaining is being done to the next `PROGRAM` in the sequence (`%SVCI(NEXT);`, where `NEXT` is equal to 0) or that the chain has come to an end (`%SVCI(QUIT);`, where `QUIT` is equal to -1).
+These `%SVCI(n)` invocations appear the end of a `PROGRAM`.  In BFS, execution is organized into chains in which one `PROGRAM` after another is executed in sequence, and an `%SVCI(n)` informs the operating system either that chaining is being done to the next `PROGRAM` in the sequence (`%SVCI(NEXT)`, where `NEXT` is equal to 0) or that the chain has come to an end (`%SVCI(QUIT)`, where `QUIT` is equal to -1).
 
 In HAL/S test programs here at Virtual AGC that are intended to be compilable with both the PFS and BFS forms of the HAL/S compiler, we'll typically end these programs with a line that looks like:
 <pre>
@@ -119,9 +119,9 @@ Y %SVCI(0);
 </pre> 
 This is a form of [conditional compilation (CARDTYPE)](https://www.ibiblio.org/apollo/HAL.html#cardtype), in which the `Y` in column 1 is automatically turned into a `C` (full-line comment) for the PFS form of the compiler, but to a blank for the BFS form of the compiler.
 
-> **Aside**:  You may observe that it would have been more logical to use `%SVCI(-1);` above.  You are correct, but the HAL/S compiler technically requires an integer literal or a variable as the parameter for `%SVCI(n)`.  But as you may recall `-1` is not a literal integer in HAL/S, but rather is an arithmetical expression in which the operator `-` acts on the literal number `1`. So `%SVCI(-1)` is a syntactical error in HAL/S.  An alternative would be to use `DECLARE I INTEGER INITIAL(-1);` along with `%SVCI(I)`.  Ultimately, though, with no underlying BOS to interpret any of it anyway, I just went with `%SVCI(0)` as the technically-misleading but least-invasive alternative.
+> **Aside**:  You may observe that it would have been more logical to use `%SVCI(-1)` above.  You are correct, but the HAL/S compiler technically requires an integer literal or a variable as the parameter for `%SVCI(n)`.  But as you may recall `-1` is not a literal integer in HAL/S, but rather is an arithmetical expression in which the operator `-` acts on the literal number `1`. So `%SVCI(-1)` is a syntactical error in HAL/S.  An alternative would be to use `DECLARE I INTEGER INITIAL(-1)` along with `%SVCI(I)`.  Ultimately, though, with no underlying BOS to interpret any of it anyway, I just went with `%SVCI(0)` as the technically-misleading but least-invasive alternative.
 
-It may happen that people are confused when seeing this into thinking that perhaps they should end their own source code with `%SVC(0);`.  They should _not_ do so.
+It may happen that people are confused when seeing this into thinking that perhaps they should end their own source code with `%SVC(0)`.  They should _not_ do so.
 
 `%SVCI(n)` will probably not need to be discussed any further here, but some additional explanation can be [found here](https://www.ibiblio.org/apollo/HAL.html#dangers).  You will, however, find that the info just given about `%SVCI(n)` is relevant in the next section below.
 
@@ -129,7 +129,7 @@ It may happen that people are confused when seeing this into thinking that perha
 
 We have only small fragments of Backup Flight Software (BFS) source code, so we can't really gather a complete list of supervisor calls.  Recognize too that the underlying operating system differed in BFS vs PASS, namely the Backup Operating System (BOS) for the one and the Flight Control Operating System (FCOS) for the other, so there's no _a priori_ reason to think there's much or any correspondence between their supervisor calls.
 
-In BFS HAL/S source code we have, all `%SVC(n);` statements can be found in one of two modules, namely `ABT_CNTL` ("ABORT CONTROL SEQUENCE") and `BEC` ("BACKUP EVENTS CONTROLLER"):
+In BFS HAL/S source code we have, all `%SVC(n)` invocations can be found in one of two modules, namely `ABT_CNTL` ("ABORT CONTROL SEQUENCE") and `BEC` ("BACKUP EVENTS CONTROLLER"):
 
 * `%SVC('ATTACH OMS_RCS_XFD');`
 * `%SVC('ATTACH OPS_1_SEQ_AC');`
