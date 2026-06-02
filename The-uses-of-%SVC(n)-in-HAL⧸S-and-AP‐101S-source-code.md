@@ -60,7 +60,7 @@ whose immediate meaning is obscured by the use of the macro `MMURMUW`, which is 
 </pre>
 And there are a few other macros thrown in there too, such as `REPLACE IOSVC BY "24"`, but this example is getting rather lengthy, so I won't pursue all of those to their ultimate definitions here.
 
-Pulling all of that altogether, after expansions of all the macros, the invocation of `%SVC` really looks like this (as cleaned up a bit for readability:
+Pulling all of that altogether, after expansions of all the macros, the invocation of `%SVC(CDIV_DATA_WRT)` really looks like this (as cleaned up a bit for readability:
 <pre>
  STRUCTURE CDIV_DATA_WRT_PL RIGID DENSE: 
      1 DSVCNO INTEGER, 
