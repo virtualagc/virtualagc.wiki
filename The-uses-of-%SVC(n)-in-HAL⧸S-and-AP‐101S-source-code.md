@@ -393,15 +393,15 @@ Here, `VMM_CMPLT` and `VMM_NAME1` are global variables used only by service 24 a
 
 ### `SVC` Type 25 (0x19)
 
-I have no explanation of service 25 in plain English, but PASS comments imply that it is a "CONFIGURATION MANAGEMENT REQUEST".
+Service 25 is more complex than other services, in the sense that the functionality is determined not only by the service type (25) given by the first halfword of the parameter structure, but also by a "request" type given by the second halfword of the parameter structure. Indeed, depending on the request type, there may even be differences based on an "op" type given by the _the LSB_ of third halfword as well.
 
-Service 25 is more complex than other services, in the sense that the functionality is determined not only by the service type (25) given by the first halfword of the parameter structure, but also by a "request" type given by the second halfword of the parameter structure. Indeed, depending on the request type, there may even be differences based on an "op" type given by the third halfword. The parameter structure itself varies depending on the request type and (where used) the op type as well
+In all cases, service type 25 is invoked via `%SVC(NM)` or `%CMR(NM)`, but the nature of the parameter structure `NM` varies depending on the request type and (where used) the op type as described in the following subsections.
 
 #### Request Type 1 Op Type 1
 
-(CMRMACS.hal)
+I have no explanation of service 25, request 1, op 1 in plain English, but PASS comments (in CMRMACS.hal) imply that it is a "CONFIGURATION MANAGEMENT REQUEST".  Comments in ARAGPCSW.hal indicate that it may "REDUNDANCY MANAGE[s] THE SYNC DISCRETES AFTER UPDATING THE SVC PARAMETER LIST."
 
-Service 25 is invoked by `%SVC(NM)` or `%BFCRUNCO(NM)`, where `NM` is a structure of type
+The parameter structure `NM` has the form
 <pre>
   STRUCTURE <i>XXX</i>_PL RIGID DENSE:
       1  CMSVC  INTEGER,  /* 25 */
@@ -410,38 +410,114 @@ Service 25 is invoked by `%SVC(NM)` or `%BFCRUNCO(NM)`, where `NM` is a structur
       1  CMBFS  BIT(1),
       1  CMSYNC BIT(1),
       1  CMMM   BIT(1),
-      1  CMOP   BIT(8);   /* BIN'00000001' */
+      1  CMOP   BIT(8);   /* 1 */
 </pre>
 In PASS, a couple of structures with this pattern are declared in order to be used with `%SVC(NM)`:
 
-* `AIBV_RM_DSC`, with `CMBFS` = `ON`, `CMSYNC` = `OFF`, `CMMM` = `OFF`.
-* `ARAV_SNIN`, with `CMBFS` = `ON`, `CMSYNC` = `OFF`, `CMMM` = `OFF`.
-
-TBD
+* `AIBV_RM_DSC`, with defaults `CMBFS` = `ON`, `CMSYNC` = `OFF`, `CMMM` = `OFF`.
+* `ARAV_SNIN`, with defaults `CMBFS` = `ON`, `CMSYNC` = `OFF`, `CMMM` = `OFF`.
 
 #### Request Type 1, Op Type 2
 
-(RDISMACS.hal)
+I have no plain-English description of service 25, request 1, op 2, and there are no uses of it in PASS (as far as I can tell) from which to derive a meaning from program comments.  Of course, that also means there's no reason to implement it either.
+
+The parameter structure `NM` has the form
+<pre>
+  STRUCTURE <i>XXX</i>_PL RIGID:
+      1   CMSVCRD INTEGER,   /* 25 */
+      1   CMREQRD INTEGER,   /* 1 */
+      1   CMOPRD  INTEGER,   /* 2 */
+      1   CMLOCRD NAME ATRB;
+</pre>
 
 #### Request Type 1, Op Type 3
 
-(SETDMACS.hal)
+I have no plain-English description of service 25, request 1, op 3.
+
+The parameter structure `NM` has the form
+<pre>
+  STRUCTURE <i>XXX</i>_PL RIGID DENSE: 
+      1  CMSVCS  INTEGER,  /* 25 */
+      1  CMREQS  INTEGER,  /* 1 */
+      1  CMOPS   INTEGER,  /* 3 */
+      1  CMASKS  BIT(16),
+      1  CMASK2S BIT(16);
+</pre>
+Several structures of this type are defined in PASS software to act as arguments for `%SVC(NM)`:
+
+* `AIB_DISC_OUT` (AIBGPCLO.hal `GPC_LOCATOR`), with defaults `CMASKS` = 0x0040 and `CMASK2S` = 0x0000.
+* `AIB_DISC_OUT` (AIBGPCLO.hal or ARAGPCSW.hal `GPC_SWITCH_MONITOR`), with defaults `CMASKS` = 0x0100 and `CMASK2S` = 0x0000.
 
 #### Request Type 1, Op Type 4
 
-(RSTDMACS.hal)
+I have no plain-English description of service 25, request 1, op 3.
+
+The parameter structure `NM` has the form
+<pre>
+  STRUCTURE <i>XXX</i>_PL RIGID DENSE:
+      1  CMSVCRS INTEGER,  /* 25 */
+      1  CMREQRS INTEGER,  /* 1 */
+      1  CMOPRS  INTEGER,  /* 4 */
+      1  CMASKRS BIT(16),
+      1  CMASK2RS BIT(16);
+</pre>
+Several structures of this type are defined in PASS software to act as arguments for `%SVC(NM)`:
+
+* `AIBV_RSET_DISC` (AIBGPCLO.hal `GPC_LOCATOR`), with defaults `CMASKRS` = 0x0100 and `CMASK2RS` = 0x0000.
+* `ARAV_RSET_DISC` (ARAGPCSW.hal `GPC_SWITCH_MONITOR`), with defaults `CMASKRS` = 0x0100 and `CMASK2RS` = 0x0000.
 
 #### Request Type 2, Op Type 1
 
-(CAMEMACS.hal)
+I have no plain-English description of service 25, request 2, op 1, but comments in VCMCSLMT.hal refer to it as "SET/RESET FAIL DISCRETE".
+
+The parameter structure `NM` has the form
+<pre>
+  STRUCTURE <i>XXX</i>_PL RIGID:
+      1    CMSVCEX INTEGER,  /* 25 */
+      1    CMREQEX INTEGER,  /* 2 */
+      1    CMOPEX  INTEGER,  /* 1 */
+      1    CMASKEX BIT(16);
+</pre>
+Several structures of this type are defined in PASS software to act as arguments for `%SVC(NM)`:
+
+* `CVCV_SFD` (CVGGTSCO.hal), with default `CMASKEX` = 0x0000
+* `ARC_DISCRETE_PARMS` (ARCGPC.hal `GPC_RECONFIGURATION`), with default `CMASKEX` = 0x0000
+* `ARC_CAM_CLEAR` (ARCGPC.hal `GPC_RECONFIGURATION`), with default `CMASKEX` = 0x0000
+* `ARF_CAM_CLEAR` (ARFDPSCO.hal `GPC_MEMORY_ITEM_PROCESSOR`), with default `CMASKEX` = 0x0000
+
 
 #### Request Type 2, Op Type 2
 
-(CAMIMACS.hal)
+I have no plain-English description of service 25, request 2, op 2, but comments in VCMSLMT.hal refer to it as "LOAD TEST REGISTER MACRO".
+
+The parameter structure `NM` has the form
+<pre>
+  STRUCTURE <i>XXX</i>_PL RIGID:
+      1    CMSVCIN INTEGER,  /* 25 */
+      1    CMREQIN INTEGER,  /* 2 */
+      1    CMOPIN  INTEGER,  /* 2 */
+      1    CMASKIN BIT(16);
+</pre>
+Several structures of this type are defined in PASS software to act as arguments for `%SVC(NM)`:
+
+* `CVCV_VTR_LD` (CVGGTSCO.hal), with default `CMASKIN` = 0x0000
+* `ARC_CAM_DIA` (ARCGPC.hal `GPC_RECONFIGURATION`), with default `CMASKIN` = 0x0000
+* `ARF_CAM_DIA` (ARFDPSCO.hal `GPC_MEMORY_ITEM_PROCESSOR`), with default `CMASKIN` = 0x0000
 
 #### Request Type 3
 
-(TRCMACS.hal)
+I have no plain-English description of service 25, request 3.
+
+The parameter structure `NM` has the form
+<pre>
+  STRUCTURE <i>XXX</i>_PL RIGID:
+      1  CMSVC  INTEGER,  /* 25 */
+      1  CMREQ  INTEGER;  /* 3 */
+</pre>
+
+A single structure of this time is declared for use as an argument to `%SVC(NM)`:
+
+* `RESET_TRACE` (ARFDPSCO.hal `GPC_MEMORY_ITEM_PROCESSOR`)
 
 ### `SVC` Type 26 (0x1A)
 
@@ -771,7 +847,7 @@ TBD
 
 ### `SVC` Type 43 (0x2B)
 
-TBD
+(FXFLMACS.hal)
 
 
 ### `SVC` Type 44 (0x2C)
@@ -824,12 +900,42 @@ See service 44 above.
 
 ### `SVC` Type 47 (0x2F)
 
-TBD
+Program comments in PASS file CTRMACS.hal have the following to say about service 47:
+<pre>
+C * TITLE      -     RESET COUNTER REPLACE MACRO                     *  000300AA
+C *                                                                  *  000400AA
+C * PURPOSE    -     SETS UP SVC PARAMETER LIST AND ISSUES SVC TO    *  000500AA
+C *                  RESET FCOS NORMAL ERROR COUNTERS FOR A GIVEN    *  000600AA
+C *                  DEVICE ID                                       *  000700AA
+C *                                                                  *  000800AA
+C *                  NOTE: CURRENT IMPLEMENTATION DOES NOT ALLOW     *  000900AA
+C *                        FOR RESETTING OF DEU OR GSE SPECIAL       *  001000AA
+C *                        ERROR COUNTERS                            *  001100AA
+</pre>
 
+Service 47 is invoked by `%SVC(SM)` or `RESET_CTR(SN)`, where `SN` is a structure of the form
+<pre>
+  STRUCTURE `SN`_PL RIGID:
+      1 CTRSVCNO INTEGER,  /* 47 */
+      1 CTRDEVID INTEGER;
+</pre>
+
+A couple of structures of this type are declared in PASS for use with `%SVC(SN)`:
+
+* `PMUIO` (SPCPPC.hal `SPC_PPCOMM`), with `CTRDEVID` = 10 "PMU DEVICE ID" (according to IOMACS.hal).  The program comments refer to this as "ERROR COUNTER RESET FOR PMU".
+* `RESET_NSP_CTR` (AIESIP.hal `SYSTEM_INTERFACE_PROCESSOR`), with `CTRDEVID` = 24 "NSP DEVICE ID" (according to IOMACS.hal).
 
 ### `SVC` Type 48 (0x30)
 
-TBD
+I have no description of service type 48, except that it is included among the "CONFIGURATION MANAGEMENT REQUEST MACROS" in CMRMACS.hal.
+
+Service 48 is invoked with `%SVC(NM)` or `BFCRUNCO(NM)`, where `NM` is declared as an `INTEGER` variable initialized as 48.  There is no additional data, so no parameter structure is required.
+
+Several PASS files declare such an integer, `BFCCO`, and then run `%SVCO(BFCCO)`, namely
+
+* AIBGPCLO.hal (`GPC_LOCATOR`).  The comments refer to `BFCRUNCO(BFCCO)` as "RESET BFC RUN DISCRETE".
+* ARXRSBUS.hal (`REDUNDANT_SET_BUS_CONFIGURATION_CHANGE`).
+* ASMAUX.hal (`ASM_AUX_DPS`).  
 
 
 ### `SVC` Type 49 (0x31)
