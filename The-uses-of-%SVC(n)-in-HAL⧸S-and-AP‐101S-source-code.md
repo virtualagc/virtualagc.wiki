@@ -3,12 +3,112 @@
 * [Introduction](#introduction)
 * [`%SVC` How-To](#svc-how-to)
 * [`%SVC` Usage in PASS](#svc-usage-in-pass)
+    * [`SVC` Type 0 (0x00)](#svc-type-0-0x00)
+    * [`SVC` Type 1 (0x01)](#svc-type-1-0x01)
+    * [`SVC` Type 2 (0x02)](#svc-type-2-0x02)
+    * [`SVC` Type 3 (0x03)](#svc-type-3-0x03)
+    * [`SVC` Type 4 (0x04)](#svc-type-4-0x04)
+    * [`SVC` Type 5 (0x05)](#svc-type-5-0x05)
+    * [`SVC` Type 6 (0x06)](#svc-type-6-0x06)
+    * [`SVC` Type 7 (0x07)](#svc-type-7-0x07)
+    * [`SVC` Type 8 (0x08)](#svc-type-8-0x08)
+    * [`SVC` Type 9 (0x09)](#svc-type-9-0x09)
+    * [`SVC` Type 10 (0x0A)](#svc-type-10-0x0A)
+    * [`SVC` Type 11 (0x0B)](#svc-type-11-0x0B)
+    * [`SVC` Type 12 (0x0C)](#svc-type-12-0x0C)
+    * [`SVC` Type 13 (0x0D)](#svc-type-13-0x0D)
+    * [`SVC` Type 14 (0x0E)](#svc-type-14-0x0E)
+    * [`SVC` Type 15 (0x0F)](#svc-type-15-0x0F)
+    * [`SVC` Type 16 (0x10)](#svc-type-16-0x10)
+    * [`SVC` Type 17 (0x11)](#svc-type-17-0x11)
+    * [`SVC` Type 18 (0x12)](#svc-type-18-0x12)
+    * [`SVC` Type 19 (0x13)](#svc-type-19-0x13)
+    * [`SVC` Type 20 (0x14)](#svc-type-20-0x14)
+    * [`SVC` Type 21 (0x15)](#svc-type-21-0x15)
+    * [`SVC` Type 22 (0x16)](#svc-type-22-0x16)
+    * [`SVC` Type 23 (0x17)](#svc-type-23-0x17)
+    * [`SVC` Type 24 (0x18)](#svc-type-24-0x18)
+    * [`SVC` Type 25 (0x19)](#svc-type-25-0x19)
+    * [`SVC` Type 26 (0x1A)](#svc-type-26-0x1A)
+    * [`SVC` Type 27 (0x1B)](#svc-type-27-0x1B)
+    * [`SVC` Type 28 (0x1C)](#svc-type-28-0x1C)
+    * [`SVC` Type 29 (0x1D)](#svc-type-29-0x1D)
+    * [`SVC` Type 30 (0x1E)](#svc-type-30-0x1E)
+    * [`SVC` Type 31 (0x1F)](#svc-type-31-0x1F)
+    * [`SVC` Type 32 (0x20)](#svc-type-32-0x20)
+    * [`SVC` Type 33 (0x21)](#svc-type-33-0x21)
+    * [`SVC` Type 34 (0x22)](#svc-type-34-0x22)
+    * [`SVC` Type 35 (0x23)](#svc-type-35-0x23)
+    * [`SVC` Type 36 (0x24)](#svc-type-36-0x24)
+    * [`SVC` Type 37 (0x25)](#svc-type-37-0x25)
+    * [`SVC` Type 38 (0x26)](#svc-type-38-0x26)
+    * [`SVC` Type 39 (0x27)](#svc-type-39-0x27)
+    * [`SVC` Type 40 (0x28)](#svc-type-40-0x28)
+    * [`SVC` Type 41 (0x29)](#svc-type-41-0x29)
+    * [`SVC` Type 42 (0x2A)](#svc-type-42-0x2A)
+    * [`SVC` Type 43 (0x2B)](#svc-type-43-0x2B)
+    * [`SVC` Type 44 (0x2C)](#svc-type-44-0x2C)
+    * [`SVC` Type 45 (0x2D)](#svc-type-45-0x2D)
+    * [`SVC` Type 46 (0x2E)](#svc-type-46-0x2E)
+    * [`SVC` Type 47 (0x2F)](#svc-type-47-0x2F)
+    * [`SVC` Type 48 (0x30)](#svc-type-48-0x30)
+    * [`SVC` Type 49 (0x31)](#svc-type-49-0x31)
+    * [`SVC` Type 50 (0x32)](#svc-type-50-0x32)
+    * [`SVC` Type 51 (0x33)](#svc-type-51-0x33)
+    * [`SVC` Type 52 (0x34)](#svc-type-52-0x34)
+    * [`SVC` Type 53 (0x35)](#svc-type-53-0x35)
+    * [`SVC` Type 54 (0x36)](#svc-type-54-0x36)
+    * [`SVC` Type 55 (0x37)](#svc-type-55-0x37)
+    * [`SVC` Type 56 (0x38)](#svc-type-56-0x38)
+    * [`SVC` Type 57 (0x39)](#svc-type-57-0x39)
+    * [`SVC` Type 58 (0x3A)](#svc-type-58-0x3A)
+    * [`SVC` Type 59 (0x3B)](#svc-type-59-0x3B)
+    * [`SVC` Type 60 (0x3C)](#svc-type-60-0x3C)
+    * [`SVC` Type 61 (0x3D)](#svc-type-61-0x3D)
+    * [`SVC` Type 62 (0x3E)](#svc-type-62-0x3E)
+    * [`SVC` Type 63 (0x3F)](#svc-type-63-0x3F)
+    * [`SVC` Type 64 (0x40)](#svc-type-64-0x40)
+    * [`SVC` Type 65 (0x41)](#svc-type-65-0x41)
+    * [`SVC` Type 66 (0x42)](#svc-type-66-0x42)
+    * [`SVC` Type 67 (0x43)](#svc-type-67-0x43)
+    * [`SVC` Type 68 (0x44)](#svc-type-68-0x44)
+    * [`SVC` Type 69 (0x45)](#svc-type-69-0x45)
+    * [`SVC` Type 70 (0x46)](#svc-type-70-0x46)
+    * [`SVC` Type 71 (0x47)](#svc-type-71-0x47)
+    * [`SVC` Type 72 (0x48)](#svc-type-72-0x48)
+    * [`SVC` Type 73 (0x49)](#svc-type-73-0x49)
+    * [`SVC` Type 74 (0x4A)](#svc-type-74-0x4A)
+    * [`SVC` Type 75 (0x4B)](#svc-type-75-0x4B)
+    * [`SVC` Type 76 (0x4C)](#svc-type-76-0x4C)
+    * [`SVC` Type 77 (0x4D)](#svc-type-77-0x4D)
+    * [`SVC` Type 78 (0x4E)](#svc-type-78-0x4E)
+    * [`SVC` Type 79 (0x4F)](#svc-type-79-0x4F)
+    * [`SVC` Type 80 (0x50)](#svc-type-80-0x50)
+    * [`SVC` Type 81 (0x51)](#svc-type-81-0x51)
+    * [`SVC` Type 82 (0x52)](#svc-type-82-0x52)
+    * [`SVC` Type 83 (0x53)](#svc-type-83-0x53)
+    * [`SVC` Type 84 (0x54)](#svc-type-84-0x54)
+    * [`SVC` Type 85 (0x55)](#svc-type-85-0x55)
+    * [`SVC` Type 86 (0x56)](#svc-type-86-0x56)
+    * [`SVC` Type 87 (0x57)](#svc-type-87-0x57)
+    * [`SVC` Type 88 (0x58)](#svc-type-88-0x58)
+    * [`SVC` Type 89 (0x59)](#svc-type-89-0x59)
+    * [`SVC` Type 90 (0x5A)](#svc-type-90-0x5A)
+    * [`SVC` Type 91 (0x5B)](#svc-type-91-0x5B)
+    * [`SVC` Type 92 (0x5C)](#svc-type-92-0x5C)
+    * [`SVC` Type 93 (0x5D)](#svc-type-93-0x5D)
+    * [`SVC` Type 94 (0x5E)](#svc-type-94-0x5E)
+    * [`SVC` Type 95 (0x5F)](#svc-type-95-0x5F)
+    * [`SVC` Type 96 (0x60)](#svc-type-96-0x60)
+    * [`SVC` Type 97 (0x61)](#svc-type-97-0x61)
+    * [`SVC` Type 98 (0x62)](#svc-type-98-0x62)
+    * [`SVC` Type 99 (0x63)](#svc-type-99-0x63)
 * [`%SVCI` vs `%SVC`](#svci-vs-svc)
 * [`%SVC` Usage in BFS](#svc-usage-in-bfs)
 
 ## Introduction
 
-Adequate documentation about this topic is not available anywhere, in so far as I'm aware, so I thought it might be useful to collect what little we understand or can guess about it in wiki form as it's discovered.  
+Documentation about the HAL/S `%SVC` macro and the related AP-101S instruction `SVC` that's adequate for creating AP-101S emulators suitable for use with Space Shuttle flight software is not available anywhere, in so far as I'm aware, so I thought it might be useful to collect what little we understand or can guess about it in wiki form as it's discovered.  
 
 First, the easy stuff:  In general, an `%SVC(n)` invocation in HAL/S compiles essentially directly to an invocation of the AP-101S instruction `SVC`.  
 
@@ -101,13 +201,557 @@ Thus:  The interrupt-service routine triggered by `%SVC(CDIV_DATA_WRT)` would be
 
 Lacking adequate FCOS or PASS documentation to describe all of the `SVC` types and their associated parameter arrays, it falls to us in this section to perform an inventory of all PASS source code using the procedure described in the example in the preceding section for every `SVC` type appearing in actual PASS source code.  (It is predictable that after a substantial portion of this very-difficult task has been accomplished, contemporary documentation will magically appear which simply gives all of the answers and obsoletes the work already done, but we can't concern ourselves with that near-certainty.)
 
-* 0x2C (44), `DISABPL`
-* 0x2D (45), `ENABPL`
-* 0x2E (46), `DISABNSPL`
+### `SVC` Type 0 (0x00)
 
-TBD: See BMOMACS.hal
+TBD
 
-## `%SVCI vs `%SVC`
+
+### `SVC` Type 1 (0x01)
+
+TBD
+
+
+### `SVC` Type 2 (0x02)
+
+TBD
+
+
+### `SVC` Type 3 (0x03)
+
+TBD
+
+
+### `SVC` Type 4 (0x04)
+
+TBD
+
+
+### `SVC` Type 5 (0x05)
+
+TBD
+
+
+### `SVC` Type 6 (0x06)
+
+TBD
+
+
+### `SVC` Type 7 (0x07)
+
+TBD
+
+
+### `SVC` Type 8 (0x08)
+
+TBD
+
+
+### `SVC` Type 9 (0x09)
+
+TBD
+
+
+### `SVC` Type 10 (0x0A)
+
+TBD
+
+
+### `SVC` Type 11 (0x0B)
+
+TBD
+
+
+### `SVC` Type 12 (0x0C)
+
+TBD
+
+
+### `SVC` Type 13 (0x0D)
+
+TBD
+
+
+### `SVC` Type 14 (0x0E)
+
+TBD
+
+
+### `SVC` Type 15 (0x0F)
+
+TBD
+
+
+### `SVC` Type 16 (0x10)
+
+TBD
+
+
+### `SVC` Type 17 (0x11)
+
+TBD
+
+
+### `SVC` Type 18 (0x12)
+
+TBD
+
+
+### `SVC` Type 19 (0x13)
+
+TBD
+
+
+### `SVC` Type 20 (0x14)
+
+TBD
+
+
+### `SVC` Type 21 (0x15)
+
+TBD
+
+
+### `SVC` Type 22 (0x16)
+
+TBD
+
+
+### `SVC` Type 23 (0x17)
+
+TBD
+
+
+### `SVC` Type 24 (0x18)
+
+I can't tell you the purpose of service 24 in plain English, but here are some direct quotes from the PASS source-code file DMPMMMSG.hal that I think are relevant, with the passages I feel are _particularly_ relevant in **boldface**:
+<pre>
+C PURPOSE:     MM MESSAGE PROCESSOR HANDLES REQUESTS FROM THE GROUND    000100BB
+C              VIA THE GSE OR ONBOARD VIA MCDS (MM CONTROL DISPLAY).    000200BB
+C              TYPES OF REQUESTS HANDLED ARE:                           000300BB
+<b>C                   (1) WRITE 1-128 BLOCKS OF DATA(512 16-BIT WORDS PER 000400CC
+C                       BLOCK) TO MM - DATA SENT VIA LDB ONLY AND       000500BB
+C                       WRITTEN TO MM ADDRESS PROVIDED IN REQUEST       000600BB</b>
+C                   (2) READ 1-128 BLOCKS FROM MM AND DUMP VIA LDB ONLY 000700CC
+C                       MM ADDRESS PROVIDED IN REQUEST                  000800BB
+C                   (3) READ LOAD BLOCK FROM MM. MM ADRESS DERIVED FROM 000900BB
+C                       PHASE TABLE .LOAD BLOCK MAY BE DUMPED VIA LDB.  001000BB
+C                       REQUEST FROM LDB OR SPEC FUNCTION               001100BB
+C                   (4) MERGE PATCH DATA INTO PREVIOUSLY RETRIEVED      001200BB
+C                       LOAD BLOCK. REQUEST FROM LDB OR SPEC FUNCTION   001300BB
+C                   (5) WRITE UPDATED LOAD BLOCK BACK TO MM . REQUEST   001400BB
+C                       FROM LDB OR SPEC FUNCTION                       001500BB
+C                   (6) DEU DUMP CAPABILITY DUMP DEU DATA AND SEND THE  001550CC
+C                       INFORMATION TO THE GROUND.                      001575CC
+C                                                                       001600BB
+C INPUTS       GSE MESSAGES OR MM CONTROL DISPLAY - FORMAT SAME         001700BB
+C              FOR BOTH                                                 001800BB
+C                                                                       001900BB
+C OUTPUTS      GSE RESPONSES AND/OR MM CONTROL DISPLAY                  002000BB
+</pre>
+The acronyms used above _may_ have the following meanings:
+* LDB = Launch Data Bus
+* MCD = Multifunction Cathode-Ray Tube (CRT) Display System
+* MM = Mass Memory
+* GSE = Ground Support Equipment
+
+Invocations are via the HAL/S code `%SVC(CDIV_DATA_WRT)`, where `CDIV_DATA_WRT` is the type of structure shown below.  The comments following the fields are the initial values for the fields of `CDIV_DATA_WRT` at system power-up, but may differ at the time when the `%SVC(CDIV_DATA_WRT)` actually occurs.
+<pre>
+ STRUCTURE CDIV_DATA_WRT_PL RIGID DENSE: 
+     1 DSVCNO INTEGER,                /* 24 */
+     1 DUNUSED BIT(3),                /* OFF */
+     1 DNOCS BIT(1),                  /* OFF */
+     1 DRMTE BIT(1),                  /* ON */
+     1 DSYNT BIT(1),                  /* OFF */
+     1 DCOMF BIT(1),                  /* OFF */
+     1 DICCR BIT(1),                  /* OFF */
+     1 DTTAG BIT(1),                  /* OFF */
+     1 DWAIT BIT(1),                  /* VMM_CMPLT */
+     1 DPRTR BIT(1),                  /* ON */
+     1 DSTRQ BIT(1),                  /* ON */
+     1 DOTTY BIT(1),                  /* ON */
+     1 DMFID BIT(3),                  /* BIN'001' */
+     1 DDEV INTEGER,                  /* 11 */
+     1 DOPCODE INTEGER,               /* 5 */
+     1 DPRIO INTEGER,                 /* 0 */
+     1 DWDCT INTEGER,                 /* 0 */
+     1 DLOC NAME VMM_NAME1-STRUCTURE, /* NAME(VMM_NAME1) */ 
+     1 DEVNT NAME EVENT LATCHED,      /* NAME(VMM_CMPLT) */
+     1 DBLOCK INTEGER;                /* 0 */
+
+Here, `VMM_CMPLT` and `VMM_NAME1` are global variables used only by service 24 and the following related services:  TBD.
+
+### `SVC` Type 25 (0x19)
+
+TBD
+
+
+### `SVC` Type 26 (0x1A)
+
+TBD
+
+
+### `SVC` Type 27 (0x1B)
+
+TBD
+
+
+### `SVC` Type 28 (0x1C)
+
+TBD
+
+
+### `SVC` Type 29 (0x1D)
+
+TBD
+
+
+### `SVC` Type 30 (0x1E)
+
+TBD
+
+
+### `SVC` Type 31 (0x1F)
+
+TBD
+
+
+### `SVC` Type 32 (0x20)
+
+TBD
+
+
+### `SVC` Type 33 (0x21)
+
+TBD
+
+
+### `SVC` Type 34 (0x22)
+
+TBD
+
+
+### `SVC` Type 35 (0x23)
+
+TBD
+
+
+### `SVC` Type 36 (0x24)
+
+TBD
+
+
+### `SVC` Type 37 (0x25)
+
+TBD
+
+
+### `SVC` Type 38 (0x26)
+
+TBD
+
+
+### `SVC` Type 39 (0x27)
+
+TBD
+
+
+### `SVC` Type 40 (0x28)
+
+TBD
+
+
+### `SVC` Type 41 (0x29)
+
+TBD
+
+
+### `SVC` Type 42 (0x2A)
+
+TBD
+
+
+### `SVC` Type 43 (0x2B)
+
+TBD
+
+
+### `SVC` Type 44 (0x2C)
+
+TBD `DISABPL`
+
+### `SVC` Type 45 (0x2D)
+
+TBD `ENABPL`
+
+### `SVC` Type 46 (0x2E)
+
+TBD `DISABNSPL`
+
+### `SVC` Type 47 (0x2F)
+
+TBD
+
+
+### `SVC` Type 48 (0x30)
+
+TBD
+
+
+### `SVC` Type 49 (0x31)
+
+TBD
+
+
+### `SVC` Type 50 (0x32)
+
+TBD
+
+
+### `SVC` Type 51 (0x33)
+
+TBD
+
+
+### `SVC` Type 52 (0x34)
+
+TBD
+
+
+### `SVC` Type 53 (0x35)
+
+TBD
+
+
+### `SVC` Type 54 (0x36)
+
+TBD
+
+
+### `SVC` Type 55 (0x37)
+
+TBD
+
+
+### `SVC` Type 56 (0x38)
+
+TBD
+
+
+### `SVC` Type 57 (0x39)
+
+TBD
+
+
+### `SVC` Type 58 (0x3A)
+
+TBD
+
+
+### `SVC` Type 59 (0x3B)
+
+TBD
+
+
+### `SVC` Type 60 (0x3C)
+
+TBD
+
+
+### `SVC` Type 61 (0x3D)
+
+TBD
+
+
+### `SVC` Type 62 (0x3E)
+
+TBD
+
+
+### `SVC` Type 63 (0x3F)
+
+TBD
+
+
+### `SVC` Type 64 (0x40)
+
+TBD
+
+
+### `SVC` Type 65 (0x41)
+
+TBD
+
+
+### `SVC` Type 66 (0x42)
+
+TBD
+
+
+### `SVC` Type 67 (0x43)
+
+TBD
+
+
+### `SVC` Type 68 (0x44)
+
+TBD
+
+
+### `SVC` Type 69 (0x45)
+
+TBD
+
+
+### `SVC` Type 70 (0x46)
+
+TBD
+
+
+### `SVC` Type 71 (0x47)
+
+TBD
+
+
+### `SVC` Type 72 (0x48)
+
+TBD
+
+
+### `SVC` Type 73 (0x49)
+
+TBD
+
+
+### `SVC` Type 74 (0x4A)
+
+TBD
+
+
+### `SVC` Type 75 (0x4B)
+
+TBD
+
+
+### `SVC` Type 76 (0x4C)
+
+TBD
+
+
+### `SVC` Type 77 (0x4D)
+
+TBD
+
+
+### `SVC` Type 78 (0x4E)
+
+TBD
+
+
+### `SVC` Type 79 (0x4F)
+
+TBD
+
+
+### `SVC` Type 80 (0x50)
+
+TBD
+
+
+### `SVC` Type 81 (0x51)
+
+TBD
+
+
+### `SVC` Type 82 (0x52)
+
+TBD
+
+
+### `SVC` Type 83 (0x53)
+
+TBD
+
+
+### `SVC` Type 84 (0x54)
+
+TBD
+
+
+### `SVC` Type 85 (0x55)
+
+TBD
+
+
+### `SVC` Type 86 (0x56)
+
+TBD
+
+
+### `SVC` Type 87 (0x57)
+
+TBD
+
+
+### `SVC` Type 88 (0x58)
+
+TBD
+
+
+### `SVC` Type 89 (0x59)
+
+TBD
+
+
+### `SVC` Type 90 (0x5A)
+
+TBD
+
+
+### `SVC` Type 91 (0x5B)
+
+TBD
+
+
+### `SVC` Type 92 (0x5C)
+
+TBD
+
+
+### `SVC` Type 93 (0x5D)
+
+TBD
+
+
+### `SVC` Type 94 (0x5E)
+
+TBD
+
+
+### `SVC` Type 95 (0x5F)
+
+TBD
+
+
+### `SVC` Type 96 (0x60)
+
+TBD
+
+
+### `SVC` Type 97 (0x61)
+
+TBD
+
+
+### `SVC` Type 98 (0x62)
+
+TBD
+
+
+### `SVC` Type 99 (0x63)
+
+TBD
+
+## `%SVCI` vs `%SVC`
 
 Besides `%SVC(n)`, the Backup Flight Software (BFS) version of the HAL/S compiler &mdash; i.e., **HALSFC** invoked with the command-line switch `--bfs` &mdash; additionally recognizes invocations of the form `%SVCI(n)`.  Indeed, `%SVCI(n)` is _required_ sometimes by the BFS compiler, but is not recognized or supported in any way by the Primary Flight Software (PFS) version of the compiler.  It too translates ultimately to an `SVC` instructions after compilation, but not quite in the same way as `%SVC(n)` would.
 
