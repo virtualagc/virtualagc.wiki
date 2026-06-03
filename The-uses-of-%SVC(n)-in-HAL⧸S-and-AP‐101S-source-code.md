@@ -348,6 +348,7 @@ C              FOR BOTH                                                 001800BB
 C                                                                       001900BB
 C OUTPUTS      GSE RESPONSES AND/OR MM CONTROL DISPLAY                  002000BB
 </pre>
+
 The acronyms used above _may_ have the following meanings:
 * LDB = Launch Data Bus
 * MCD = Multifunction Cathode-Ray Tube (CRT) Display System
@@ -377,8 +378,9 @@ Invocations are via the HAL/S code `%SVC(CDIV_DATA_WRT)`, where `CDIV_DATA_WRT` 
      1 DLOC NAME VMM_NAME1-STRUCTURE, /* NAME(VMM_NAME1) */ 
      1 DEVNT NAME EVENT LATCHED,      /* NAME(VMM_CMPLT) */
      1 DBLOCK INTEGER;                /* 0 */
+</pre>
 
-Here, `VMM_CMPLT` and `VMM_NAME1` are global variables used only by service 24 and the following related services:  TBD.
+Here, `VMM_CMPLT` and `VMM_NAME1` are global variables used only by service 24 and the following related services:  TBD.  The fact that the `NAME(...)` form of these variables &mdash; i.e., pointers to the variables &mdash; are provided would tend to imply that the services modify these variables.
 
 ### `SVC` Type 25 (0x19)
 
