@@ -479,15 +479,51 @@ TBD
 
 ### `SVC` Type 44 (0x2C)
 
-TBD `DISABPL`
+Services 44, 45, and 46 are interrelated.  While I cannot tell you exactly how they function, here's what I gather:
+
+* There are 5 "annunciation `COMPOOL`s" involved in handling fault messages:
+    * SSW &mdash; Systems Software (CDSANNUN.hal)
+    * GNC &mdash; Guidance, Navigation, and Control (CDKANNUN.hal)
+    * VU &mdash; Vehicle Utility (CDZANNUN.hal)
+    * SM &mdash; Systems Management (CDTANNUN.hal)
+    * PL &mdash; Payload (CDQANNUN.hal)
+* Annunciations somehow enter or leave the `COMPOOL`s via direct memory access (DMA).
+* This DMA can be protected against interrupts.
+* Services 44, 45, and 46 pertain only to the Payload annunciation `COMPOOL`.
+* Service 44 is paired with service 45 to disable and then reenable interrupt protection for the PL `COMPOOL`.
+* Service 46 is paired with service 45 to disable and then reenable "non-syncing" interrupt protection for the PL `COMPOOL`.
+* None of the three services (44, 45, 46) requires any data beyond just the service number.
+
+In HAL/S, application of these services is typically performed via macros (`REPLACE`), as in:
+<pre>
+D INCLUDE PROTMACS
+  .
+  .
+  .
+C For service 44/45:
+  INTRPT_PROT_DO(INT_LABEL); /* INT_LABEL is a new, unique identifier */
+  <i>... HAL/S statements ...</i>
+  INTRPT_PROT_END(INT_LABEL);
+  .
+  .
+  .
+C For service 46/45:
+  INTRPT_PROT_NS(<i>... HAL/S statements ...</i>);
+</pre>
+but ultimately either of these just amounts to:
+<pre>
+  %SVC(44);  /* or %SVC(46); */
+  <i>... HAL/S statements ...</i>
+  %SVC(45);
+</pre>
 
 ### `SVC` Type 45 (0x2D)
 
-TBD `ENABPL`
+See service 44 above.
 
 ### `SVC` Type 46 (0x2E)
 
-TBD `DISABNSPL`
+See service 44 above.
 
 ### `SVC` Type 47 (0x2F)
 
