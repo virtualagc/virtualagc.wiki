@@ -386,8 +386,25 @@ Here, `VMM_CMPLT` and `VMM_NAME1` are global variables used only by service 24 a
 
 ### `SVC` Type 25 (0x19)
 
-TBD
+I have no explanation of service 25 in plain English, but PASS comments imply that it is a "CONFIGURATION MANAGEMENT REQUEST".
 
+Service 25 is invoked by `%SVC(NM)` or `%BFCRUNCO(NM)`, where `NM` is a structure of type
+<pre>
+  STRUCTURE <i>XXX</i>_PL RIGID DENSE:
+      1  CMSVC  INTEGER,  /* 25 */
+      1  CMREQ  INTEGER,  /* 1 */
+      1  CMUNUSED BIT(5), /* OFF */
+      1  CMBFS  BIT(1),
+      1  CMSYNC BIT(1),
+      1  CMMM   BIT(1),
+      1  CMOP   BIT(8);   /* BIN'00000001' */
+</pre>
+In PASS, a couple of structures with this pattern are declared in order to be used with `%SVC(NM)`:
+
+* `AIBV_RM_DSC`, with `CMBFS` = `ON`, `CMSYNC` = `OFF`, `CMMM` = `OFF`.
+* `ARAV_SNIN`, with `CMBFS` = `ON`, `CMSYNC` = `OFF`, `CMMM` = `OFF`.
+
+TBD ... some confusion here with `CMR` ...
 
 ### `SVC` Type 26 (0x1A)
 
