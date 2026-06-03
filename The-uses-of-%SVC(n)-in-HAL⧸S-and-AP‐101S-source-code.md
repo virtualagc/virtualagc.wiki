@@ -1,11 +1,10 @@
 ## Contents
 
 * [Introduction](#introduction)
-* [`SVC` How-To](#svc-how-to)
-* [Inventory of Explicit Usage in PASS](#inventory-of-explicit-usage-in-pass)
-* [Inventory of Passive Usage in PASS](#inventory-of-passive-usage-in-pass)
-* [`%SVCI(n)`](#svcin)
-* [Inventory of Usage in BFS](#inventory-of-usage-in-bfs)
+* [`%SVC` How-To](#svc-how-to)
+* [`%SVC` Usage in PASS](#svc-usage-in-pass)
+* [`%SVCI` vs `%SVC`](#svci-vs-svc)
+* [`%SVC` Usage in BFS](#svc-usage-in-bfs)
 
 ## Introduction
 
@@ -15,9 +14,9 @@ First, the easy stuff:  In general, an `%SVC(n)` invocation in HAL/S compiles es
 
 The `SVC` instruction ("supervisor call") itself is documented somewhat in the [Space Shuttle Model AP-101S Principles of Operation](https://www.ibiblio.org/apollo/Shuttle/Shuttle%20GPC%20Software%20Model%20AP-101S.pdf#page=200).  Basically, what the "supervisor call" does is to trigger an interrupt, and what the interrupt service routine is supposed to do when that happens is the part that's not documented, i.e. the part we try to understand here.
 
-## `SVC` How-To
+## `%SVC` How-To
 
-Here's now I _think_ it works in PASS. For BFS, you should instead see the section ["Inventory of Usage in BFS"](#inventory-of-usage-in-bfs) below.
+Here's now I _think_ `%SVC` works in PASS. For BFS, you should instead see the section ["`%SVC` Usage in BFS"](#svc-usage-in-bfs) below.
 
 A HAL/S statement like `%SVC(n)` is processed by the compiler like this:
 
@@ -98,7 +97,7 @@ Thus:  The interrupt-service routine triggered by `%SVC(CDIV_DATA_WRT)` would be
 2. Looking at the first halfword, see that service 24 is requested.
 3. Knowing that a `CDIV_DATA_WRT_PL-STRUCTURE` is used for service 24, it should do whatever's required based on the parameters in that structure. 
 
-## Inventory of Explicit Usage in PASS
+## `%SVC` Usage in PASS
 
 Lacking adequate FCOS or PASS documentation to describe all of the `SVC` types and their associated parameter arrays, it falls to us in this section to perform an inventory of all PASS source code using the procedure described in the example in the preceding section for every `SVC` type appearing in actual PASS source code.  (It is predictable that after a substantial portion of this very-difficult task has been accomplished, contemporary documentation will magically appear which simply gives all of the answers and obsoletes the work already done, but we can't concern ourselves with that near-certainty.)
 
@@ -108,11 +107,7 @@ Lacking adequate FCOS or PASS documentation to describe all of the `SVC` types a
 
 TBD: See BMOMACS.hal
 
-## Inventory of Passive Usage in PASS
-
-TBD
-
-## `%SVCI(n)`
+## `%SVCI vs `%SVC`
 
 Besides `%SVC(n)`, the Backup Flight Software (BFS) version of the HAL/S compiler &mdash; i.e., **HALSFC** invoked with the command-line switch `--bfs` &mdash; additionally recognizes invocations of the form `%SVCI(n)`.  Indeed, `%SVCI(n)` is _required_ sometimes by the BFS compiler, but is not recognized or supported in any way by the Primary Flight Software (PFS) version of the compiler.  It too translates ultimately to an `SVC` instructions after compilation, but not quite in the same way as `%SVC(n)` would.
 
@@ -151,7 +146,7 @@ It may happen that people are confused when seeing this into thinking that perha
 
 Some additional explanation can be [found here](https://www.ibiblio.org/apollo/HAL.html#dangers).
 
-## Inventory of Usage in BFS
+## `%SVC` Usage in BFS
 
 We have only small fragments of Backup Flight Software (BFS) source code, so we can't really gather a complete list of supervisor calls.  Recognize too that the underlying operating system differed in BFS vs PASS, namely the Backup Operating System (BOS) for the one and the Flight Control Operating System (FCOS) for the other, so there's no _a priori_ reason to think there's much or any correspondence between their supervisor calls.
 
