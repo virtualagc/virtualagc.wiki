@@ -445,7 +445,7 @@ Service 35 is invoked as `%SVC(NM)` or `DO_MSK_MGMT(NM)`, where `NM` is a struct
       1  SVC_NUM  BIT(8),    /* 35 */    
       1  VAR_DATA  INTEGER;  /* defaults to 0 at power-up */
 </pre>
-This is one of the rare cases [mentioned earlier](#svc-how-to) in which the service type is confined to the LSB of the first halfword of the parameter structure, while the MSB is used as an additional data byte, namely one of the following,
+This is one of the rare cases [mentioned earlier](#svc-how-to) in which the service type is confined to the LSB (`SVC_NUM`) of the first halfword of the parameter structure, while the MSB (`REQ_TYPE`) is used as an additional data byte, namely one of the following,
 <pre>
          REPLACE  SET_BUS          BY "HEX'81'";                        007000AA
          REPLACE  SET_STRNG        BY "HEX'83'";                        009000AA
