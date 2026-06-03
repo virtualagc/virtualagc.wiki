@@ -125,6 +125,8 @@ A HAL/S statement like `%SVC(n)` is processed by the compiler like this:
 
 > **Note**: It occasionally happens in PASS/PFS that `n` is simply an integer literal representing the `SVC` type.  `SVC` types are all numbers in the range 0-255, and any such literal would be processed by the HAL/S compiler by storing it in memory (as a 16-bit `INTEGER`), and presenting its address as the actual argument to `%SVC(...)`.  Thus at the AP-101S assembly-language level of the `SVC` instruction, it still corresponds to the description given above where `n` is a structure or array ... but a structure or array containing a single halfword field or entry.  In other words, using just an integer literal for `n` would be appropriate if the service required no additional data beyond the service type.
 
+> **Note**: Since `SVC` types are all in the numerical range of 0-255, but the halfword holding the `SVC` type is 16 bits as described above, some `SVC` types save a little memory by using the MSB of the halfword to hold some additional data.  So strictly speaking, only the LSB of the first halfword gives the `SVC` type.
+
 Typically in PASS/PFS, this scheme is implemented by macros (i.e., `REPLACE` statements) that hide the complexity from the programmer, while simultaneously but less-helpfully hiding it also from us.
 
 As an illustration, consider the example of I/O via `SVC`.  From the viewpoint of the PASS/PFS coder, I/O operations are not handled via `%SVC(n)`, but rather by `DIO(n)` statements.  However, `DIO` is really just defined (via include-file IOMACS.hal) as
@@ -434,8 +436,37 @@ TBD
 
 ### `SVC` Type 35 (0x23)
 
-TBD
+I cannot describe the purpose of service 35 in plain English, but in PASS lingo it's described as "DATA PATH MASK MANAGEMENT", and as far as I know is used only in the so-called GPC switch monitor (ARAGPCSW.hal) via the `DO_MSK_MGMT` macro.
 
+Service 35 is invoked as `%SVC(NM)` or `DO_MSK_MGMT(NM)`, where `NM` is a structure of the following type
+<pre>
+  STRUCTURE MSK_STRUCT RIGID DENSE:  
+      1  REQ_TYPE BIT(8),
+      1  SVC_NUM  BIT(8),    /* 35 */    
+      1  VAR_DATA  INTEGER;  /* defaults to 0 at power-up */
+</pre>
+This is one of the rare cases [mentioned earlier](#svc-how-to) in which the service type is confined to the LSB of the first halfword of the parameter structure, while the MSG is used as an additional data byte, namely one of the following,
+<pre>
+         REPLACE  SET_BUS          BY "HEX'81'";                        007000AA
+         REPLACE  SET_STRNG        BY "HEX'83'";                        009000AA
+         REPLACE  RESET_BUS        BY "HEX'01'";                        011000AA
+         REPLACE  RESET_STRNG      BY "HEX'03'";                        013000AA
+         REPLACE  BFCS_DISENG      BY "HEX'34'";                        014000AF
+         REPLACE  RESET_CRT        BY "HEX'31'";                        014100AF
+         REPLACE  RESET_PLB        BY "HEX'38'";                        014200AF
+         REPLACE  SET_CRT          BY "HEX'A1'";                        014300AG
+         REPLACE  SET_PLB          BY "HEX'A8'";                        014400AG
+         REPLACE  RESET_BFS_FC     BY "HEX'39'";                        018500AG
+         REPLACE  IO_TERM_TO_NORM  BY "HEX'F9'";                        018600AH
+</pre>
+though only five of these are used to `DECLARE` `MSK_STRUCT` structures in PASS, namely `ARAV_RSETCRT`, `ARAV_RSETPL`, `ARAV_RSETFC`, `ARAV_IOTERM`, and `ARAV_SETLDB`.  Thus there are service 35 invocations such as `DO_MSK_MGMT(ARAV_RSETCRT)`.
+
+I presume that the `VAR_DATA` field of the parameter structure is used to specify stuff such as _which_ CRT is affected, but I have no explicit description of how it's used.  I do find that `VAR_DATA` is set to various values in PASS, in ways that hint at the usage:
+<pre>
+ ARAV_SETLDB.VAR_DATA=12;          /* MASK LDB1   DR25153   */          005930BR
+ ARAV_SETLDB.VAR_DATA=13;          /* MASK LDB2   DR25153   */          005950BR
+ ARAV_RSETCRT.VAR_DATA = 5 + J;                                         011800BJ (J = 1 TO 3)
+</pre>
 
 ### `SVC` Type 36 (0x24)
 
