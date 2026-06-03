@@ -29,6 +29,13 @@
     * [`SVC` Type 23 (0x17)](#svc-type-23-0x17)
     * [`SVC` Type 24 (0x18)](#svc-type-24-0x18)
     * [`SVC` Type 25 (0x19)](#svc-type-25-0x19)
+        * [Request Type 1, Op Type 1](#request-type-1-op-type-1)
+        * [Request Type 1, Op Type 2](#request-type-1-op-type-2)
+        * [Request Type 1, Op Type 3](#request-type-1-op-type-3)
+        * [Request Type 1, Op Type 4](#request-type-1-op-type-4)
+        * [Request Type 2, Op Type 1](#request-type-2-op-type-1)
+        * [Request Type 2, Op Type 2](#request-type-2-op-type-2)
+        * [Request Type 3](#request-type-3)
     * [`SVC` Type 26 (0x1A)](#svc-type-26-0x1A)
     * [`SVC` Type 27 (0x1B)](#svc-type-27-0x1B)
     * [`SVC` Type 28 (0x1C)](#svc-type-28-0x1C)
@@ -388,6 +395,12 @@ Here, `VMM_CMPLT` and `VMM_NAME1` are global variables used only by service 24 a
 
 I have no explanation of service 25 in plain English, but PASS comments imply that it is a "CONFIGURATION MANAGEMENT REQUEST".
 
+Service 25 is more complex than other services, in the sense that the functionality is determined not only by the service type (25) given by the first halfword of the parameter structure, but also by a "request" type given by the second halfword of the parameter structure. Indeed, depending on the request type, there may even be differences based on an "op" type given by the third halfword. The parameter structure itself varies depending on the request type and (where used) the op type as well
+
+#### Request Type 1 Op Type 1
+
+(CMRMACS.hal)
+
 Service 25 is invoked by `%SVC(NM)` or `%BFCRUNCO(NM)`, where `NM` is a structure of type
 <pre>
   STRUCTURE <i>XXX</i>_PL RIGID DENSE:
@@ -404,7 +417,31 @@ In PASS, a couple of structures with this pattern are declared in order to be us
 * `AIBV_RM_DSC`, with `CMBFS` = `ON`, `CMSYNC` = `OFF`, `CMMM` = `OFF`.
 * `ARAV_SNIN`, with `CMBFS` = `ON`, `CMSYNC` = `OFF`, `CMMM` = `OFF`.
 
-TBD ... some confusion here with `CMR` ...
+TBD
+
+#### Request Type 1, Op Type 2
+
+(RDISMACS.hal)
+
+#### Request Type 1, Op Type 3
+
+(SETDMACS.hal)
+
+#### Request Type 1, Op Type 4
+
+(RSTDMACS.hal)
+
+#### Request Type 2, Op Type 1
+
+(CAMEMACS.hal)
+
+#### Request Type 2, Op Type 2
+
+(CAMIMACS.hal)
+
+#### Request Type 3
+
+(TRCMACS.hal)
 
 ### `SVC` Type 26 (0x1A)
 
