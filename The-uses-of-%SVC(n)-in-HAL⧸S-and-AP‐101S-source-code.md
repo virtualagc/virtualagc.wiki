@@ -445,21 +445,21 @@ Service 35 is invoked as `%SVC(NM)` or `DO_MSK_MGMT(NM)`, where `NM` is a struct
       1  SVC_NUM  BIT(8),    /* 35 */    
       1  VAR_DATA  INTEGER;  /* defaults to 0 at power-up */
 </pre>
-This is one of the rare cases [mentioned earlier](#svc-how-to) in which the service type is confined to the LSB (`SVC_NUM`) of the first halfword of the parameter structure, while the MSB (`REQ_TYPE`) is used as an additional data byte, namely one of the following,
+This is one of those cases [mentioned earlier](#svc-how-to) in which the service type is confined to the LSB (`SVC_NUM`) of the first halfword of the parameter structure, while the MSB (`REQ_TYPE`) is used as an additional data byte, namely one of the following:
 <pre>
-         REPLACE  SET_BUS          BY "HEX'81'";                        007000AA
+         <b>REPLACE  SET_BUS          BY "HEX'81'";                        007000AA</b>  ARAV_SETLDB
          REPLACE  SET_STRNG        BY "HEX'83'";                        009000AA
          REPLACE  RESET_BUS        BY "HEX'01'";                        011000AA
          REPLACE  RESET_STRNG      BY "HEX'03'";                        013000AA
          REPLACE  BFCS_DISENG      BY "HEX'34'";                        014000AF
-         REPLACE  RESET_CRT        BY "HEX'31'";                        014100AF
-         REPLACE  RESET_PLB        BY "HEX'38'";                        014200AF
+         <b>REPLACE  RESET_CRT        BY "HEX'31'";                        014100AF</b>  ARAV_RSETCRT
+         <b>REPLACE  RESET_PLB        BY "HEX'38'";                        014200AF</b>  ARAV_RSETPL
          REPLACE  SET_CRT          BY "HEX'A1'";                        014300AG
          REPLACE  SET_PLB          BY "HEX'A8'";                        014400AG
-         REPLACE  RESET_BFS_FC     BY "HEX'39'";                        018500AG
-         REPLACE  IO_TERM_TO_NORM  BY "HEX'F9'";                        018600AH
+         <b>REPLACE  RESET_BFS_FC     BY "HEX'39'";                        018500AG</b>  ARAV_RSETFC
+         <b>REPLACE  IO_TERM_TO_NORM  BY "HEX'F9'";                        018600AH</b>  ARAV_IOTERM
 </pre>
-though only five of these are used to `DECLARE` `MSK_STRUCT` structures in PASS, namely `ARAV_RSETCRT`, `ARAV_RSETPL`, `ARAV_RSETFC`, `ARAV_IOTERM`, and `ARAV_SETLDB`.  Thus there are service 35 invocations such as `DO_MSK_MGMT(ARAV_RSETCRT)`.
+The associated structures, used as arguments for `%SVC(NM)` are noted above at the far right.  I've verified that the **bolded** above are used in PASS.
 
 I presume that the `VAR_DATA` field of the parameter structure is used to specify stuff such as _which_ CRT is affected, but I have no explicit description of how it's used.  I do find that `VAR_DATA` is set to various values in PASS, in ways that hint at the usage:
 <pre>
@@ -470,13 +470,225 @@ I presume that the `VAR_DATA` field of the parameter structure is used to specif
 
 ### `SVC` Type 36 (0x24)
 
-TBD
+I have no explanation of service type 36 in plain English, but PASS comments imply that it's used for "BUS RECONFIGURATION".
 
+Service 36 is invoked as `%SVC(NM)` or `RECONFIG(NM)`, where `NM` is a structure of type
+<pre>
+  STRUCTURE BUS_RECON_STRUCT RIGID DENSE:  
+      1  TYPE_IND BIT(8),
+      1  SVC_NUM BIT(8),              /* 36 */
+      1  EVNT_PTR NAME EVENT LATCHED,   
+      1  VAR_DATA1  INTEGER,          /* 0 */
+      1  VAR_DATA2  INTEGER;          /* 0 */
+</pre>
+This is one of those cases [mentioned earlier](#svc-how-to) in which the service type is confined to the LSB (`SVC_NUM`) of the first halfword of the parameter structure, while the MSB (`TYPE_IND`) is used as an additional data byte, namely one of the following,
+<pre>
+         <b>REPLACE RESET_BPM_BUS    BY  "HEX'01'";                        008000AE</b>  DIR_PARMS
+         <b>REPLACE RESET_BPM_STRNG  BY  "HEX'02'";                        009000AE</b>  DIR_PARMS
+         REPLACE RESET_BPM_ALL    BY  "HEX'03'";                        010000AE
+         <b>REPLACE ASGN_BUS         BY  "HEX'04'";                        011000AE</b>  AIBV_ASGN_BUS, ASGN_BUS_PARMS
+         <b>REPLACE ASGN_STRNG       BY  "HEX'05'";                        012000AE</b>  AIBV_ASGN_STRNG, ASGN_STRNG_PARMS
+         <b>REPLACE RESET_STRNG_ALL  BY  "HEX'06'";                        012500AG</b>  ARC_RESET_STRNG_ALL
+         <b>REPLACE MODE_STRNG       BY  "HEX'08'";                        013000AE</b>  MODE_PARMS
+         <b>REPLACE CORRECT_MODING_AND_BFS BY "HEX'07'";                   014000AG</b>  AIBV_MODING_BFS
+         <b>REPLACE ASGN_BUS_W_DELAY BY  "HEX'09'";                        015000AG</b>  ASGN_BUS_W_DELAY_PARMS
+         <b>REPLACE  TOGGLE_LDB BY  "HEX'0A'";                             016200AC</b>  DGE_TOG_LDB, VAA_LDB_SEL, VKI_LDB_SEL, AIBV_TOGGLE_LDB, AIEV_BUS_ENA
+         <b>REPLACE  SELECT_SRB_LDB  BY  "HEX'0B'";                        016400AC</b>  VBDV_BUS_SELECT
+         <b>REPLACE  SELECT_POLLING_GPC BY  "HEX'0C'";                     016600AC</b>  LDB_REC
+         <b>REPLACE RESET_BUS_ALL    BY  "HEX'0D'";                        016700AG</b>  ARC_RESET_BUS_ALL
+         <b>REPLACE TOG_BUF_ASGN     BY  "HEX'0E'";                        016800AG</b>  AIBV_TOGGLE_BUF, ARAV_BUS_ENA, TOG_BUF_PARMS, DM5V_PCMMU, DM6V_PCMMU
+         <b>REPLACE RESET_MTU_NSP    BY  "HEX'0F'";                        016900AG</b>  RESET_MTU_NSP_PARMS
+         <b>REPLACE SET_BFS_PL       BY  "HEX'10'";                        016910AG</b>  ARAV_SETPL
+         <b>REPLACE SET_BFS_DEU      BY  "HEX'11'";                        016920AG</b>  ARAV_SETCRT
+</pre>
+I have verified that all of the `TYPE_IND`s that are **bolded** above are used in PASS, but it's possible the `RESET_BPM_ALL` may have been used without my detecting it.  The associated structures, used as arguments for `%SVC(NM)` are noted above at the far right.  It's possible that the list of structures is incomplete.
+
+Regarding the fields `VAR_DATA1` and `VAR_DATA2`, I've noticed the following examples in PASS, which may be a clue as to how to use them:
+<pre>
+ DGE_TOG_LDB.VAR_DATA1 = LDB2;                                          003900AB
+ DGE_TOG_LDB.VAR_DATA1 = LDB1;                                          004100AB
+             VAA_LDB_SEL.VAR_DATA1 = CVSA_BUFFER$(SEQ_ID,SEQ_INDEX+2) + 126600AO
+ LDB_BUS_ADJUST; /* LDB BUS NBR FROM OPERATOR */                        126700AO
+       VAA_LDB_SEL.VAR_DATA1 = CVSA_BUFFER$(SEQ_ID,SEQ_INDEX+4) +       129000AZ
+        LDB_BUS_ADJUST;  /* LDB BUS NBR FROM OPERATOR */                129100AZ
+C                  *** IF PRIMARY PORT IS SELECTED, SET THE             001354AI
+C                  *** BUS RECONFIG MACRO ARGUMENT TO SELECT            001356AI
+C                  *** BUS 12.                                  (19)    001358AI
+               VBDV_BUS_SELECT.VAR_DATA1 = 12;                          001360AI
+C                                                                       001362AI
+C                  *** ELSE, THE SECONDARY PORT IS SELECTED.            001364AI
+C                  *** SET THE BUS RECONFIG MACRO ARGUMENT              001366AI
+C                  *** TO SELECT BUS 13.                        (20)    001368AI
+               VBDV_BUS_SELECT.VAR_DATA1 = 13;                          001372AI
+         VKI_LDB_SEL.VAR_DATA1 = CVKV_DW$DW3 + LDB_BUS_ADJUST;          021400AX
+         VKI_LDB_SEL.VAR_DATA1 = CVKV_DW$DW5 + LDB_BUS_ADJUST;          023600AX
+ AIBV_ASGN_BUS.VAR_DATA1 = TFCMID;                                      008100BZ
+ AIBV_ASGN_BUS.VAR_DATA2 = TFCMID;                                      008200BZ
+ AIBV_ASGN_BUS.VAR_DATA1 = 24;                                          008500BZ
+C ***                                                              ***  012175BV
+C ***  REASSIGN STRINGS 1 THRU 4 (FA01-FA04, BUSES 14-17;          ***  012180BV
+C ***  FF01-FF04, BUSES 20-23) TO THIS GPC                         ***  012190BV
+C ***                                                              ***  012195BV
+ AIBV_ASGN_STRNG.VAR_DATA2  =  TFCMID;    /* START OF DR45842 */        012200BT
+ DO FOR TEMPORARY I = 1 TO 4;                                           012300BF
+ AIBV_ASGN_STRNG.VAR_DATA1 = I;                                         012500BT
+ RECONFIG(AIBV_ASGN_STRNG);                                             012600BT
+ END;                                                                   012700BF
+C ***                                                              ***  012785BV
+C ***  REASSIGN DK BUSES 6-8 TO THIS GPC.  THIS WILL ENABLE THE    ***  012790DC
+C ***  GROUND/CREW COMMUNICATION WITH THE GPC VIA USER INTERFACE.  ***  012792DC
+C ***                                                              ***  012794BV
+ DO FOR TEMPORARY I  =  6 TO 8;                                         012900BT
+ AIBV_ASGN_BUS.VAR_DATA1  =  I;                                         013000BT
+ RECONFIG(AIBV_ASGN_BUS);                                               013100BT
+ END;                                                                   013200BT
+C ***                                                              ***  013275BV
+C ***  REASSIGN PL BUSES 10-11 AND LDB BUSES 12-13 TO THIS GPC.    ***  013280BV
+C ***  NOTE-- THE RECONFIG MACRO CALL FOR BUS 11 WILL ALSO CAUSE   ***  013285BV
+C ***  BUS 10 TO BE REASSIGNED AT THE SAME TIME.                   ***  013290BV
+C ***                                                              ***  013295BV
+ DO FOR TEMPORARY I  =  11  TO  13;                                     013300BT
+ AIBV_ASGN_BUS.VAR_DATA1  =  I;                                         013350BT
+ RECONFIG(AIBV_ASGN_BUS);                                               013400BT
+ END;                                     /* END OF DR45842 */          013500BT
+C ***                                                              ***  013585BV
+C ***  REASSIGN BUS 9 (DK4) TO GPC 0 (ISOLATE IT FROM PASS) SINCE  ***  013590DC
+C ***  WE DO NOT KNOW IF BFS IS ALREADY IN COMMAND OF IT.          ***  013592DC
+C ***  (PASS USES LOGIC IN ARA_GPC_SWITCH TO DISCERN BFS COMMAND   ***  013594DC
+C ***  OF DK1-3 VIA THE BFC CRT SWITCH DISCRETES.)                 ***  013595DC
+C ***                                                              ***  013597BV
+ AIBV_ASGN_BUS.VAR_DATA1 = 9;                                           013600BZ
+ AIBV_ASGN_BUS.VAR_DATA2 = 0;                                           013700BZ
+ RECONFIG(AIBV_ASGN_BUS);                                               013800BZ
+C ***                                                              ***  014502BV
+C ***  SET UP THE PARAMETER LIST AND ISSUE THE SVC TO ENABLE THE   ***  014503BV
+C ***  LDB.  READ THE PMU AGAIN (TO GET TIME), CONVERT THE TIME TO ***  014504CA
+C ***  PROPER FORMAT, PICK UP RUNTIME AND CLEAR THE CUMULATIVE     ***  014505CA
+C ***  MTU UPDATE TIME.                                            ***  014506CA
+C ***                                                              ***  014507CA
+ AIBV_TOGGLE_LDB.VAR_DATA1 = 12;               /* PRIMARY LDB BUS */    014520BZ
+ RECONFIG(AIBV_TOGGLE_LDB);                                             014540BZ
+C ***                                                              ***  017010BV
+C ***  REASSIGN STRINGS 1 THRU 4 (FA01-FA04, BUSES 14-17;          ***  017100BV
+C ***  FF01-FF04, BUSES 20-23) TO GPC 0                            ***  017110BV
+C ***                                                              ***  017115BV
+ AIBV_ASGN_STRNG.VAR_DATA2  =  0;    /* START OF DR45842 */             017200BT
+ DO FOR TEMPORARY I = 1 TO 4;                                           017300BF
+ AIBV_ASGN_STRNG.VAR_DATA1 = I;                                         017400BT
+ RECONFIG(AIBV_ASGN_STRNG);                                             017500BT
+ END;                                                                   017600BF
+C ***                                                              ***  017610BV
+C ***  REASSIGN DK BUSES 6 THRU 9 (DK 1-4) TO GPC 6 (CAUSES BUS    ***  017700DC
+C ***  MASK TO BE SET, BUT DOES NOT UPDATE TFCM_DEU_CMDR TABLE)    ***  017705BV
+C ***                                                              ***  017708BV
+  AIBV_ASGN_BUS.VAR_DATA2=6;  /* 6=HOUSEKEEP BUSES--NOT ASSIGN  */      017710BT
+ DO FOR TEMPORARY I = 6 TO 9;                                           017750BT
+ AIBV_ASGN_BUS.VAR_DATA1 = I;                                           017800BT
+ RECONFIG(AIBV_ASGN_BUS);                                               017850BT
+ END;                                                                   017900BT
+C ***                                                              ***  017965BV
+C ***  REASSIGN PL BUSES 10-11 AND LDB BUSES 12-13 TO GPC 6        ***  017970BV
+C ***  (CAUSES BUS MASK TO BE SET, BUT DOESN'T UPDATE THE VARIABLE ***  017975BV
+C ***  TFCM_LDB_CMDR FOR LDB BUSES). NOTE- THE RECONFIG MACRO CALL ***  017980BV
+C ***  FOR BUS 11 WILL ALSO CAUSE BUS 10 TO BE REASSIGNED TO GPC 6 ***  017990BV
+C ***                                                              ***  017995BV
+ DO FOR TEMPORARY I = 11 TO 13;                                         018020BT
+ AIBV_ASGN_BUS.VAR_DATA1 = I;                                           018040BT
+ RECONFIG(AIBV_ASGN_BUS);                                               018060BT
+ END;                                /* END OF DR45842 */               018100BT
+ AIEV_BUS_ENA.VAR_DATA1=12;                                             063320BK
+C **  RESTORE ALL BCE ELEMENTS (WHETHER BYPASSED OR NOT) FOR STRINGS    083900CE
+C **  1 THRU 5 (FA BUSES 14-17, FF BUSES 20-23, PL BUSES 10-11)         084000CE
+  DO  FOR  ARC_I  =  1  TO  5;                                          084100CE
+  ARC_RESET_STRNG_ALL.VAR_DATA1  =  ARC_I;                              084200CE
+  RESET  ARC_OVL_EVT;                                                   084300CE
+  RECONFIG(ARC_RESET_STRNG_ALL);  /* SETS ARC_OVL_EVT WHEN FINISHED */  084400CE
+  WAIT  FOR  ARC_OVL_EVT;    /*  WAIT FOR COMPLETION OF RESTORE  */     084500CE
+  END;                                                                  084600CE
+C **  RESTORE ALL BCE ELEMENTS (BYPASSED OR NOT) FOR LDB BUSES 12-13    084700CE
+  DO  FOR  ARC_I  =  12  TO  13;                                        084800CE
+  ARC_RESET_BUS_ALL.VAR_DATA1  =  ARC_I;                                084900CE
+  RESET  ARC_OVL_EVT;                                                   085000CE
+  RECONFIG(ARC_RESET_BUS_ALL);   /* SETS ARC_OVL_EVT WHEN FINISHED*/    085100CE
+  WAIT  FOR  ARC_OVL_EVT;    /*  WAIT FOR COMPLETION OF RESTORE  */     085200CE
+  END;                                 /* END OF DR45842 */             085300CE
+C***** FC/PL MODE CHANGE                                                030900AA
+         MODE_PARMS.VAR_DATA1 = ARDVL_ID_CODE;     /* STRING NO. */     031000AA
+         MODE_PARMS.VAR_DATA2 = ARDVL_ACTION_CODE; /* MODE NO. */       031100AA
+C***** COMPLETE PARAMETER LIST FOR BUS RECONFIGURATION SVC              033500AA
+         LDB_REC.VAR_DATA1 = ARDVL_BUS;                                 033600AA
+         LDB_REC.VAR_DATA2 = ARDVL_NEW_CMDR;                            033700AA
+C***** INVOKE BUS RECONFIGURATION                                       039100AA
+         ASGN_BUS_PARMS.VAR_DATA1 = ARDVL_BUS;                          039200AA
+         ASGN_BUS_PARMS.VAR_DATA2 = ARDVL_NEW_CMDR;                     039300AA
+C***** INVOKE BUS RECONFIGURATION TO REASSIGN THE DEU                   041400AA
+         ASGN_BUS_W_DELAY_PARMS.VAR_DATA1 = ARDVL_CRT + 5;  /*BUS NO.*/ 041500AA
+         ASGN_BUS_W_DELAY_PARMS.VAR_DATA2 = ARDVL_NEW_CMDR;             041600AA
+         ASGN_BUS_PARMS.VAR_DATA1 = DEU + 5; /* DK BUS NUMBER */        012700BL
+         ASGN_BUS_PARMS.VAR_DATA2 = ARXVL_CURR_CMDR;                    012800AS
+C***** DETERMINE LOWEST GPC IN OLD SET AND PUT IT IN THE                018300AA
+C***** BUS RECONFIGURATION PARM LIST                                    018400AA
+         ASGN_STRNG_PARMS.VAR_DATA2 = 0;  /* INITIAL VALUE */           018500AA
+         DO FOR TEMPORARY GPC = 1 TO 5                                  018600AH
+         UNTIL ASGN_STRNG_PARMS.VAR_DATA2 NOT = 0;                      018700AA
+         IF ARXVL_OLD_RS_MASK$(GPC+11) = ON THEN                        018800AS
+         ASGN_STRNG_PARMS.VAR_DATA2 = GPC;  /* FOUND IT */              018900AH
+         END;                                                           019000AH
+         ASGN_STRNG_PARMS.VAR_DATA1 = STRING;                           019600AA
+         IF  BUS  NOT  =  10  THEN  DO;           /* DR45842 */         020350AQ
+         ASGN_BUS_PARMS.VAR_DATA1 = BUS;                                020400AB
+         IF ARXVL_BUS_RECONFIG_XMITTERS$(BUS+1) = ON                    020500AS
+           THEN ASGN_BUS_PARMS.VAR_DATA2 = TFCMID; /* SELF IS CMDR */   020600AA
+         ELSE DO;  /* SELF IS NOT CMDR */                               020610AF
+         ASGN_BUS_PARMS.VAR_DATA2 = 6;                                  020620AH
+C***** REASSIGN STRINGS ACCORDING TO NBAT                               025200AA
+         DO FOR TEMPORARY STRING = 1 TO 4;                              025300AA
+         ASGN_STRNG_PARMS.VAR_DATA1 = STRING;                           025400AA
+         ASGN_STRNG_PARMS.VAR_DATA2 =                                   025500AA
+           TFCM_NBAT_SAVE$(STRING);  /* STRING'S NBAT ENTRY */          025600AA
+         RECONFIG(ASGN_STRNG_PARMS); /* DO BUS RECONFIGURATION */       025700AA
+         WAIT FOR BUS_RECON_EVENT;                                      025800AA
+         END;                                                           025900AA
+C***** REASSIGN PL BUSES 10-11 AND LDB BUSES 12-13 ACCORDING TO THE NBAT026000AQ
+C  **  NOTE-- THE RECONFIG MACRO CALL FOR BUS 11 WILL ALSO CAUSE        026010AQ
+C  **  BUS 10 TO BE REASSIGNED AT THE SAME TIME.  /* DR45842 */         026020AQ
+         DO FOR TEMPORARY BUS = 11 TO 13;         /* DR45842 */         026100AQ
+         ASGN_BUS_PARMS.VAR_DATA1 = BUS;                                026200AA
+         ARXVL_NBAT_INDEX = BUS - 2;                                    026300AS
+         IF BUS < 12 THEN   /* IF PL BUS */                             026400AA
+         ARXVL_NBAT_INDEX = 5;  /* USE PL NBAT INDEX */                 026500AS
+         ASGN_BUS_PARMS.VAR_DATA2 =                                     026600AA
+           TFCM_NBAT_SAVE$(ARXVL_NBAT_INDEX);  /* BUS' NBAT ENTRY */    026700AS
+         RECONFIG(ASGN_BUS_PARMS);  /* DO BUS RECONFIGURATION */        026800AA
+         WAIT FOR BUS_RECON_EVENT;                                      026900AA
+         END;                                                           027000AA
+  DIR_PARMS.VAR_DATA1=DIR_CUR_BUS;                                      005100AH
+</pre>
 
 ### `SVC` Type 37 (0x25)
 
-TBD
+I have no explanation of service type 37 in plain English, but PASS comments imply that it's "USED TO RESTORE BCE ELEMENTS".  A BCE, you'll recall, is a [Bus Control Element](https://www.ibiblio.org/apollo/Shuttle/Shuttle%20GPC%20Software%20Model%20AP-101S.pdf#page=439).
 
+Service 37 is invoked as `%SVC(NM)` or `BCEMOD(NM)`, where `NM` is a structure of type
+<pre>
+  STRUCTURE <i>XXX</i>_PL RIGID: 
+      1 DFLGSVC INTEGER, /* 37 */
+      1 DLRU INTEGER;
+</pre>
+There are various instances of this structure with differing base-names (_`XXX`_) and values of `DLRU`, all presumably associated with different BCE's:
+
+* `SAF_RESET_SERIAL_PL.DLRU` = 0
+* `RESTORE_ALL_PL.DLRU` = 0
+* `RESTORE_NSP1_PL.DLRU` = 17
+* `RESTORE_NSP2_PL.DLRU` = 18
+* `RESTART_MCIU_PL.DLRU` = 19
+* `PSP1RESET_PL.DLRU` = 20
+* `PSP2RESET_PL.DLRU` = 21
+* `PDIRESET_PL.DLRU` = 22
+* `RESTORE_NSP1_PL.DLRU` = 31
+* `RESTORE_NSP2_PL.DLRU` = 32
+
+You'll notice that BCE's are numbered from 1 through 24, so 0, 31, and 32 are not legal numbers.
 
 ### `SVC` Type 38 (0x26)
 
