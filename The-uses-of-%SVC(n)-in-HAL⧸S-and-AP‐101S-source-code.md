@@ -2,6 +2,7 @@
 
 * [Introduction](#introduction)
 * [`%SVC` How-To](#svc-how-to)
+* [Understanding Parameter Structures](#understanding-parameter-structures)
 * [`%SVC` Usage in PASS](#svc-usage-in-pass)
     * [`SVC` Type 0 (0x00)](#svc-type-0-0x00)
     * [`SVC` Type 1 (0x01)](#svc-type-1-0x01)
@@ -61,55 +62,6 @@
     * [`SVC` Type 48 (0x30)](#svc-type-48-0x30)
     * [`SVC` Type 49 (0x31)](#svc-type-49-0x31)
     * [`SVC` Type 50 (0x32)](#svc-type-50-0x32)
-    * [`SVC` Type 51 (0x33)](#svc-type-51-0x33)
-    * [`SVC` Type 52 (0x34)](#svc-type-52-0x34)
-    * [`SVC` Type 53 (0x35)](#svc-type-53-0x35)
-    * [`SVC` Type 54 (0x36)](#svc-type-54-0x36)
-    * [`SVC` Type 55 (0x37)](#svc-type-55-0x37)
-    * [`SVC` Type 56 (0x38)](#svc-type-56-0x38)
-    * [`SVC` Type 57 (0x39)](#svc-type-57-0x39)
-    * [`SVC` Type 58 (0x3A)](#svc-type-58-0x3A)
-    * [`SVC` Type 59 (0x3B)](#svc-type-59-0x3B)
-    * [`SVC` Type 60 (0x3C)](#svc-type-60-0x3C)
-    * [`SVC` Type 61 (0x3D)](#svc-type-61-0x3D)
-    * [`SVC` Type 62 (0x3E)](#svc-type-62-0x3E)
-    * [`SVC` Type 63 (0x3F)](#svc-type-63-0x3F)
-    * [`SVC` Type 64 (0x40)](#svc-type-64-0x40)
-    * [`SVC` Type 65 (0x41)](#svc-type-65-0x41)
-    * [`SVC` Type 66 (0x42)](#svc-type-66-0x42)
-    * [`SVC` Type 67 (0x43)](#svc-type-67-0x43)
-    * [`SVC` Type 68 (0x44)](#svc-type-68-0x44)
-    * [`SVC` Type 69 (0x45)](#svc-type-69-0x45)
-    * [`SVC` Type 70 (0x46)](#svc-type-70-0x46)
-    * [`SVC` Type 71 (0x47)](#svc-type-71-0x47)
-    * [`SVC` Type 72 (0x48)](#svc-type-72-0x48)
-    * [`SVC` Type 73 (0x49)](#svc-type-73-0x49)
-    * [`SVC` Type 74 (0x4A)](#svc-type-74-0x4A)
-    * [`SVC` Type 75 (0x4B)](#svc-type-75-0x4B)
-    * [`SVC` Type 76 (0x4C)](#svc-type-76-0x4C)
-    * [`SVC` Type 77 (0x4D)](#svc-type-77-0x4D)
-    * [`SVC` Type 78 (0x4E)](#svc-type-78-0x4E)
-    * [`SVC` Type 79 (0x4F)](#svc-type-79-0x4F)
-    * [`SVC` Type 80 (0x50)](#svc-type-80-0x50)
-    * [`SVC` Type 81 (0x51)](#svc-type-81-0x51)
-    * [`SVC` Type 82 (0x52)](#svc-type-82-0x52)
-    * [`SVC` Type 83 (0x53)](#svc-type-83-0x53)
-    * [`SVC` Type 84 (0x54)](#svc-type-84-0x54)
-    * [`SVC` Type 85 (0x55)](#svc-type-85-0x55)
-    * [`SVC` Type 86 (0x56)](#svc-type-86-0x56)
-    * [`SVC` Type 87 (0x57)](#svc-type-87-0x57)
-    * [`SVC` Type 88 (0x58)](#svc-type-88-0x58)
-    * [`SVC` Type 89 (0x59)](#svc-type-89-0x59)
-    * [`SVC` Type 90 (0x5A)](#svc-type-90-0x5A)
-    * [`SVC` Type 91 (0x5B)](#svc-type-91-0x5B)
-    * [`SVC` Type 92 (0x5C)](#svc-type-92-0x5C)
-    * [`SVC` Type 93 (0x5D)](#svc-type-93-0x5D)
-    * [`SVC` Type 94 (0x5E)](#svc-type-94-0x5E)
-    * [`SVC` Type 95 (0x5F)](#svc-type-95-0x5F)
-    * [`SVC` Type 96 (0x60)](#svc-type-96-0x60)
-    * [`SVC` Type 97 (0x61)](#svc-type-97-0x61)
-    * [`SVC` Type 98 (0x62)](#svc-type-98-0x62)
-    * [`SVC` Type 99 (0x63)](#svc-type-99-0x63)
 * [`%SVCI` vs `%SVC`](#svci-vs-svc)
 * [`%SVC` Usage in BFS](#svc-usage-in-bfs)
 
@@ -123,18 +75,20 @@ The `SVC` instruction ("supervisor call") itself is documented somewhat in the [
 
 ## `%SVC` How-To
 
-Here's now I _think_ `%SVC` works in PASS. For BFS, you should instead see the section ["`%SVC` Usage in BFS"](#svc-usage-in-bfs) below.
+Here's how `%SVC` works in PASS. For BFS, you should instead see the section ["`%SVC` Usage in BFS"](#svc-usage-in-bfs) below.
 
 A HAL/S statement like `%SVC(n)` is processed by the compiler like this:
 
-* `n` represents a kind of array or structure in which the first halfword is a code indicating the type of service requested, and the subsequent entries or fields provide a parameter list for processing that service.  
-* The compiler's AP-101S code-generator emits a `SVC` instruction whose operand is a pointer to the object `n` described above.
+* `n` represents a structure in which the first halfword is a code indicating the type of service requested, and the other fields of the structure provide the parameters for processing that service.  
+* The compiler's AP-101S code-generator emits a `SVC` instruction whose operand is a pointer to the structure `n` described above.
 
-> **Note**: It occasionally happens in PASS/PFS that `n` is simply an integer literal representing the `SVC` type.  `SVC` types are all numbers in the range 0-255, and any such literal would be processed by the HAL/S compiler by storing it in memory (as a 16-bit `INTEGER`), and presenting its address as the actual argument to `%SVC(...)`.  Thus at the AP-101S assembly-language level of the `SVC` instruction, it still corresponds to the description given above where `n` is a structure or array ... but a structure or array containing a single halfword field or entry.  In other words, using just an integer literal for `n` would be appropriate if the service required no additional data beyond the service type.
+> **Note**: It occasionally happens in PASS/PFS that `n` is simply an integer literal representing the `SVC` type.  `SVC` types are all numbers in the range 0-255, and any such literal would be processed by the HAL/S compiler by storing it in memory (as a 16-bit `INTEGER`), and presenting its address as the actual argument to `%SVC(...)`.  Thus at the AP-101S assembly-language level of the `SVC` instruction, it still corresponds to the description given above where `n` is a structure ... but a structure containing a single halfword field.  In other words, using just an integer literal for `n` could be appropriate if the service required no additional data beyond the service type.
 
 > **Note**: Since `SVC` types are all in the numerical range of 0-255, but the halfword holding the `SVC` type is 16 bits as described above, some `SVC` types save a little memory by using the MSB of the halfword to hold some additional data.  So strictly speaking, only the LSB of the first halfword gives the `SVC` type.
 
-Typically in PASS/PFS, this scheme is implemented by macros (i.e., `REPLACE` statements) that hide the complexity from the programmer, while simultaneously but less-helpfully hiding it also from us.
+> **Note**: There are also a few `SVC` types in which there are sub-services specified by additional fields in the parameter structure.
+
+Typically in PASS/PFS, this the structure declarations and `%SVC` invocations are implemented by macros that hide the complexity from the programmer, while simultaneously but less-helpfully hiding it also from us.  That's really irrelevant for someone implementing the service in an emulator, since only the layout of the parameter data in memory is significant in that context, but it's very relevant in doing whatever reverse engineering is needed to figure out what the services are supposed to be in the first place and how the parameter data pertains to that task.
 
 As an illustration, consider the example of I/O via `SVC`.  From the viewpoint of the PASS/PFS coder, I/O operations are not handled via `%SVC(n)`, but rather by `DIO(n)` statements.  However, `DIO` is really just defined (via include-file IOMACS.hal) as
 <pre>
@@ -198,13 +152,123 @@ Pulling all of that altogether, after expansions of all the macros, the invocati
  ...
  %SVC(CDIV_DATA_WRITE); /* SVC 24 */
 </pre>
-Recall that in Intermetrics HAL/S, the `INTEGER` datatype is a halfword (16 bits), while `INTEGER DOUBLE` is a fullword (32 bits).  So as I posited earlier, the very first halfword of the structure `n` does indeed contain the `SVC` type in this example, namely 24.
+Recall that in Intermetrics HAL/S, the `INTEGER` datatype is a halfword (16 bits).  So as I posited earlier, the very first halfword of the structure `n` does indeed contain the `SVC` type in this example, namely 24.
+
+> **Aside**:  Service 24 is actually much more complex than this, by the way, because in this example I only followed one of the many paths for tracking down the parameter structure.  [When service 24 is discussed below in more detail](#svc-type-24-0x18), you'll see many other slightly-different parameter structures used for it, as governed by the `DOPCODE` and `DWDCT` fields, depending on the exact sub-service desired.
 
 Thus:  The interrupt-service routine triggered by `%SVC(CDIV_DATA_WRT)` would be expected to:
 
-1. Check the address it's given.
-2. Looking at the first halfword, see that service 24 is requested.
-3. Knowing that a `CDIV_DATA_WRT_PL-STRUCTURE` is used for service 24, it should do whatever's required based on the parameters in that structure. 
+1. Follow the address it's given as an operand to find the actual parameter structure.
+2. Looking at the LSB of the first halfword of the parameter structure, see which particular service type is requested.
+3. Knowing what type of parameter structure is used for each service type, it should do whatever's required based on the parameters in the fields of that structure. 
+
+## Understanding Parameter Structures
+
+> **Note**:  In this section I'll be talking about some things which are implementation-specific, even though the documentation I refer to may not be fully implementation-specific.  To be clear, when I say "HAL/S" in this section, I mean specifically the Intermetrics implementation of the HAL/S compiler for the AP-101 CPU.
+
+On this wiki page, we describe the parameter structures used for the HAL/S `%SVC` statement in HAL/S terms.  However, an AP-101S emulator implementing an emulated `SVC` instruction needs to understand how the parameters needed by `SVC` are laid out in memory, rather than to understand them in an abstract HAL/S manner.  That's what I intend to cover in this section, in which we view the AP-101S "memory" as an array of 8-bit bytes.  Depending on the computer language in which an AP-101S emulator may be written, of course, it may be possible for the memory to be modeled in other ways; in C, for example, it would be possible to model memory as an array of `uint16_t` 16-bit "words".  If you have done so, you'll need to adapt the byte-based explanation given here to match the memory model used in your emulator.
+
+With that said, memory addresses in any model of the AP-101S CPU necessarily point to _halfwords_ aligned on 16-bit boundaries.  I.e., the address provided as the operand of an AP-101S `SVC` instruction would have to be multiplied by 2 in order to point to the correct location in our byte-based memory model.
+
+Parameter structures for `SVC` instructions vary widely, depending on the particular service number.  But in explaining how these parameter structures map to the memory model, we'll continue using the sample structure for service 24 that was introduced in the preceding section, since we can illustrate all of the important points using it.  Again, here is that structure, as defined in the HAL/S source code:
+<pre>
+ STRUCTURE CDIV_DATA_WRT_PL RIGID DENSE: 
+     1 DSVCNO INTEGER,                /* halfword */
+     1 DUNUSED BIT(3),                /* <b>A</b> */
+     1 DNOCS BIT(1),                  /* <b>B</b> */
+     1 DRMTE BIT(1),                  /* <b>C</b> */ 
+     1 DSYNT BIT(1),                  /* <b>D</b> */ 
+     1 DCOMF BIT(1),                  /* <b>E</b> */ 
+     1 DICCR BIT(1),                  /* <b>F</b> */
+     1 DTTAG BIT(1),                  /* <b>G</b> */ 
+     1 DWAIT BIT(1),                  /* <b>H</b> */ 
+     1 DPRTR BIT(1),                  /* <b>I</b> */ 
+     1 DSTRQ BIT(1),                  /* <b>J</b> */
+     1 DOTTY BIT(1),                  /* <b>K</b> */ 
+     1 DMFID BIT(3),                  /* <b>L</b> */ 
+     1 DDEV INTEGER,                  /* halfword */
+     1 DOPCODE INTEGER,               /* halfword */
+     1 DPRIO INTEGER,                 /* halfword */
+     1 DWDCT INTEGER,                 /* halfword */
+     1 DLOC NAME VMM_NAME1-STRUCTURE, /* halfword */
+     1 DEVNT NAME EVENT LATCHED,      /* halfword */
+     1 DBLOCK INTEGER;                /* halfword */
+</pre>
+(The significance of the **bolded** comments will be clear in a moment.)
+
+The most important thing to understand is the nature of the qualifiers `RIGID` and `DENSE`, which to the best of my knowledge are applied to _all_ parameter structures used for `%SVC`.  (Or more accurately, `DENSE` is sometimes omitted in cases where the structure could not avoid being `DENSE` anyway, which will become clear in a moment.)  The best explanation I've seen is in [section 9 of the _HAL/S Programming Course_](https://www.ibiblio.org/apollo/Shuttle/Courses/Basic%20HAL-S%20Programming%20Course/CourseSlides.pdf#page=410), which is well worth close study.  Beyond explaining just the `RIGID` and `DENSE` qualifiers, it also describes the size (in bits) and format of each datatype.  However, it's a fairly-long discussion there, so let me give you my summary:
+
+* A `RIGID` structure is one in which the ordering of the fields in memory matches those specified in the `STRUCTURE` statement itself.
+* A `DENSE` structure is one in which the packing of fields in the structure is optimized to reduce unused space, even if at the expense of ease of access.
+
+In HAL/S, the combined effect of `DENSE RIGID` in a structure is to pack all of the `BIT(n)` fields together into as few halfwords as possible, rather than to allocate a halfword (`n`&le;16) or fullword (16&lt;`n`&le;32) for each of them individually.  In the case of our example structure, this means that the various `BIT(n)` fields will be packed into a single halfword that as a collection of bits would look like:  **AAAB CDEF GHIJ KLLL**.  This comes out nicely to fill a complete halfword, but if there had been less than 16 bits, they would have been _right-justified_ in the halfword, so that the most-signicant bits of the halfword would have been 0.  Also, note that `DENSE` does not split any `BIT(n)` fields  across halfwords, so (for example, if `DMFID` had been `BIT(4)` (**LLLL**) rather than `BIT(3)` (**LLL**), 17 bits in all, then the packing would instead have been two halfwords that looked like 000<b>A AABC DEFG HIJK</b> and  0000 0000 0000 **LLLL**.
+
+How does `DENSE RIGID` affect packing of non-`BIT(n)` variables?  There is essentially no available documentation concerning HAL/S required boundary alignments for the different datatypes, and even less (i.e., zero) about how that alignment applies to fields in `DENSE RIGID` structures.  It's safe to assume that the various halfword datatypes have no alignment requirements.  (I.e., they align on halfword boundaries, and with addresses that can only point to halfwords anyway, there's really no way they can fail to be aligned.)  I assume as well that all parameter structures for `SVC` are flat, i.e. that they have maximum field depth of just 1.  Therefore, we need merely wonder how fullword and doubleword fields of types `INTEGER DOUBLE`, `SCALAR`, and `SCALAR DOUBLE` are aligned.  I should say that to date, I found no services whose parameter structures contain fullword or doubleword fields, so the question may be moot.  With that said, to answer the question we can write some HAL/S test code, compile it, and just see how the resulting data is aligned.  Consider the following HAL/S program:
+<pre>
+  TEST_RIGID_DENSE: PROGRAM;
+      STRUCTURE TEST_STRUCT RIGID DENSE:
+          1 DUMMY1 INTEGER,          /* halfword */
+          1 ID INTEGER DOUBLE,       /* fullword */
+          1 DUMMY2 INTEGER,          /* halfword */
+          1 SS SCALAR,               /* fullword */
+          1 DUMMY3 INTEGER,          /* halfword */
+          1 SD SCALAR DOUBLE;        /* doublword */
+      DECLARE S TEST_STRUCT-STRUCTURE
+          INITIAL(0, 1234567890, 0, 1.23456789E22,
+                  0, 9.87654321E22);
+  CLOSE TEST_RIGID_DENSE;
+</pre>
+And here's the relevant portion of the HAL/S compiler's code-generation report (with some annotations by me in **boldface**):
+<pre>
+00006                               #DTESTRI CSECT        ESDID= 0003
+00006 000008                                 ORG    *+2
+00008 0000                                   DC     X'0000'      <b>S.DUMMY1</b>
+00009 00000A                                 ORG    *+1          <b>alignment filler</b>
+0000A 499602D2                               DC     X'499602D2'  <b>S.ID, aligned on fullword boundary</b>
+0000C 0000                                   DC     X'0000'      <b>S.DUMMY2</b>
+0000D 00000E                                 ORG    *+1          <b>alignment filler</b>
+0000E 5329D42B                               DC     X'5329D42B'  <b>S.SS, aligned on fullword boundary</b>
+00010 0000                                   DC     X'0000'      <b>S.DUMMY3</b>
+00011 000014                                 ORG    *+3          <b>alignment filler</b>
+00014 5414EA15                               DC     X'5414EA15'  <b>S.SD, most-significant fullword, aligned on doubleword boundary</b>
+00016 B59D438E                               DC     X'B59D438E'  <b>S.SD, least-significant fullword</b>
+</pre>
+Or in summary, regardless of the `DENSE` qualification:
+
+* Fullword-datatype fields (`INTEGER DOUBLE`, `SCALAR`) are aligned on fullword boundaries in the parameter structure.
+* Doubleword-datatype fields (`SCALAR DOUBLE`) are aligned on doubleword boundaries in the parameter structure.
+
+It is also worth noting that variables declared with the `NAME` qualifier are actually _pointers_ to variables, and that in HAL/S these pointers are themselves all _halfwords_.  A pointer with the value 0x0000 is the NULL-pointer, and doesn't actually point to anything.
+
+Additionally, `EVENT` variables behave in HAL/S essentially like `BIT(1)` (`BOOLEAN`) variables &mdash; i.e., like the least-significant bit of an otherwise empty halfword &mdash; but in the underlying FCOS operating system the extra 15 bits are actually used for something.  Therefore, `EVENT` variables cannot be packed like `BIT(1)` variables are.
+
+And finally I suppose, the really obvious:  
+
+* `INTEGER` is 16-bit, 2's-complement, big-endian
+* `INTEGER DOUBLE` is 32-bit, 2's-complement, big-endian
+* `SCALAR` is 32-bit IBM Hexadecimal Floating-point
+* `SCALAR DOUBLE` is 64-bit IBM Hexadecimal Floating-point
+
+Taken altogether, in our byte-based memory model our sample structure would therefore be laid out bytewise thusly:
+
+0. MSB of `DSVCNO`
+1. LSB of `DSVCNO`
+2. `DUNUSED`, `DNOCS`, `DRMTE`, `DSYNT`, `DCOMF`, and `DICCR`, packed as the bit pattern **AAAB CDEF**
+3. `DTTAG`, `DWAIT`, `DPRTR`, `DSTRQ`, `DOTTY`, and `DMFID`, packed as the bit pattern **GHIJ KLLL**
+4. MSB of `DDEV`
+5. LSB of `DDEV`
+6. MSB of `DOPCODE`
+7. LSB of `DOPCODE`
+8. MSB of `DPRIO`
+9. LSB of `DPRIO`
+10. MSB of `DWDCT`
+11. LSB of `DWDCT`
+12. MSB of `DLOC`
+13. LSB of `DLOC`
+14. MSB of `DEVNT`
+15. LSB of `DEVNT`
+16. MSB of `DBLOCK`
+17. LSB of `DBLOCK`
 
 ## `%SVC` Usage in PASS
 
@@ -212,201 +276,408 @@ Lacking adequate FCOS or PASS documentation to describe all of the `SVC` types a
 
 ### `SVC` Type 0 (0x00)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 1 (0x01)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 2 (0x02)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 3 (0x03)
 
-TBD
+* Purpose: Service 3 processes a `SVC` instruction generated by the HAL/S `TERMINATE` statement.  See PASS CANCEL.asm.
+* Invocation by HAL/S macro `MET_SVC(SN)`
+* Setup by HAL/S macro `MET_PL`
 
+Parameter structure `SN`:
+<pre>
+  STRUCTURE MET_SVC_PL  RIGID DENSE:
+      1 REQ_TYPE   BIT(8),                                        
+      1 SVC_NUM    BIT(8),    /* 3 */
+      1 MET_LOC    NAME SCALAR DOUBLE;                            
+</pre>
 
 ### `SVC` Type 4 (0x04)
 
-TBD
+* Purpose: Processes a `SVC` instruction generated by the HAL/S `CANCEL` statement.  See PASS CANCEL.asm.
+* Invocation by AP-101S macro `CANCEL.
 
+Parameter structure, I think:
+
+* First halfword:  4
 
 ### `SVC` Type 5 (0x05)
 
+* Purpose: Service 5 processes a `SVC` instruction generated by the HAL/S `CANCEL` statement.  See PASS CANCEL.asm.
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
+
+Parameter structure:
+<pre>
 TBD
+</pre>
 
 
 ### `SVC` Type 6 (0x06)
 
-TBD
+* Purpose: Service 6 is involved in processing `SVC` instructions generated by the HAL/S `WAIT` statement.  See PASS WAIT.asm.
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 7 (0x07)
 
-TBD
+* Purpose: Service 7 is involved in processing `SVC` instructions generated by the HAL/S `WAIT` statement, and particularly `WAIT UNTIL`.  See PASS WAIT.asm.
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 8 (0x08)
 
-TBD
+* Purpose: Service 8 is involved in processing `SVC` instructions generated by the HAL/S `WAIT` statement.  See PASS WAIT.asm.
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 9 (0x09)
 
-TBD
+* Purpose: Service 9 is involved in processing `SVC` instructions generated by the HAL/S `WAIT` statement, and particularly `WAIT FOR`.  See PASS WAIT.asm.
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 10 (0x0A)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 11 (0x0B)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 12 (0x0C)
 
-TBD
+* Purpose: Service 12 processes a `SVC` instruction generated by the HAL/S `SIGNAL` statement.  See PASS file SIGNAL.asm.
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 13 (0x0D)
 
-TBD
+* Purpose: Service 13 processes a `SVC` instruction generated by the HAL/S `SET` statement.  See PASS file RESET.asm.
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 14 (0x0E)
 
-TBD
+* Purpose: Service 14 processes a `SVC` instruction generated by the HAL/S `RESET` statement.  See PASS file RESET.asm.
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 15 (0x0F)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 16 (0x10)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 17 (0x11)
 
-TBD
+* Purpose: I know that the parameter structure has 2 halfwords, and that the service has something to do with `ASL_TM_COORD`.
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 18 (0x12)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 19 (0x13)
 
-TBD
+* Purpose: Overlay memory
+* Invocation by HAL/S macro `OVERLAY(NM)`
+* Setup by HAL/S macro `OVLYLST`
 
+Parameter structure `NM`:
+<pre>
+  STRUCTURE `NM`_OVLY RIGID:                                    
+      1 OVSRCE  INTEGER,    /* 19 + 256*<i>SOURCE</i>, <i>SOURCE</i=1,2,3,4 */
+      1 OVCASE  INTEGER,                                        
+      1 OVOPSOV  INTEGER,                                       
+      1 OVEVENT NAME EVENT LATCHED,                             
+      1 OVSTAT NAME          BIT(16);                           
+</pre>
 
 ### `SVC` Type 20 (0x14)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 21 (0x15)
 
-TBD
+* Purpose: Indicates the `CLOSE` of a HAL/S `PROGRAM` or `TASK`.
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 22 (0x16)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 23 (0x17)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 24 (0x18)
 
-I can't tell you the purpose of service 24 in plain English, but here are some direct quotes from the PASS source-code file DMPMMMSG.hal that I think are relevant, with the passages I feel are _particularly_ relevant in **boldface**:
+* Purpose: Service 24 performs I/O, which means that it echanges data with various devices networked to the computer.  For a reasonably-simple explanation of the network, I'd recommend [section 2.2 of _Data Processing System Workbook_](https://www.ibiblio.org/apollo/Shuttle/DPS%20Workbook.pdf#page=25), though I admit that I don't myself see quite yet how to relate it in detail to service 24.
+* Invocation is by HAL/S `DIO(SN)`
+* Setup by various HAL/S macros, as described below
+
+Parameter structure `SN` is of the basic form
 <pre>
-C PURPOSE:     MM MESSAGE PROCESSOR HANDLES REQUESTS FROM THE GROUND    000100BB
-C              VIA THE GSE OR ONBOARD VIA MCDS (MM CONTROL DISPLAY).    000200BB
-C              TYPES OF REQUESTS HANDLED ARE:                           000300BB
-<b>C                   (1) WRITE 1-128 BLOCKS OF DATA(512 16-BIT WORDS PER 000400CC
-C                       BLOCK) TO MM - DATA SENT VIA LDB ONLY AND       000500BB
-C                       WRITTEN TO MM ADDRESS PROVIDED IN REQUEST       000600BB</b>
-C                   (2) READ 1-128 BLOCKS FROM MM AND DUMP VIA LDB ONLY 000700CC
-C                       MM ADDRESS PROVIDED IN REQUEST                  000800BB
-C                   (3) READ LOAD BLOCK FROM MM. MM ADRESS DERIVED FROM 000900BB
-C                       PHASE TABLE .LOAD BLOCK MAY BE DUMPED VIA LDB.  001000BB
-C                       REQUEST FROM LDB OR SPEC FUNCTION               001100BB
-C                   (4) MERGE PATCH DATA INTO PREVIOUSLY RETRIEVED      001200BB
-C                       LOAD BLOCK. REQUEST FROM LDB OR SPEC FUNCTION   001300BB
-C                   (5) WRITE UPDATED LOAD BLOCK BACK TO MM . REQUEST   001400BB
-C                       FROM LDB OR SPEC FUNCTION                       001500BB
-C                   (6) DEU DUMP CAPABILITY DUMP DEU DATA AND SEND THE  001550CC
-C                       INFORMATION TO THE GROUND.                      001575CC
-C                                                                       001600BB
-C INPUTS       GSE MESSAGES OR MM CONTROL DISPLAY - FORMAT SAME         001700BB
-C              FOR BOTH                                                 001800BB
-C                                                                       001900BB
-C OUTPUTS      GSE RESPONSES AND/OR MM CONTROL DISPLAY                  002000BB
+  STRUCTURE <i>XXX</i>_PL RIGID DENSE:                               
+      <b>1 DSVCNO INTEGER,               /* I/O SVC NUMBER = 24 */</b>       
+      1 DUNUSED BIT(5),               /* UNUSED */               
+      1 DSYNT BIT(1),                 /* SYNC TYPE */            
+      1 DCOMF BIT(1),                 /* COMFAULT */             
+      1 DICCR BIT(1),                 /* Intercomputer Communication (ICC) type request */     
+      1 DTTAG BIT(1),                 /* TIME TAG */             
+      1 DWAIT BIT(1),                 /* WAIT */                 
+      1 DPRTR BIT(1),                 /* PROTECTED TRANSACTION*/ 
+      1 DSTRQ BIT(1),                 /* ERROR STATUS */         
+      1 DOTTY BIT(1),                 /* OUTPUT I/O */           
+      1 DMFID BIT(3),                 /* MAJOR FUNCTION ID */    
+      <b>1 DDEV INTEGER,                 /* DEVICE ID */</b>            
+      <b>1 DOPCODE INTEGER,              /* OP CODE */</b>              
+      1 DPRIO INTEGER,                /* I/O PRIORITY */         
+      1 DWDCT INTEGER,                /* WORD COUNT */           
+      <i>... sometimes a few additional fields ...</i>
 </pre>
+However, the service is very complex in that it is actually a collection of a diverse set of related subservices that are selected by parameter-structure fields **`DDEV`** and **`DOPCODE`**.  
 
-The acronyms used above _may_ have the following meanings:
-* LDB = Launch Data Bus
-* MCD = Multifunction Cathode-Ray Tube (CRT) Display System
-* MM = Mass Memory
-* GSE = Ground Support Equipment
+Fortunately, [Table 8.2-7 of the _PASS User's Guide for OI32_](https://www.ibiblio.org/apollo/Shuttle/PASS%20USER%20GUIDE%20-%20OI32.pdf#page=771) is a list of the various device numbers and the operations that apply to them.  By my count, Table 8.2-7 lists some 188 different subservices provided by service 24, though it's probable that they can mostly be implemented in a very regular scheme.  For example, in that table, we find that `DDEV`=2 `DOPCODE`=1 is a GPC-to-GPC "WRT" operation (presumably meaning "write") and `DOPCODE`=2 is a GPC-to-GPC Receive Data Short (RDS) operation.
 
-Invocations are via the HAL/S code `%SVC(CDIV_DATA_WRT)`, where `CDIV_DATA_WRT` is the type of structure shown below.  The comments following the fields are the initial values for the fields of `CDIV_DATA_WRT` at system power-up, but may differ at the time when the `%SVC(CDIV_DATA_WRT)` actually occurs.
-<pre>
- STRUCTURE CDIV_DATA_WRT_PL RIGID DENSE: 
-     1 DSVCNO INTEGER,                /* 24 */
-     1 DUNUSED BIT(3),                /* OFF */
-     1 DNOCS BIT(1),                  /* OFF */
-     1 DRMTE BIT(1),                  /* ON */
-     1 DSYNT BIT(1),                  /* OFF */
-     1 DCOMF BIT(1),                  /* OFF */
-     1 DICCR BIT(1),                  /* OFF */
-     1 DTTAG BIT(1),                  /* OFF */
-     1 DWAIT BIT(1),                  /* VMM_CMPLT */
-     1 DPRTR BIT(1),                  /* ON */
-     1 DSTRQ BIT(1),                  /* ON */
-     1 DOTTY BIT(1),                  /* ON */
-     1 DMFID BIT(3),                  /* BIN'001' */
-     1 DDEV INTEGER,                  /* 11 */
-     1 DOPCODE INTEGER,               /* 5 */
-     1 DPRIO INTEGER,                 /* 0 */
-     1 DWDCT INTEGER,                 /* 0 */
-     1 DLOC NAME VMM_NAME1-STRUCTURE, /* NAME(VMM_NAME1) */ 
-     1 DEVNT NAME EVENT LATCHED,      /* NAME(VMM_CMPLT) */
-     1 DBLOCK INTEGER;                /* 0 */
-</pre>
+As you will have noticed above, however, not all of the subservices has identical parameter structures, in that while the block of fields from `DSVCNO` through `DWDCT` is always present, there can be "a few additional fields" following that block.  One thing that Table 8.2-7 does _not_ cover is what those additional fields are.  Hopefully the following supplement to Table 8.7-7 will help to fill that gap a bit, although we seldom have any detailed information about usage of the additional fields which are listed.
 
-Here, `VMM_CMPLT` and `VMM_NAME1` are global variables used only by service 24 and the following related services:  TBD.  The fact that the `NAME(...)` form of these variables &mdash; i.e., pointers to the variables &mdash; are provided would tend to imply that the services modify these variables.
+|DEV |OP=1 |OP=2 |OP=3 |OP=4 |OP=5 |OP=6 |OP=7 |OP=8 |OP=9 |OP=10|
+|----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|
+|1   |     |     |     |     |     |     |     |     |     |     |
+|2   |     |     |     |     |     |     |     |     |     |     |
+|3   |     |     |     |     |     |     |     |     |     |     |
+|4   |     |     |     |     |     |     |     |     |     |     |
+|5   |     |     |     |     |     |     |     |     |     |     |
+|6   |     |     |     |     |     |     |     |     |     |     |
+|7   |     |     |     |     |     |     |     |     |     |     |
+|8   |     |     |     |     |     |     |     |     |     |     |
+|9   |     |     |     |     |     |     |     |     |     |     |
+|10  |     |     |     |     |     |     |     |     |     |     |
+|11  |     |     |     |     |     |     |     |     |     |     |
+|12  |     |     |     |     |     |     |     |     |     |     |
+|13  |     |     |     |     |     |     |     |     |     |     |
+|14  |     |     |     |     |     |     |     |     |     |     |
+|15  |     |     |     |     |     |     |     |     |     |     |
+|16  |     |     |     |     |     |     |     |     |     |     |
+|17  |     |     |     |     |     |     |     |     |     |     |
+|18  |     |     |     |     |     |     |     |     |     |     |
+|19  |     |     |     |     |     |     |     |     |     |     |
+|20  |     |     |     |     |     |     |     |     |     |     |
+|21  |     |     |     |     |     |     |     |     |     |     |
+|22  |     |     |     |     |     |     |     |     |     |     |
+|23  |     |     |     |     |     |     |     |     |     |     |
+|24  |     |     |     |     |     |     |     |     |     |     |
+|25  |     |     |     |     |     |     |     |     |     |     |
+|26  |     |     |     |     |     |     |     |     |     |     |
+|27  |     |     |     |     |     |     |     |     |     |     |
+|28  |     |     |     |     |     |     |     |     |     |     |
+|29  |     |     |     |     |     |     |     |     |     |     |
+|30  |     |     |     |     |     |     |     |     |     |     |
+|31  |     |     |     |     |     |     |     |     |     |     |
+|32  |     |     |     |     |     |     |     |     |     |     |
+|33  |     |     |     |     |     |     |     |     |     |     |
+|34  |     |     |     |     |     |     |     |     |     |     |
+|35  |     |     |     |     |     |     |     |     |     |     |
+|36  |     |     |     |     |     |     |     |     |     |     |
+|37  |     |     |     |     |     |     |     |     |     |     |
+|38  |     |     |     |     |     |     |     |     |     |     |
+|39  |     |     |     |     |     |     |     |     |     |     |
+|40  |     |     |     |     |     |     |     |     |     |     |
+|41  |     |     |     |     |     |     |     |     |     |     |
+|42  |     |     |     |     |     |     |     |     |     |     |
+|43  |     |     |     |     |     |     |     |     |     |     |
+|44  |     |     |     |     |     |     |     |     |     |     |
+|45  |     |     |     |     |     |     |     |     |     |     |
+|46  |     |     |     |     |     |     |     |     |     |     |
+|47  |     |     |     |     |     |     |     |     |     |     |
+|48  |     |     |     |     |     |     |     |     |     |     |
+|49  |     |     |     |     |     |     |     |     |     |     |
+|50  |     |     |     |     |     |     |     |     |     |     |
+|51  |     |     |     |     |     |     |     |     |     |     |
+|52  |     |     |     |     |     |     |     |     |     |     |
+|53  |     |     |     |     |     |     |     |     |     |     |
+|54  |     |     |     |     |     |     |     |     |     |     |
+|55  |     |     |     |     |     |     |     |     |     |     |
+|56  |     |     |     |     |     |     |     |     |     |     |
+|57  |     |     |     |     |     |     |     |     |     |     |
+|58  |     |     |     |     |     |     |     |     |     |     |
+|59  |     |     |     |     |     |     |     |     |     |     |
+|60  |     |     |     |     |     |     |     |     |     |     |
+|61  |     |     |     |     |     |     |     |     |     |     |
+|62  |     |     |     |     |     |     |     |     |     |     |
+|63  |     |     |     |     |     |     |     |     |     |     |
+|64  |     |     |     |     |     |     |     |     |     |     |
+|65  |     |     |     |     |     |     |     |     |     |     |
+|66  |     |     |     |     |     |     |     |     |     |     |
+|67  |     |     |     |     |     |     |     |     |     |     |
+|68  |     |     |     |     |     |     |     |     |     |     |
+|69  |     |     |     |     |     |     |     |     |     |     |
+|70  |     |     |     |     |     |     |     |     |     |     |
+|71  |     |     |     |     |     |     |     |     |     |     |
+|72  |     |     |     |     |     |     |     |     |     |     |
+|73  |     |     |     |     |     |     |     |     |     |     |
+|74  |     |     |     |     |     |     |     |     |     |     |
+|75  |     |     |     |     |     |     |     |     |     |     |
+|76  |     |     |     |     |     |     |     |     |     |     |
+|77  |     |     |     |     |     |     |     |     |     |     |
+|78  |     |     |     |     |     |     |     |     |     |     |
+|79  |     |     |     |     |     |     |     |     |     |     |
+|80  |     |     |     |     |     |     |     |     |     |     |
 
 ### `SVC` Type 25 (0x19)
 
-Service 25 is more complex than other services, in the sense that the functionality is determined not only by the service type (25) given by the first halfword of the parameter structure, but also by a "request" type given by the second halfword of the parameter structure. Indeed, depending on the request type, there may even be differences based on an "op" type given by the _the LSB_ of third halfword as well.
+* Purpose: Service 25 is more complex than other services, though not as much as service 24 above, in the sense that the functionality is determined not only by the service type (25) given by the first halfword of the parameter structure, but also by a "request" type given by the second halfword of the parameter structure. Indeed, depending on the request type, there may even be differences based on an "op" type given by the _the LSB_ of third halfword as well.
+* Invocation by HAL/S macro `CMR(NM)`
+* Setup by HAL/S macro `TBD`
 
-In all cases, service type 25 is invoked via `%SVC(NM)` or `%CMR(NM)`, but the nature of the parameter structure `NM` varies depending on the request type and (where used) the op type as described in the following subsections.
+The form of the parameter structure `NM` varies depending on the request type and (where used) the op type as described in the following subsections.
 
 #### Request Type 1 Op Type 1
 
-I have no explanation of service 25, request 1, op 1 in plain English, but PASS comments (in CMRMACS.hal) imply that it is a "CONFIGURATION MANAGEMENT REQUEST".  Comments in ARAGPCSW.hal indicate that it may "REDUNDANCY MANAGE[s] THE SYNC DISCRETES AFTER UPDATING THE SVC PARAMETER LIST."
+I have no explanation of service 25, request 1, op 1 in plain English, but PASS comments (in CMRMACS.hal) imply that it is a "CONFIGURATION MANAGEMENT REQUEST".  Comments in ARAGPCSW.hal indicate that it may "REDUNDANCY MANAGE THE SYNC DISCRETES AFTER UPDATING THE SVC PARAMETER LIST."
 
 The parameter structure `NM` has the form
 <pre>
   STRUCTURE <i>XXX</i>_PL RIGID DENSE:
       1  CMSVC  INTEGER,  /* 25 */
       1  CMREQ  INTEGER,  /* 1 */
-      1  CMUNUSED BIT(5), /* OFF */
+      1  CMUNUSED BIT(5), /* 0 */
       1  CMBFS  BIT(1),
       1  CMSYNC BIT(1),
       1  CMMM   BIT(1),
@@ -488,7 +759,11 @@ Several structures of this type are defined in PASS software to act as arguments
 
 #### Request Type 2, Op Type 2
 
-I have no plain-English description of service 25, request 2, op 2, but comments in VCMSLMT.hal refer to it as "LOAD TEST REGISTER MACRO".
+This is set up by the HAL/S macro `SETCAMIN` (CAMIMACS.hal).  Comments in VCMSLMT.hal refer to `SETCAMIN` as the  "LOAD TEST REGISTER MACRO".  The [_PASS User's Guide for OI32_](https://www.ibiblio.org/apollo/Shuttle/PASS%20USER%20GUIDE%20-%20OI32.pdf#page=988) says the following, which may be related,
+
+> "THE IOP VOTER FAIL LATCH IS SET BY THE HARDWARE RM VOTER LOGIC WHENEVER TWO OR MORE FAIL VOTE DISCRETES ARE RECEIVED. THIS LATCH CAN ALSO BE SET BY SOFTWARE BY USING THE PROGRAM CONTROLLED OUTPUT (PCO) “LOAD TEST REGISTER.” THE FAIL LATCH SIGNAL GENERATES A CPU EXT. 0 INTERRUPT."
+
+although ARCGPC.hal merely says more mildly "TURN OFF FAIL DISCRETES".  
 
 The parameter structure `NM` has the form
 <pre>
@@ -521,54 +796,157 @@ A single structure of this time is declared for use as an argument to `%SVC(NM)`
 
 ### `SVC` Type 26 (0x1A)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `PGMMOD(SN)`
+* Setup by HAL/S macro `PMODLIST`
 
+Parameter structure `SN`:
+<pre>
+  STRUCTURE `SN`_PL RIGID: 
+      1 DFLGSVC INTEGER,   /* 26 + BIT'0<b>ILSDBRP</b>00000000' */
+      1 DPMLEN INTEGER,
+      1 DPMSTRT INTEGER DOUBLE, 
+      1 DPMDATI NAME INTEGER,
+      1 DPMDATID NAME INTEGER DOUBLE, 
+      1 DPMDATS NAME SCALAR,
+      1 DPMDATSD NAME SCALAR DOUBLE, 
+      1 DPMDATB NAME BIT(16);
+</pre>
+The bitflags in the MSB of the `DFLGSVC` field have the following interpretations:
+
+* <b>`P`</b>: 1 = protect, 0 = no protect
+* <b>`W`</b>: 1 = read, 0 = write
+* <b>`B`</b>: `BIT` type (reset)
+* <b>`D`</b>: `SCALAR DOUBLE` type
+* <b>`S`</b>: `SCALAR` type
+* <b>`L`</b>: `INTEGER DOUBLE` type
+* <b>`I`</b>: `INTEGER` type
+* **Note**:  If <b>`ILSD`</b>==0000, then <b>`BIT`</b> type (set)
 
 ### `SVC` Type 27 (0x1B)
 
-TBD
+* Purpose:  According to comments in SYNCMACS.hal, "ZERO[ES] SYNC DISCRETES WHEN GOING TO STANDBY TO PREVENT OTHER GPC'S IN THE REDUNDANT SET FROM GETTING A FAIL_TO_SYNC CONDITION.  THIS SVC MUST BE ISSUED IMMEDIATELY UPON DETECTION OF A STANDBY CONDITION.
+* Invocation by HAL/S macro `ZSD(NM)`
+* Setup by HAL/S macro `ZERO_DISCRETES(NM)`
 
+Parameter structure:  There is no parameter data other than the service code itself.
 
 ### `SVC` Type 28 (0x1C)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 29 (0x1D)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 30 (0x1E)
 
-TBD
+* Purpose: INITIAL SSIP SYNC, according to comments in SYNCMACS.hal.  SSIP=Systems Software Interface Processing.
+* Invocation by HAL/S macro `ISR(NM)`
+* Setup by HAL/S macro `INITSYNC(NM)`
 
+Parameter structure:  There is no parameter data other than the service code.
 
 ### `SVC` Type 31 (0x1F)
 
-TBD
+* Purpose: MTU UPDATE MANAGEMENT, according to comments in TMPMACS.hal.  MTU=Master Timing Unit
+* Invocation by HAL/S macro `UPDATE_MTU(NM)`
+* Setup by HAL/S macro `MTU_UPDATE`
 
+Parameter structure `NM`:
+<pre>
+   STRUCTURE MTU_UPDAT_STRUCT RIGID DENSE:                        
+       1 TYPE_IND BIT(8),                                          
+       1 SVC_NUM  BIT(8),                /* 31 */                
+       1 UPDAT_EVNT NAME EVENT LATCHED,                            
+       1 MTU_ACCUM INTEGER,                                        
+       1 COINC_TIME INTEGER,                                       
+       1 UPDAT_TIME SCALAR DOUBLE,                                 
+       1 MET_DELTA SCALAR DOUBLE;                                  
+</pre>
+
+As far as the `TYPE_IND` field is concerned, the following values are allowed (with the ones **boldfaced** being those I've verified are actually used in PASS):
+<pre>
+         <b>REPLACE RESET_MET BY  "HEX'01'"  ;</b>                             
+         REPLACE UPDAT_MET BY  "HEX'02'"  ;                             
+         <b>REPLACE UPDAT_GMT BY  "HEX'03'"  ;</b>                             
+         REPLACE INIT_GMT  BY  "HEX'04'"  ;                             
+         REPLACE MASTER_RESET BY  "HEX'05'";                            
+</pre>
 
 ### `SVC` Type 32 (0x20)
 
-TBD
+* Purpose: MTU REDUNDANCY MANAGEMENT SERVICES, according to comments in TMPMACS.hal.  MTU=Master Timing Unit
+* Invocation by HAL/S macro `TIME_MGT(NM)`
+* Setup by HAL/S macro `MTU_RM`
 
+Parameter structure `NM`:
+<pre>
+  STRUCTURE MTU_RM_STRUCT RIGID DENSE:                           
+      1 TYPE_IND BIT(8),                                          
+      1 SVC_NUM  BIT(8),                                          
+      1 RM_EVNT NAME EVENT LATCHED;                               
+</pre>
+
+As far as the `TYPE_IND` field is concerned, the following values are allowed (and all of which are actually used in PASS):
+<pre>
+         REPLACE INIT_SC   BY  "HEX'01'"  ;                             
+         REPLACE INIT_SSIP BY  "HEX'02'"  ;                             
+         REPLACE MTU_TMP   BY  "HEX'03'"  ;                             
+</pre>
 
 ### `SVC` Type 33 (0x21)
 
-TBD
+* Purpose: OPS cancellation
+* Invocation by HAL/S macro `OPSCANCL(SN)`
+* Setup by HAL/S macro `OPSCANPL`
 
+Parameter structure `SN`:
+<pre>
+  STRUCTURE OPSCAN_SVC_PLTEMP RIGID:
+      1   DCNTSVC INTEGER,    /* 33 */
+      1   DMFID INTEGER,                                                 
+      1   DPROG NAME OPSCAN_PDE_PLTEMP-STRUCTURE;                        
+</pre>
+Here,
+<pre>
+  STRUCTURE OPSCAN_PDE_PLTEMP RIGID:
+      1   DPGM  NAME PROGRAM;
+</pre>
 
 ### `SVC` Type 34 (0x22)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `STBY_CLEANUP(NM)`
+* Setup by HAL/S macro `SYS_CLEAN_UP(NM)`
 
+Parameter structure `NM`:
+<pre>
+  STRUCTURE NM_CLEANUP RIGID DENSE:
+      1  SVCNO   INTEGER;   /* 34 */
+</pre>
 
 ### `SVC` Type 35 (0x23)
 
-I cannot describe the purpose of service 35 in plain English, but in PASS lingo it's described as "DATA PATH MASK MANAGEMENT", and as far as I know is used only in the so-called GPC switch monitor (ARAGPCSW.hal) via the `DO_MSK_MGMT` macro.
+* Purpose: I cannot describe the purpose of service 35 in plain English, but in PASS lingo it's described as "DATA PATH MASK MANAGEMENT", and as far as I know is used only in the so-called GPC switch monitor (ARAGPCSW.hal) via the `DO_MSK_MGMT` macro.
+* Invocation by HAL/S macro `DO_MSK_MGMT(NM)`
+* Setup by HAL/S macro `BDPMSK`
 
-Service 35 is invoked as `%SVC(NM)` or `DO_MSK_MGMT(NM)`, where `NM` is a structure of the following type
+Parameter structure `NM`:
 <pre>
   STRUCTURE MSK_STRUCT RIGID DENSE:  
       1  REQ_TYPE BIT(8),
@@ -597,12 +975,15 @@ I presume that the `VAR_DATA` field of the parameter structure is used to specif
  ARAV_SETLDB.VAR_DATA=13;          /* MASK LDB2   DR25153   */          005950BR
  ARAV_RSETCRT.VAR_DATA = 5 + J;                                         011800BJ (J = 1 TO 3)
 </pre>
+Recall that "LDB" may stand for Launch Data Bus,
 
 ### `SVC` Type 36 (0x24)
 
-I have no explanation of service type 36 in plain English, but PASS comments imply that it's used for "BUS RECONFIGURATION".
+* Purpose: I have no explanation of service type 36 in plain English, but PASS comments imply that it's used for "BUS RECONFIGURATION".
+* Invocation by HAL/S macro `RECONFIG(NM)`
+* Setup by HAL/S macro `BUS_RECON`
 
-Service 36 is invoked as `%SVC(NM)` or `RECONFIG(NM)`, where `NM` is a structure of type
+Parameter structure `NM`:
 <pre>
   STRUCTURE BUS_RECON_STRUCT RIGID DENSE:  
       1  TYPE_IND BIT(8),
@@ -633,173 +1014,17 @@ This is one of those cases [mentioned earlier](#svc-how-to) in which the service
 </pre>
 I have verified that all of the `TYPE_IND`s that are **bolded** above are used in PASS, but it's possible the `RESET_BPM_ALL` may have been used without my detecting it.  The associated structures, used as arguments for `%SVC(NM)` are noted above at the far right.  It's possible that the list of structures is incomplete.
 
-Regarding the fields `VAR_DATA1` and `VAR_DATA2`, I've noticed the following examples in PASS, which may be a clue as to how to use them:
-<pre>
- DGE_TOG_LDB.VAR_DATA1 = LDB2;                                          003900AB
- DGE_TOG_LDB.VAR_DATA1 = LDB1;                                          004100AB
-             VAA_LDB_SEL.VAR_DATA1 = CVSA_BUFFER$(SEQ_ID,SEQ_INDEX+2) + 126600AO
- LDB_BUS_ADJUST; /* LDB BUS NBR FROM OPERATOR */                        126700AO
-       VAA_LDB_SEL.VAR_DATA1 = CVSA_BUFFER$(SEQ_ID,SEQ_INDEX+4) +       129000AZ
-        LDB_BUS_ADJUST;  /* LDB BUS NBR FROM OPERATOR */                129100AZ
-C                  *** IF PRIMARY PORT IS SELECTED, SET THE             001354AI
-C                  *** BUS RECONFIG MACRO ARGUMENT TO SELECT            001356AI
-C                  *** BUS 12.                                  (19)    001358AI
-               VBDV_BUS_SELECT.VAR_DATA1 = 12;                          001360AI
-C                                                                       001362AI
-C                  *** ELSE, THE SECONDARY PORT IS SELECTED.            001364AI
-C                  *** SET THE BUS RECONFIG MACRO ARGUMENT              001366AI
-C                  *** TO SELECT BUS 13.                        (20)    001368AI
-               VBDV_BUS_SELECT.VAR_DATA1 = 13;                          001372AI
-         VKI_LDB_SEL.VAR_DATA1 = CVKV_DW$DW3 + LDB_BUS_ADJUST;          021400AX
-         VKI_LDB_SEL.VAR_DATA1 = CVKV_DW$DW5 + LDB_BUS_ADJUST;          023600AX
- AIBV_ASGN_BUS.VAR_DATA1 = TFCMID;                                      008100BZ
- AIBV_ASGN_BUS.VAR_DATA2 = TFCMID;                                      008200BZ
- AIBV_ASGN_BUS.VAR_DATA1 = 24;                                          008500BZ
-C ***                                                              ***  012175BV
-C ***  REASSIGN STRINGS 1 THRU 4 (FA01-FA04, BUSES 14-17;          ***  012180BV
-C ***  FF01-FF04, BUSES 20-23) TO THIS GPC                         ***  012190BV
-C ***                                                              ***  012195BV
- AIBV_ASGN_STRNG.VAR_DATA2  =  TFCMID;    /* START OF DR45842 */        012200BT
- DO FOR TEMPORARY I = 1 TO 4;                                           012300BF
- AIBV_ASGN_STRNG.VAR_DATA1 = I;                                         012500BT
- RECONFIG(AIBV_ASGN_STRNG);                                             012600BT
- END;                                                                   012700BF
-C ***                                                              ***  012785BV
-C ***  REASSIGN DK BUSES 6-8 TO THIS GPC.  THIS WILL ENABLE THE    ***  012790DC
-C ***  GROUND/CREW COMMUNICATION WITH THE GPC VIA USER INTERFACE.  ***  012792DC
-C ***                                                              ***  012794BV
- DO FOR TEMPORARY I  =  6 TO 8;                                         012900BT
- AIBV_ASGN_BUS.VAR_DATA1  =  I;                                         013000BT
- RECONFIG(AIBV_ASGN_BUS);                                               013100BT
- END;                                                                   013200BT
-C ***                                                              ***  013275BV
-C ***  REASSIGN PL BUSES 10-11 AND LDB BUSES 12-13 TO THIS GPC.    ***  013280BV
-C ***  NOTE-- THE RECONFIG MACRO CALL FOR BUS 11 WILL ALSO CAUSE   ***  013285BV
-C ***  BUS 10 TO BE REASSIGNED AT THE SAME TIME.                   ***  013290BV
-C ***                                                              ***  013295BV
- DO FOR TEMPORARY I  =  11  TO  13;                                     013300BT
- AIBV_ASGN_BUS.VAR_DATA1  =  I;                                         013350BT
- RECONFIG(AIBV_ASGN_BUS);                                               013400BT
- END;                                     /* END OF DR45842 */          013500BT
-C ***                                                              ***  013585BV
-C ***  REASSIGN BUS 9 (DK4) TO GPC 0 (ISOLATE IT FROM PASS) SINCE  ***  013590DC
-C ***  WE DO NOT KNOW IF BFS IS ALREADY IN COMMAND OF IT.          ***  013592DC
-C ***  (PASS USES LOGIC IN ARA_GPC_SWITCH TO DISCERN BFS COMMAND   ***  013594DC
-C ***  OF DK1-3 VIA THE BFC CRT SWITCH DISCRETES.)                 ***  013595DC
-C ***                                                              ***  013597BV
- AIBV_ASGN_BUS.VAR_DATA1 = 9;                                           013600BZ
- AIBV_ASGN_BUS.VAR_DATA2 = 0;                                           013700BZ
- RECONFIG(AIBV_ASGN_BUS);                                               013800BZ
-C ***                                                              ***  014502BV
-C ***  SET UP THE PARAMETER LIST AND ISSUE THE SVC TO ENABLE THE   ***  014503BV
-C ***  LDB.  READ THE PMU AGAIN (TO GET TIME), CONVERT THE TIME TO ***  014504CA
-C ***  PROPER FORMAT, PICK UP RUNTIME AND CLEAR THE CUMULATIVE     ***  014505CA
-C ***  MTU UPDATE TIME.                                            ***  014506CA
-C ***                                                              ***  014507CA
- AIBV_TOGGLE_LDB.VAR_DATA1 = 12;               /* PRIMARY LDB BUS */    014520BZ
- RECONFIG(AIBV_TOGGLE_LDB);                                             014540BZ
-C ***                                                              ***  017010BV
-C ***  REASSIGN STRINGS 1 THRU 4 (FA01-FA04, BUSES 14-17;          ***  017100BV
-C ***  FF01-FF04, BUSES 20-23) TO GPC 0                            ***  017110BV
-C ***                                                              ***  017115BV
- AIBV_ASGN_STRNG.VAR_DATA2  =  0;    /* START OF DR45842 */             017200BT
- DO FOR TEMPORARY I = 1 TO 4;                                           017300BF
- AIBV_ASGN_STRNG.VAR_DATA1 = I;                                         017400BT
- RECONFIG(AIBV_ASGN_STRNG);                                             017500BT
- END;                                                                   017600BF
-C ***                                                              ***  017610BV
-C ***  REASSIGN DK BUSES 6 THRU 9 (DK 1-4) TO GPC 6 (CAUSES BUS    ***  017700DC
-C ***  MASK TO BE SET, BUT DOES NOT UPDATE TFCM_DEU_CMDR TABLE)    ***  017705BV
-C ***                                                              ***  017708BV
-  AIBV_ASGN_BUS.VAR_DATA2=6;  /* 6=HOUSEKEEP BUSES--NOT ASSIGN  */      017710BT
- DO FOR TEMPORARY I = 6 TO 9;                                           017750BT
- AIBV_ASGN_BUS.VAR_DATA1 = I;                                           017800BT
- RECONFIG(AIBV_ASGN_BUS);                                               017850BT
- END;                                                                   017900BT
-C ***                                                              ***  017965BV
-C ***  REASSIGN PL BUSES 10-11 AND LDB BUSES 12-13 TO GPC 6        ***  017970BV
-C ***  (CAUSES BUS MASK TO BE SET, BUT DOESN'T UPDATE THE VARIABLE ***  017975BV
-C ***  TFCM_LDB_CMDR FOR LDB BUSES). NOTE- THE RECONFIG MACRO CALL ***  017980BV
-C ***  FOR BUS 11 WILL ALSO CAUSE BUS 10 TO BE REASSIGNED TO GPC 6 ***  017990BV
-C ***                                                              ***  017995BV
- DO FOR TEMPORARY I = 11 TO 13;                                         018020BT
- AIBV_ASGN_BUS.VAR_DATA1 = I;                                           018040BT
- RECONFIG(AIBV_ASGN_BUS);                                               018060BT
- END;                                /* END OF DR45842 */               018100BT
- AIEV_BUS_ENA.VAR_DATA1=12;                                             063320BK
-C **  RESTORE ALL BCE ELEMENTS (WHETHER BYPASSED OR NOT) FOR STRINGS    083900CE
-C **  1 THRU 5 (FA BUSES 14-17, FF BUSES 20-23, PL BUSES 10-11)         084000CE
-  DO  FOR  ARC_I  =  1  TO  5;                                          084100CE
-  ARC_RESET_STRNG_ALL.VAR_DATA1  =  ARC_I;                              084200CE
-  RESET  ARC_OVL_EVT;                                                   084300CE
-  RECONFIG(ARC_RESET_STRNG_ALL);  /* SETS ARC_OVL_EVT WHEN FINISHED */  084400CE
-  WAIT  FOR  ARC_OVL_EVT;    /*  WAIT FOR COMPLETION OF RESTORE  */     084500CE
-  END;                                                                  084600CE
-C **  RESTORE ALL BCE ELEMENTS (BYPASSED OR NOT) FOR LDB BUSES 12-13    084700CE
-  DO  FOR  ARC_I  =  12  TO  13;                                        084800CE
-  ARC_RESET_BUS_ALL.VAR_DATA1  =  ARC_I;                                084900CE
-  RESET  ARC_OVL_EVT;                                                   085000CE
-  RECONFIG(ARC_RESET_BUS_ALL);   /* SETS ARC_OVL_EVT WHEN FINISHED*/    085100CE
-  WAIT  FOR  ARC_OVL_EVT;    /*  WAIT FOR COMPLETION OF RESTORE  */     085200CE
-  END;                                 /* END OF DR45842 */             085300CE
-C***** FC/PL MODE CHANGE                                                030900AA
-         MODE_PARMS.VAR_DATA1 = ARDVL_ID_CODE;     /* STRING NO. */     031000AA
-         MODE_PARMS.VAR_DATA2 = ARDVL_ACTION_CODE; /* MODE NO. */       031100AA
-C***** COMPLETE PARAMETER LIST FOR BUS RECONFIGURATION SVC              033500AA
-         LDB_REC.VAR_DATA1 = ARDVL_BUS;                                 033600AA
-         LDB_REC.VAR_DATA2 = ARDVL_NEW_CMDR;                            033700AA
-C***** INVOKE BUS RECONFIGURATION                                       039100AA
-         ASGN_BUS_PARMS.VAR_DATA1 = ARDVL_BUS;                          039200AA
-         ASGN_BUS_PARMS.VAR_DATA2 = ARDVL_NEW_CMDR;                     039300AA
-C***** INVOKE BUS RECONFIGURATION TO REASSIGN THE DEU                   041400AA
-         ASGN_BUS_W_DELAY_PARMS.VAR_DATA1 = ARDVL_CRT + 5;  /*BUS NO.*/ 041500AA
-         ASGN_BUS_W_DELAY_PARMS.VAR_DATA2 = ARDVL_NEW_CMDR;             041600AA
-         ASGN_BUS_PARMS.VAR_DATA1 = DEU + 5; /* DK BUS NUMBER */        012700BL
-         ASGN_BUS_PARMS.VAR_DATA2 = ARXVL_CURR_CMDR;                    012800AS
-C***** DETERMINE LOWEST GPC IN OLD SET AND PUT IT IN THE                018300AA
-C***** BUS RECONFIGURATION PARM LIST                                    018400AA
-         ASGN_STRNG_PARMS.VAR_DATA2 = 0;  /* INITIAL VALUE */           018500AA
-         DO FOR TEMPORARY GPC = 1 TO 5                                  018600AH
-         UNTIL ASGN_STRNG_PARMS.VAR_DATA2 NOT = 0;                      018700AA
-         IF ARXVL_OLD_RS_MASK$(GPC+11) = ON THEN                        018800AS
-         ASGN_STRNG_PARMS.VAR_DATA2 = GPC;  /* FOUND IT */              018900AH
-         END;                                                           019000AH
-         ASGN_STRNG_PARMS.VAR_DATA1 = STRING;                           019600AA
-         IF  BUS  NOT  =  10  THEN  DO;           /* DR45842 */         020350AQ
-         ASGN_BUS_PARMS.VAR_DATA1 = BUS;                                020400AB
-         IF ARXVL_BUS_RECONFIG_XMITTERS$(BUS+1) = ON                    020500AS
-           THEN ASGN_BUS_PARMS.VAR_DATA2 = TFCMID; /* SELF IS CMDR */   020600AA
-         ELSE DO;  /* SELF IS NOT CMDR */                               020610AF
-         ASGN_BUS_PARMS.VAR_DATA2 = 6;                                  020620AH
-C***** REASSIGN STRINGS ACCORDING TO NBAT                               025200AA
-         DO FOR TEMPORARY STRING = 1 TO 4;                              025300AA
-         ASGN_STRNG_PARMS.VAR_DATA1 = STRING;                           025400AA
-         ASGN_STRNG_PARMS.VAR_DATA2 =                                   025500AA
-           TFCM_NBAT_SAVE$(STRING);  /* STRING'S NBAT ENTRY */          025600AA
-         RECONFIG(ASGN_STRNG_PARMS); /* DO BUS RECONFIGURATION */       025700AA
-         WAIT FOR BUS_RECON_EVENT;                                      025800AA
-         END;                                                           025900AA
-C***** REASSIGN PL BUSES 10-11 AND LDB BUSES 12-13 ACCORDING TO THE NBAT026000AQ
-C  **  NOTE-- THE RECONFIG MACRO CALL FOR BUS 11 WILL ALSO CAUSE        026010AQ
-C  **  BUS 10 TO BE REASSIGNED AT THE SAME TIME.  /* DR45842 */         026020AQ
-         DO FOR TEMPORARY BUS = 11 TO 13;         /* DR45842 */         026100AQ
-         ASGN_BUS_PARMS.VAR_DATA1 = BUS;                                026200AA
-         ARXVL_NBAT_INDEX = BUS - 2;                                    026300AS
-         IF BUS < 12 THEN   /* IF PL BUS */                             026400AA
-         ARXVL_NBAT_INDEX = 5;  /* USE PL NBAT INDEX */                 026500AS
-         ASGN_BUS_PARMS.VAR_DATA2 =                                     026600AA
-           TFCM_NBAT_SAVE$(ARXVL_NBAT_INDEX);  /* BUS' NBAT ENTRY */    026700AS
-         RECONFIG(ASGN_BUS_PARMS);  /* DO BUS RECONFIGURATION */        026800AA
-         WAIT FOR BUS_RECON_EVENT;                                      026900AA
-         END;                                                           027000AA
-  DIR_PARMS.VAR_DATA1=DIR_CUR_BUS;                                      005100AH
-</pre>
+Regarding the field `VAR_DATA1`, I think that it may be assigned a bus number, as in [Table 8.2-1 of the _PASS User's Guide for OI32_](https://www.ibiblio.org/apollo/Shuttle/PASS%20USER%20GUIDE%20-%20OI32.pdf#page=764).
+
+`VAR_DATA2` is TBD.
 
 ### `SVC` Type 37 (0x25)
 
-I have no explanation of service type 37 in plain English, but PASS comments imply that it's "USED TO RESTORE BCE ELEMENTS".  A BCE, you'll recall, is a [Bus Control Element](https://www.ibiblio.org/apollo/Shuttle/Shuttle%20GPC%20Software%20Model%20AP-101S.pdf#page=439).
+* Purpose: I have no explanation of service type 37 in plain English, but PASS comments imply that it's "USED TO RESTORE BCE ELEMENTS".  A BCE, you'll recall, is a [Bus Control Element](https://www.ibiblio.org/apollo/Shuttle/Shuttle%20GPC%20Software%20Model%20AP-101S.pdf#page=439).
+* Invocation by HAL/S macro `BCEMOD(NM)`
+* Setup by HAL/S macro `BCEMDLST`
 
-Service 37 is invoked as `%SVC(NM)` or `BCEMOD(NM)`, where `NM` is a structure of type
+Parameter structure `NM`:
 <pre>
   STRUCTURE <i>XXX</i>_PL RIGID: 
       1 DFLGSVC INTEGER, /* 37 */
@@ -822,37 +1047,115 @@ You'll notice that BCE's are numbered from 1 through 24, so 0, 31, and 32 are no
 
 ### `SVC` Type 38 (0x26)
 
-TBD
+* Purpose: SYNC MASK MAINTENANCE, according to comments in SYNCMACS.hal
+* Invocation by HAL/S macro `SMR(NM)`
+* Setup by HAL/S macro `SYNCMASK(NM)`
 
+Parameter structure:  There is no data other than the service code.
 
 ### `SVC` Type 39 (0x27)
 
-TBD
+* Purpose: REDUNDANT SET SYNC, according to comments in RSFSMACS.hal
+* Invocation by HAL/S macro `RSFAIL(NM)`
+* Setup by HAL/S macro `RSFFS_PARM(NM)`
 
+Parameter structure `NM`:
+<pre>
+  STRUCTURE RSFFS_STRUCT RIGID DENSE:  
+      1  REQ_TYPE BIT(8),    /* 0x70 */
+      1  SVC_NUM BIT(8),     /* 39 */
+      1  GPC_MASK BIT(16);   /* 0x0000 */
+</pre>
 
 ### `SVC` Type 40 (0x28)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
 
+Parameter structure:
+<pre>
+TBD
+</pre>
 
 ### `SVC` Type 41 (0x29)
 
-TBD
+* Purpose: TBD
+* Invocation by HAL/S macro `SCHEDIO(NM)`
+* Setup by HAL/S macro `SIO` or `CIO`
 
+For `SIO` setups, the parameter structure `NM` is:
+<pre>
+  STRUCTURE `NM`_PARM RIGID:
+      1 DSVCNUM INTEGER,                /* 41 */
+      1 DPROCN NAME PROGRAM,
+      1 DIOSN NAME <i>XXX</I>_PL-STRUCTURE ;
+</pre>
+For `CIO` setups, the parameter structure `NM` is:
+<pre>
+  STRUCTURE `NM`_PARM RIGID:
+      1 DSVCNUM  INTEGER,               /* 41 */
+      1 DPROCN NAME PROGRAM,
+      1 DIOSN    INTEGER;               /* 0 */
+</pre>
+The two cases can be distinguished in that 0 is not a proper `NAME(...)`, or more accurately, it is the `NULL` `NAME`.
 
 ### `SVC` Type 42 (0x2A)
 
-TBD
+* Purpose: "UPLINK OPS" according to program comments in OPSUPMAC.hal.
+* Invocation by HAL/S macro `OPS_SVC(SN)`
+* Setup by HAL/S macro `OPS_PL(SN)`
 
+Parameter structure `SN`:
+<pre>
+  STRUCTURE `SN`_PL RIGID DENSE:                          
+      1  REQ_TYPE    BIT(8),   /* REQUEST TYPE */ /* 42 */        
+      1  SVC_NUM     BIT(8),   /* SVC NUMBER */   /* 0 */
+      1  DWORD1      INTEGER,  /* DATA WORD 1 */          
+      1  DWORD2      INTEGER;  /* DATA WORD 2 */
+</pre>
 
 ### `SVC` Type 43 (0x2B)
 
-(FXFLMACS.hal)
+Service 43 is a collection of subservices, with the subservice type determined by the MSB of the first halfword of the parameter structure, a field known as `REQ_TYPE`.
 
+#### `REQ_TYPE`=1
+
+* Purpose: TBD
+* Invocation by HAL/S macro `MTU_FMT_CONV(SN)`
+* Setup by HAL/S macro `MTU_FMT_CONV_PL`
+
+Parameter structure `SN`:
+<pre>
+  STRUCTURE MTU_FMT_CONV_STR RIGID DENSE:
+      1 REQ_TYPE BIT(8),             /* 1 */
+      1 SVC_NUM BIT(8),              /* 43 */
+      1 MTU_FMT NAME INTEGER,                                             
+      1 SD_FMT NAME SCALAR DOUBLE;                                        
+</pre>
+
+#### `REQ_TYPE`=2
+
+* Purpose: I don't know in detail what this subservice is for, but program comments (in ASGCYCLI.hal) refer to it as "CONVERT GPC SELF TIME TO DISPLAYABLE FORM".
+* Invocation by HAL/S macro `FXFLCVT(SN)`
+* Setup by HAL/S macro `FXFLCVT`
+
+Parameter structure `SN`:
+<pre>
+STRUCTURE FXFL_FMT_CONV_STR RIGID DENSE:
+    1 REQ_TYPE BIT(8),             /* 2 */
+    1 SVC_NUM BIT(8),              /* 43 */
+    1 FX_FMT NAME INTEGER DOUBLE,
+    1 FL_FMT NAME SCALAR DOUBLE;
+</pre>
+A couple of structures of this type are defined in PASS for use in invoking service 43:
+
+* `FXFL_PRMS` (ASGCYCLI.hal `ASG_CYCLIC_UPDATE`).
+* `ASL_MET_PL` (ASLTMC.hal `ASL_TM_COORD`)
 
 ### `SVC` Type 44 (0x2C)
 
-Services 44, 45, and 46 are interrelated.  While I cannot tell you exactly how they function, here's what I gather:
+Services 44, 45, and 46 are interrelated.  None of them have parameter data other than just the service code itself.  While I cannot tell you exactly how they function, here's what I gather:
 
 * There are 5 "annunciation `COMPOOL`s" involved in handling fault messages:
     * SSW &mdash; Systems Software (CDSANNUN.hal)
@@ -900,7 +1203,7 @@ See service 44 above.
 
 ### `SVC` Type 47 (0x2F)
 
-Program comments in PASS file CTRMACS.hal have the following to say about service 47:
+* Purpose:Program comments in PASS file CTRMACS.hal have the following to say about service 47:
 <pre>
 C * TITLE      -     RESET COUNTER REPLACE MACRO                     *  000300AA
 C *                                                                  *  000400AA
@@ -912,8 +1215,10 @@ C *                  NOTE: CURRENT IMPLEMENTATION DOES NOT ALLOW     *  000900AA
 C *                        FOR RESETTING OF DEU OR GSE SPECIAL       *  001000AA
 C *                        ERROR COUNTERS                            *  001100AA
 </pre>
+* Invocation by HAL/S macro `RESET_CTR(SN)`
+* Setup by HAL/S macro `RESET_CTR_LST`
 
-Service 47 is invoked by `%SVC(SM)` or `RESET_CTR(SN)`, where `SN` is a structure of the form
+Parameter structure `SN`:
 <pre>
   STRUCTURE `SN`_PL RIGID:
       1 CTRSVCNO INTEGER,  /* 47 */
@@ -927,9 +1232,9 @@ A couple of structures of this type are declared in PASS for use with `%SVC(SN)`
 
 ### `SVC` Type 48 (0x30)
 
-I have no description of service type 48, except that it is included among the "CONFIGURATION MANAGEMENT REQUEST MACROS" in CMRMACS.hal.
-
-Service 48 is invoked with `%SVC(NM)` or `BFCRUNCO(NM)`, where `NM` is declared as an `INTEGER` variable initialized as 48.  There is no additional data, so no parameter structure is required.
+* Purpose: I have no description of service type 48, except that it is included among the "CONFIGURATION MANAGEMENT REQUEST MACROS" in CMRMACS.hal.
+* Invocation by HAL/S macro `BFCRUNCO(NM)`
+* Setup`NM` is declared as an `INTEGER` variable initialized as 48.  There is no additional data, so no parameter structure is required.
 
 Several PASS files declare such an integer, `BFCCO`, and then run `%SVCO(BFCCO)`, namely
 
@@ -937,260 +1242,41 @@ Several PASS files declare such an integer, `BFCCO`, and then run `%SVCO(BFCCO)`
 * ARXRSBUS.hal (`REDUNDANT_SET_BUS_CONFIGURATION_CHANGE`).
 * ASMAUX.hal (`ASM_AUX_DPS`).  
 
-
 ### `SVC` Type 49 (0x31)
 
-TBD
+* Purpose: CLEAR THE SOFT ERROR COUNTER, according to comments in SECMACS.hal
+* Invocation by HAL/S macro `CLEAR_SEC`
+* Setup by HAL/S macro `SEC_CLEAR_LST(SN)`
 
-
-### `SVC` Type 50 (0x32)
-
-TBD
-
-
-### `SVC` Type 51 (0x33)
-
-TBD
-
+Parameter structure `SN`:
+<pre>
+  STRUCTURE `SN`_PL RIGID:
+      1 SECSVCNO INTEGER;   /* 49 */
+</pre>
 
 ### `SVC` Type 52 (0x34)
 
-TBD
+* Purpose: The HAL/S `DATE` function, according to comments in DATE.asm
+* Invocation by AP-101S macro `DATE`
 
+Parameter structure:
+<pre>
+* First byte:  0x05
+* Second byte:  52
 
-### `SVC` Type 53 (0x35)
+</pre>
 
-TBD
+### `SVC` Type 126 (0x78)
 
+* Purpose: The HAL/S `CLOCKTIME` function, according to comments in CLOCK.asm
+* Invocation by AP-101S macro `CLOCK`
 
-### `SVC` Type 54 (0x36)
+Parameter structure, I _think_: 
 
-TBD
+* First byte:  0x02
+* Second byte:  126
 
-
-### `SVC` Type 55 (0x37)
-
-TBD
-
-
-### `SVC` Type 56 (0x38)
-
-TBD
-
-
-### `SVC` Type 57 (0x39)
-
-TBD
-
-
-### `SVC` Type 58 (0x3A)
-
-TBD
-
-
-### `SVC` Type 59 (0x3B)
-
-TBD
-
-
-### `SVC` Type 60 (0x3C)
-
-TBD
-
-
-### `SVC` Type 61 (0x3D)
-
-TBD
-
-
-### `SVC` Type 62 (0x3E)
-
-TBD
-
-
-### `SVC` Type 63 (0x3F)
-
-TBD
-
-
-### `SVC` Type 64 (0x40)
-
-TBD
-
-
-### `SVC` Type 65 (0x41)
-
-TBD
-
-
-### `SVC` Type 66 (0x42)
-
-TBD
-
-
-### `SVC` Type 67 (0x43)
-
-TBD
-
-
-### `SVC` Type 68 (0x44)
-
-TBD
-
-
-### `SVC` Type 69 (0x45)
-
-TBD
-
-
-### `SVC` Type 70 (0x46)
-
-TBD
-
-
-### `SVC` Type 71 (0x47)
-
-TBD
-
-
-### `SVC` Type 72 (0x48)
-
-TBD
-
-
-### `SVC` Type 73 (0x49)
-
-TBD
-
-
-### `SVC` Type 74 (0x4A)
-
-TBD
-
-
-### `SVC` Type 75 (0x4B)
-
-TBD
-
-
-### `SVC` Type 76 (0x4C)
-
-TBD
-
-
-### `SVC` Type 77 (0x4D)
-
-TBD
-
-
-### `SVC` Type 78 (0x4E)
-
-TBD
-
-
-### `SVC` Type 79 (0x4F)
-
-TBD
-
-
-### `SVC` Type 80 (0x50)
-
-TBD
-
-
-### `SVC` Type 81 (0x51)
-
-TBD
-
-
-### `SVC` Type 82 (0x52)
-
-TBD
-
-
-### `SVC` Type 83 (0x53)
-
-TBD
-
-
-### `SVC` Type 84 (0x54)
-
-TBD
-
-
-### `SVC` Type 85 (0x55)
-
-TBD
-
-
-### `SVC` Type 86 (0x56)
-
-TBD
-
-
-### `SVC` Type 87 (0x57)
-
-TBD
-
-
-### `SVC` Type 88 (0x58)
-
-TBD
-
-
-### `SVC` Type 89 (0x59)
-
-TBD
-
-
-### `SVC` Type 90 (0x5A)
-
-TBD
-
-
-### `SVC` Type 91 (0x5B)
-
-TBD
-
-
-### `SVC` Type 92 (0x5C)
-
-TBD
-
-
-### `SVC` Type 93 (0x5D)
-
-TBD
-
-
-### `SVC` Type 94 (0x5E)
-
-TBD
-
-
-### `SVC` Type 95 (0x5F)
-
-TBD
-
-
-### `SVC` Type 96 (0x60)
-
-TBD
-
-
-### `SVC` Type 97 (0x61)
-
-TBD
-
-
-### `SVC` Type 98 (0x62)
-
-TBD
-
-
-### `SVC` Type 99 (0x63)
-
-TBD
+</pre>
 
 ## `%SVCI` vs `%SVC`
 
