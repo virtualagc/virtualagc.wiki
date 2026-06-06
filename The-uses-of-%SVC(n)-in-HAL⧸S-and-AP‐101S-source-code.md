@@ -1,7 +1,7 @@
 ## Contents
 
 * [Introduction](#introduction)
-* [`%SVC` How-To](#svc-how-to)
+* [`%SVC` PASS How-To](#svc-pass-how-to)
 * [Understanding Parameter Structures](#understanding-parameter-structures)
 * [`%SVC` Usage in PASS](#svc-usage-in-pass)
     * [`SVC` Type 0 (0x00)](#svc-type-0-0x00)
@@ -61,7 +61,9 @@
     * [`SVC` Type 47 (0x2F)](#svc-type-47-0x2F)
     * [`SVC` Type 48 (0x30)](#svc-type-48-0x30)
     * [`SVC` Type 49 (0x31)](#svc-type-49-0x31)
-    * [`SVC` Type 50 (0x32)](#svc-type-50-0x32)
+    * [`SVC` Type 52 (0x34)](#svc-type-52-0x34)
+    * [`SVC` Type 126 (0x78)](#svc-type-126-0x78)
+* [`SVC` Processing By FCOS](#svc-processing-by-fcos)
 * [`%SVCI` vs `%SVC`](#svci-vs-svc)
 * [`%SVC` Usage in BFS](#svc-usage-in-bfs)
 
@@ -73,7 +75,7 @@ First, the easy stuff:  In general, an `%SVC(n)` invocation in HAL/S compiles es
 
 The `SVC` instruction ("supervisor call") itself is documented somewhat in the [Space Shuttle Model AP-101S Principles of Operation](https://www.ibiblio.org/apollo/Shuttle/Shuttle%20GPC%20Software%20Model%20AP-101S.pdf#page=200).  Basically, what the "supervisor call" does is to trigger an interrupt, and what the interrupt service routine is supposed to do when that happens is the part that's not documented, i.e. the part we try to understand here.
 
-## `%SVC` How-To
+## `%SVC` PASS How-To
 
 Here's how `%SVC` works in PASS. For BFS, you should instead see the section ["`%SVC` Usage in BFS"](#svc-usage-in-bfs) below.
 
@@ -82,13 +84,13 @@ A HAL/S statement like `%SVC(n)` is processed by the compiler like this:
 * `n` represents a structure in which the first halfword is a code indicating the type of service requested, and the other fields of the structure provide the parameters for processing that service.  
 * The compiler's AP-101S code-generator emits a `SVC` instruction whose operand is a pointer to the structure `n` described above.
 
-> **Note**: It occasionally happens in PASS/PFS that `n` is simply an integer literal representing the `SVC` type.  `SVC` types are all numbers in the range 0-255, and any such literal would be processed by the HAL/S compiler by storing it in memory (as a 16-bit `INTEGER`), and presenting its address as the actual argument to `%SVC(...)`.  Thus at the AP-101S assembly-language level of the `SVC` instruction, it still corresponds to the description given above where `n` is a structure ... but a structure containing a single halfword field.  In other words, using just an integer literal for `n` could be appropriate if the service required no additional data beyond the service type.
+> **Note**: It occasionally happens in PASS/PFS that in `%SVC(n)`, `n` is simply an integer literal representing the `SVC` type.  `SVC` types are all numbers in the range 0-255, and any such literal would be processed by the HAL/S compiler by storing it in memory (as a 16-bit `INTEGER`), and presenting its _address_ as the actual argument to `%SVC(...)`.  Thus at the AP-101S assembly-language level of the `SVC` instruction, it still corresponds to the description given above where `n` is a structure ... but a structure containing a single halfword field.  In other words, using just an integer literal for `n` could be appropriate if the service required no additional data beyond the service type.
 
 > **Note**: Since `SVC` types are all in the numerical range of 0-255, but the halfword holding the `SVC` type is 16 bits as described above, some `SVC` types save a little memory by using the MSB of the halfword to hold some additional data.  So strictly speaking, only the LSB of the first halfword gives the `SVC` type.
 
-> **Note**: There are also a few `SVC` types in which there are sub-services specified by additional fields in the parameter structure.
+> **Note**: There are also a few `SVC` types in which there are subservices specified by additional fields in the parameter structure.
 
-Typically in PASS/PFS, this the structure declarations and `%SVC` invocations are implemented by macros that hide the complexity from the programmer, while simultaneously but less-helpfully hiding it also from us.  That's really irrelevant for someone implementing the service in an emulator, since only the layout of the parameter data in memory is significant in that context, but it's very relevant in doing whatever reverse engineering is needed to figure out what the services are supposed to be in the first place and how the parameter data pertains to that task.
+Typically in PASS/PFS, the structure declarations and `%SVC` invocations are implemented by macros that hide the complexity from the programmer, while simultaneously but less-helpfully hiding it also from us.  That's really irrelevant for someone implementing the service in an emulator, since only the layout of the parameter data in memory is significant in that context, but it's very relevant in doing whatever reverse engineering is needed to figure out what the services are supposed to be in the first place and how the parameter data pertains to that task.
 
 As an illustration, consider the example of I/O via `SVC`.  From the viewpoint of the PASS/PFS coder, I/O operations are not handled via `%SVC(n)`, but rather by `DIO(n)` statements.  However, `DIO` is really just defined (via include-file IOMACS.hal) as
 <pre>
@@ -125,7 +127,7 @@ And there are a few other macros thrown in there too, such as `REPLACE IOSVC BY 
 Pulling all of that altogether, after expansions of all the macros, the invocation of `%SVC(CDIV_DATA_WRT)` really looks like this (as cleaned up a bit for readability:
 <pre>
  STRUCTURE CDIV_DATA_WRT_PL RIGID DENSE: 
-     1 DSVCNO INTEGER, 
+     1 DSVCNO INTEGER,  /* 24 */
      1 DUNUSED BIT(3),
      1 DNOCS BIT(1),
      1 DRMTE BIT(1), 
@@ -154,7 +156,7 @@ Pulling all of that altogether, after expansions of all the macros, the invocati
 </pre>
 Recall that in Intermetrics HAL/S, the `INTEGER` datatype is a halfword (16 bits).  So as I posited earlier, the very first halfword of the structure `n` does indeed contain the `SVC` type in this example, namely 24.
 
-> **Aside**:  Service 24 is actually much more complex than this, by the way, because in this example I only followed one of the many paths for tracking down the parameter structure.  [When service 24 is discussed below in more detail](#svc-type-24-0x18), you'll see many other slightly-different parameter structures used for it, as governed by the `DOPCODE` and `DWDCT` fields, depending on the exact sub-service desired.
+> **Aside**:  Service 24 is actually much more complex than this, by the way, because in this example I only followed one of the many paths for tracking down the parameter structure.  [When service 24 is discussed below in more detail](#svc-type-24-0x18), you'll see many other slightly-different parameter structures used for it, as governed by the `DDEV` and `DOPCODE` fields, depending on the exact sub-service desired.
 
 Thus:  The interrupt-service routine triggered by `%SVC(CDIV_DATA_WRT)` would be expected to:
 
@@ -201,18 +203,18 @@ The most important thing to understand is the nature of the qualifiers `RIGID` a
 * A `RIGID` structure is one in which the ordering of the fields in memory matches those specified in the `STRUCTURE` statement itself.
 * A `DENSE` structure is one in which the packing of fields in the structure is optimized to reduce unused space, even if at the expense of ease of access.
 
-In HAL/S, the combined effect of `DENSE RIGID` in a structure is to pack all of the `BIT(n)` fields together into as few halfwords as possible, rather than to allocate a halfword (`n`&le;16) or fullword (16&lt;`n`&le;32) for each of them individually.  In the case of our example structure, this means that the various `BIT(n)` fields will be packed into a single halfword that as a collection of bits would look like:  **AAAB CDEF GHIJ KLLL**.  This comes out nicely to fill a complete halfword, but if there had been less than 16 bits, they would have been _right-justified_ in the halfword, so that the most-signicant bits of the halfword would have been 0.  Also, note that `DENSE` does not split any `BIT(n)` fields  across halfwords, so (for example, if `DMFID` had been `BIT(4)` (**LLLL**) rather than `BIT(3)` (**LLL**), 17 bits in all, then the packing would instead have been two halfwords that looked like 000<b>A AABC DEFG HIJK</b> and  0000 0000 0000 **LLLL**.
+In HAL/S, the combined effect of `DENSE RIGID` in a structure is to pack all of the `BIT(n)` fields together into as few halfwords as possible, rather than to allocate a halfword (`n`&le;16) or fullword (16&lt;`n`&le;32) for each of them individually.  In the case of our example structure, this means that the various `BIT(n)` fields will be packed into a single halfword that as a collection of bits would look like:  **AAAB CDEF GHIJ KLLL**, versus being spread across 12 halfwords.  In our example, this nicely fills a complete halfword, but if there had been less than 16 bits, they would have been _right-justified_ in the halfword, so that the most-signicant bits of the halfword would have been 0.  Conversely, `DENSE` does not split any `BIT(n)` fields  across halfwords, so for example, if `DMFID` had been 4 bits (**LLLL**) rather than 3 bits (**LLL**), then there would have been 17 bits in all, and the packing would instead have been two halfwords that looked like 000<b>A AABC DEFG HIJK</b> and  0000 0000 0000 **LLLL**.
 
-How does `DENSE RIGID` affect packing of non-`BIT(n)` variables?  There is essentially no available documentation concerning HAL/S required boundary alignments for the different datatypes, and even less (i.e., zero) about how that alignment applies to fields in `DENSE RIGID` structures.  It's safe to assume that the various halfword datatypes have no alignment requirements.  (I.e., they align on halfword boundaries, and with addresses that can only point to halfwords anyway, there's really no way they can fail to be aligned.)  I assume as well that all parameter structures for `SVC` are flat, i.e. that they have maximum field depth of just 1.  Therefore, we need merely wonder how fullword and doubleword fields of types `INTEGER DOUBLE`, `SCALAR`, and `SCALAR DOUBLE` are aligned.  I should say that to date, I found no services whose parameter structures contain fullword or doubleword fields, so the question may be moot.  With that said, to answer the question we can write some HAL/S test code, compile it, and just see how the resulting data is aligned.  Consider the following HAL/S program:
+How does `DENSE RIGID` affect packing of non-`BIT(n)` variables?  There is essentially no available documentation concerning HAL/S required boundary alignments for the different datatypes, and even less (i.e., zero) about how that alignment applies to fields in `DENSE RIGID` structures.  It's safe to assume that the various halfword datatypes have no alignment requirements.  (I.e., they align on halfword boundaries, and with addresses that can only point to halfwords anyway, there's really no way they can fail to be aligned.)  It appears as well that all parameter structures for `SVC` are flat, i.e. that they have maximum field depth of just 1.  Therefore, we need merely wonder how fullword and doubleword fields of types `INTEGER DOUBLE`, `SCALAR`, and `SCALAR DOUBLE` are aligned.  I should say that to date, I found no services whose parameter structures contain fullword or doubleword fields, so the question may be moot.  With that said, to answer the question we can write some HAL/S test code, compile it, and just see how the resulting data is aligned.  Consider the following HAL/S program:
 <pre>
   TEST_RIGID_DENSE: PROGRAM;
       STRUCTURE TEST_STRUCT RIGID DENSE:
           1 DUMMY1 INTEGER,          /* halfword */
-          1 ID INTEGER DOUBLE,       /* fullword */
+          <b>1 ID INTEGER DOUBLE,       /* fullword */</b>
           1 DUMMY2 INTEGER,          /* halfword */
-          1 SS SCALAR,               /* fullword */
+          <b>1 SS SCALAR,               /* fullword */</b>
           1 DUMMY3 INTEGER,          /* halfword */
-          1 SD SCALAR DOUBLE;        /* doublword */
+          <b>1 SD SCALAR DOUBLE;        /* doublword */</b>
       DECLARE S TEST_STRUCT-STRUCTURE
           INITIAL(0, 1234567890, 0, 1.23456789E22,
                   0, 9.87654321E22);
@@ -272,7 +274,7 @@ Taken altogether, in our byte-based memory model our sample structure would ther
 
 ## `%SVC` Usage in PASS
 
-Lacking adequate FCOS or PASS documentation to describe all of the `SVC` types and their associated parameter arrays, it falls to us in this section to perform an inventory of all PASS source code using the procedure described in the example in the preceding section for every `SVC` type appearing in actual PASS source code.  (It is predictable that after a substantial portion of this very-difficult task has been accomplished, contemporary documentation will magically appear which simply gives all of the answers and obsoletes the work already done, but we can't concern ourselves with that near-certainty.)
+Lacking adequate FCOS or PASS documentation to describe all of the `SVC` types and their associated parameter arrays, it falls to us in this section to perform an inventory of all PASS source code, for every `SVC` type that would need to be implemented for an emulator to have full functionality.  That's what we do in the subsections below.
 
 ### `SVC` Type 0 (0x00)
 
@@ -287,29 +289,18 @@ TBD
 
 ### `SVC` Type 1 (0x01)
 
-* Purpose: TBD
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
+* Purpose: HAL/S `SCHEDULE` statement, according to comments in SCHEDULE.asm
+* Invocation by AP-101S macro `SCHEDULE`
 
-Parameter structure:
+Parameter structure, I think:
 <pre>
-TBD
+* First Byte:  Priority
+* Second Byte:  Service code (1)
 </pre>
 
 ### `SVC` Type 2 (0x02)
 
-* Purpose: TBD
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
-TBD
-</pre>
-
-### `SVC` Type 3 (0x03)
-
-* Purpose: Service 3 processes a `SVC` instruction generated by the HAL/S `TERMINATE` statement.  See PASS CANCEL.asm.
+* Purpose: Service 3 processes a `SVC` instruction generated by the HAL/S `TERMINATE` statement.  See PASS TERM.asm.
 * Invocation by HAL/S macro `MET_SVC(SN)`
 * Setup by HAL/S macro `MET_PL`
 
@@ -319,6 +310,17 @@ Parameter structure `SN`:
       1 REQ_TYPE   BIT(8),                                        
       1 SVC_NUM    BIT(8),    /* 3 */
       1 MET_LOC    NAME SCALAR DOUBLE;                            
+</pre>
+
+### `SVC` Type 3 (0x03)
+
+* Purpose: TBD
+* Invocation by HAL/S macro `TBD`
+* Setup by HAL/S macro `TBD`
+
+Parameter structure:
+<pre>
+TBD
 </pre>
 
 ### `SVC` Type 4 (0x04)
@@ -332,19 +334,10 @@ Parameter structure, I think:
 
 ### `SVC` Type 5 (0x05)
 
-* Purpose: Service 5 processes a `SVC` instruction generated by the HAL/S `CANCEL` statement.  See PASS CANCEL.asm.
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
-TBD
-</pre>
-
 
 ### `SVC` Type 6 (0x06)
 
-* Purpose: Service 6 is involved in processing `SVC` instructions generated by the HAL/S `WAIT` statement.  See PASS WAIT.asm.
+* Purpose: Service 6 is involved in processing `SVC` instructions generated by the HAL/S `WAIT` statement, and specifically wait for &Delta;time.  See PASS WAIT.asm.
 * Invocation by HAL/S macro `TBD`
 * Setup by HAL/S macro `TBD`
 
@@ -355,7 +348,7 @@ TBD
 
 ### `SVC` Type 7 (0x07)
 
-* Purpose: Service 7 is involved in processing `SVC` instructions generated by the HAL/S `WAIT` statement, and particularly `WAIT UNTIL`.  See PASS WAIT.asm.
+* Purpose: Service 7 is involved in processing `SVC` instructions generated by the HAL/S `WAIT` statement, and specifically `WAIT UNTIL`.  See PASS WAIT.asm.
 * Invocation by HAL/S macro `TBD`
 * Setup by HAL/S macro `TBD`
 
@@ -377,7 +370,7 @@ TBD
 
 ### `SVC` Type 9 (0x09)
 
-* Purpose: Service 9 is involved in processing `SVC` instructions generated by the HAL/S `WAIT` statement, and particularly `WAIT FOR`.  See PASS WAIT.asm.
+* Purpose: Service 9 is involved in processing `SVC` instructions generated by the HAL/S `WAIT` statement, and specifically `WAIT FOR`.  See PASS WAIT.asm.
 * Invocation by HAL/S macro `TBD`
 * Setup by HAL/S macro `TBD`
 
@@ -388,24 +381,28 @@ TBD
 
 ### `SVC` Type 10 (0x0A)
 
-* Purpose: TBD
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
+(I'm confused about the difference between service 10 and 11, and may be reading them wrong.)
 
-Parameter structure:
+* Purpose: HAL/S update priority statement, according to comments in UPPRIO.asm.
+* Invocation by AP-101S macro `UPPRIO`.
+
+Parameter structure, I think:
 <pre>
-TBD
+* First byte:  Priority
+* Second byte:  Service code (10)
 </pre>
 
 ### `SVC` Type 11 (0x0B)
 
-* Purpose: TBD
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
+(I'm confused about the difference between service 10 and 11, and may be reading them wrong.)
 
-Parameter structure:
+* Purpose: HAL/S update priority statement, according to comments in UPPRIO.asm.
+* Invocation by AP-101S macro `UPPRIO`.
+
+Parameter structure, I think:
 <pre>
-TBD
+* First byte:  Priority
+* Second byte:  Service code (11)
 </pre>
 
 ### `SVC` Type 12 (0x0C)
@@ -930,6 +927,10 @@ Here,
 
 ### `SVC` Type 34 (0x22)
 
+There's more confusion than usual about service 34, as I've come up with two seemingly-incompatible sets of data about it.  I've yet to resolve the conflict.
+
+#### Data 1
+
 * Purpose: TBD
 * Invocation by HAL/S macro `STBY_CLEANUP(NM)`
 * Setup by HAL/S macro `SYS_CLEAN_UP(NM)`
@@ -939,6 +940,13 @@ Parameter structure `NM`:
   STRUCTURE NM_CLEANUP RIGID DENSE:
       1  SVCNO   INTEGER;   /* 34 */
 </pre>
+
+#### Data 2
+
+* Purpose: Used by the HAL/S `RUNTIME` function, according to comments in RUNTIME.asm.  `RUNTIME`, according to the [_PASS User's Guide for OI32_](https://www.ibiblio.org/apollo/Shuttle/HAL_S%20Programmers%20Guide%20Nov%202005.pdf#page=170) is a "built-in or library function ... of utility in constructing real time programs ... [that] returns the current value of real time as a scalar, in seconds".
+* Invocation by AP-101S macro `RUNTIME`
+
+Parameter structure, I think, consists of just the halfword 34.
 
 ### `SVC` Type 35 (0x23)
 
@@ -1277,6 +1285,10 @@ Parameter structure, I _think_:
 * Second byte:  126
 
 </pre>
+
+## SVC Processing By FCOS
+
+There are two FCOS source-code files purporting to handle `SVC` interrupts, namely SVCALT.asm and SVCHNDLR.asm.  The former appears to be a later revision of the latter.  However, these files appear to be interested in logging errors of those `SVC` interrupts rather than actually servicing them.  It's unclear to me yet how the interrupts get serviced.
 
 ## `%SVCI` vs `%SVC`
 
