@@ -1,33 +1,15 @@
 ## Contents
 
 * [Introduction](#introduction)
+* [References](#references)
 * [`%SVC` PASS How-To](#svc-pass-how-to)
 * [Understanding Parameter Structures](#understanding-parameter-structures)
 * [`%SVC` Usage in PASS](#svc-usage-in-pass)
+    * [`SVC 0`](#svc-0)
     * [`SVC` Type 0 (0x00)](#svc-type-0-0x00)
-    * [`SVC` Type 1 (0x01)](#svc-type-1-0x01)
-    * [`SVC` Type 2 (0x02)](#svc-type-2-0x02)
-    * [`SVC` Type 3 (0x03)](#svc-type-3-0x03)
-    * [`SVC` Type 4 (0x04)](#svc-type-4-0x04)
-    * [`SVC` Type 5 (0x05)](#svc-type-5-0x05)
-    * [`SVC` Type 6 (0x06)](#svc-type-6-0x06)
-    * [`SVC` Type 7 (0x07)](#svc-type-7-0x07)
-    * [`SVC` Type 8 (0x08)](#svc-type-8-0x08)
-    * [`SVC` Type 9 (0x09)](#svc-type-9-0x09)
-    * [`SVC` Type 10 (0x0A)](#svc-type-10-0x0A)
-    * [`SVC` Type 11 (0x0B)](#svc-type-11-0x0B)
-    * [`SVC` Type 12 (0x0C)](#svc-type-12-0x0C)
-    * [`SVC` Type 13 (0x0D)](#svc-type-13-0x0D)
-    * [`SVC` Type 14 (0x0E)](#svc-type-14-0x0E)
-    * [`SVC` Type 15 (0x0F)](#svc-type-15-0x0F)
-    * [`SVC` Type 16 (0x10)](#svc-type-16-0x10)
-    * [`SVC` Type 17 (0x11)](#svc-type-17-0x11)
-    * [`SVC` Type 18 (0x12)](#svc-type-18-0x12)
+    * [`SVC` Types 1 (0x01) Through 15 (0x0F)](#svc-types-1-0x01-through-15-0x0F)
     * [`SVC` Type 19 (0x13)](#svc-type-19-0x13)
-    * [`SVC` Type 20 (0x14)](#svc-type-20-0x14)
-    * [`SVC` Type 21 (0x15)](#svc-type-21-0x15)
-    * [`SVC` Type 22 (0x16)](#svc-type-22-0x16)
-    * [`SVC` Type 23 (0x17)](#svc-type-23-0x17)
+    * [`SVC` Types 20 (0x14) Through 23](#svc-types-20-0x14-through-23-0x17)
     * [`SVC` Type 24 (0x18)](#svc-type-24-0x18)
     * [`SVC` Type 25 (0x19)](#svc-type-25-0x19)
         * [Request Type 1, Op Type 1](#request-type-1-op-type-1)
@@ -61,19 +43,34 @@
     * [`SVC` Type 47 (0x2F)](#svc-type-47-0x2F)
     * [`SVC` Type 48 (0x30)](#svc-type-48-0x30)
     * [`SVC` Type 49 (0x31)](#svc-type-49-0x31)
-    * [`SVC` Type 52 (0x34)](#svc-type-52-0x34)
-    * [`SVC` Type 126 (0x78)](#svc-type-126-0x78)
-* [`SVC` Processing By FCOS](#svc-processing-by-fcos)
+
 * [`%SVCI` vs `%SVC`](#svci-vs-svc)
 * [`%SVC` Usage in BFS](#svc-usage-in-bfs)
 
 ## Introduction
 
-Documentation about the HAL/S `%SVC` macro and the related AP-101S instruction `SVC` that's adequate for creating AP-101S emulators suitable for use with Space Shuttle flight software is not available anywhere, in so far as I'm aware, so I thought it might be useful to collect what little we understand or can guess about it in wiki form as it's discovered.  
+I began writing this wiki page under the belief that not enough documentation about the HAL/S `%SVC` macro and the related AP-101S instruction `SVC` was available for creating AP-101S emulators suitable for use with Space Shuttle flight software.  That belief has turned out to be mistaken, and a number of very rich sources of such information have been pointed out to me (thanks Don Schmidt!) in the interim, as well as a few I've discovered on my own.  Therefore my emphasis on this page has necessarily evolved from one reverse-engineering Space Shuttle flight software to one of harvesting the existing documentation, and merely filling in whatever gaps I perceive in it.
 
-First, the easy stuff:  In general, an `%SVC(n)` invocation in HAL/S compiles essentially directly to an invocation of the AP-101S instruction `SVC`.  
+There are a few basic points to begin with.
 
-The `SVC` instruction ("supervisor call") itself is documented somewhat in the [Space Shuttle Model AP-101S Principles of Operation](https://www.ibiblio.org/apollo/Shuttle/Shuttle%20GPC%20Software%20Model%20AP-101S.pdf#page=200).  Basically, what the "supervisor call" does is to trigger an interrupt, and what the interrupt service routine is supposed to do when that happens is the part that's not documented, i.e. the part we try to understand here.
+First, in general, an `%SVC(n)` invocation in HAL/S compiles essentially directly to an invocation of the AP-101S instruction `SVC`.  Basically, what this "supervisor call" instruction does is to trigger an interrupt, and what the interrupt service routine is supposed to do when that happens is the part we try to understand here.
+
+Second, the supervisor calls are not the only things you need to understand in order to allow an AP-101S program in general, or a HAL/S program in particular, to interface to the real world.  For example, when write a HAL/S statement like
+<pre>
+  WRITE(6) 'The number is ' || 4;
+</pre>
+it does not actually involve any `SVC` instructions, and an entirely separate mechanism is used, which I don't presently understand.  When I do understand it, perhaps there will be a separate wiki page to cover it.
+
+## References
+
+* [Space Shuttle Model AP-101S Principles of Operation](https://www.ibiblio.org/apollo/Shuttle/Shuttle%20GPC%20Software%20Model%20AP-101S.pdf#page=200) (documents the `SVC` instruction).
+* [_HAL/S Programming Course_](https://www.ibiblio.org/apollo/Shuttle/Courses/Basic%20HAL-S%20Programming%20Course/CourseSlides.pdf).
+* [_HAL/S-FC User's Manual_](https://www.ibiblio.org/apollo/Shuttle/HAL_S-FC%20User's%20Manual%20Nov%202005.pdf).
+* [_HAL/S Programmer's Guide_](https://www.ibiblio.org/apollo/Shuttle/PASS%20USER%20GUIDE%20-%20OI32.pdf).
+* [_PASS User's Guide for OI32_](https://www.ibiblio.org/apollo/Shuttle/PASS%20USER%20GUIDE%20-%20OI32.pdf).
+* [_Space Shuttle Orbiter Avionics Software Interface Control Document: HAL/FCOS_, Revision 5](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf). (I'll call this just FCOS ICD.)
+* [_Space Shuttle Orbiter Avionics Software Approach and Landing Test (ALT) System Software Design Specification_](https://www.ibiblio.org/apollo/Shuttle/19770075091_1977075091.pdf).
+* [_Data Processing System (DPS) Console Handbook_, basic revision F](https://www.ibiblio.org/apollo/Shuttle/DPS%20Console%20Handbook.pdf)
 
 ## `%SVC` PASS How-To
 
@@ -81,14 +78,12 @@ Here's how `%SVC` works in PASS. For BFS, you should instead see the section ["`
 
 A HAL/S statement like `%SVC(n)` is processed by the compiler like this:
 
-* `n` represents a structure in which the first halfword is a code indicating the type of service requested, and the other fields of the structure provide the parameters for processing that service.  
+* `n` represents a structure in which the least-significant byte (LSB) of the first halfword is a code indicating the type of service requested, and the other fields of the structure provide the parameters for processing that service.  
 * The compiler's AP-101S code-generator emits a `SVC` instruction whose operand is a pointer to the structure `n` described above.
 
 > **Note**: It occasionally happens in PASS/PFS that in `%SVC(n)`, `n` is simply an integer literal representing the `SVC` type.  `SVC` types are all numbers in the range 0-255, and any such literal would be processed by the HAL/S compiler by storing it in memory (as a 16-bit `INTEGER`), and presenting its _address_ as the actual argument to `%SVC(...)`.  Thus at the AP-101S assembly-language level of the `SVC` instruction, it still corresponds to the description given above where `n` is a structure ... but a structure containing a single halfword field.  In other words, using just an integer literal for `n` could be appropriate if the service required no additional data beyond the service type.
 
-> **Note**: Since `SVC` types are all in the numerical range of 0-255, but the halfword holding the `SVC` type is 16 bits as described above, some `SVC` types save a little memory by using the MSB of the halfword to hold some additional data.  So strictly speaking, only the LSB of the first halfword gives the `SVC` type.
-
-> **Note**: There are also a few `SVC` types in which there are subservices specified by additional fields in the parameter structure.
+> **Note**: Some `SVC` types provide multiple subservices specified by the MSB of the first halfword or by additional fields in the parameter structure.
 
 Typically in PASS/PFS, the structure declarations and `%SVC` invocations are implemented by macros that hide the complexity from the programmer, while simultaneously but less-helpfully hiding it also from us.  That's really irrelevant for someone implementing the service in an emulator, since only the layout of the parameter data in memory is significant in that context, but it's very relevant in doing whatever reverse engineering is needed to figure out what the services are supposed to be in the first place and how the parameter data pertains to that task.
 
@@ -154,21 +149,19 @@ Pulling all of that altogether, after expansions of all the macros, the invocati
  ...
  %SVC(CDIV_DATA_WRITE); /* SVC 24 */
 </pre>
-Recall that in Intermetrics HAL/S, the `INTEGER` datatype is a halfword (16 bits).  So as I posited earlier, the very first halfword of the structure `n` does indeed contain the `SVC` type in this example, namely 24.
-
-> **Aside**:  Service 24 is actually much more complex than this, by the way, because in this example I only followed one of the many paths for tracking down the parameter structure.  [When service 24 is discussed below in more detail](#svc-type-24-0x18), you'll see many other slightly-different parameter structures used for it, as governed by the `DDEV` and `DOPCODE` fields, depending on the exact sub-service desired.
 
 Thus:  The interrupt-service routine triggered by `%SVC(CDIV_DATA_WRT)` would be expected to:
 
 1. Follow the address it's given as an operand to find the actual parameter structure.
 2. Looking at the LSB of the first halfword of the parameter structure, see which particular service type is requested.
-3. Knowing what type of parameter structure is used for each service type, it should do whatever's required based on the parameters in the fields of that structure. 
+3. In some cases, look at other structure fields to determine a specific subservice type requested.
+4. Knowing what type of parameter structure is used for each service/subservice type, it should do whatever's required based on the parameters in the fields of that structure. 
 
 ## Understanding Parameter Structures
 
 > **Note**:  In this section I'll be talking about some things which are implementation-specific, even though the documentation I refer to may not be fully implementation-specific.  To be clear, when I say "HAL/S" in this section, I mean specifically the Intermetrics implementation of the HAL/S compiler for the AP-101 CPU.
 
-On this wiki page, we describe the parameter structures used for the HAL/S `%SVC` statement in HAL/S terms.  However, an AP-101S emulator implementing an emulated `SVC` instruction needs to understand how the parameters needed by `SVC` are laid out in memory, rather than to understand them in an abstract HAL/S manner.  That's what I intend to cover in this section, in which we view the AP-101S "memory" as an array of 8-bit bytes.  Depending on the computer language in which an AP-101S emulator may be written, of course, it may be possible for the memory to be modeled in other ways; in C, for example, it would be possible to model memory as an array of `uint16_t` 16-bit "words".  If you have done so, you'll need to adapt the byte-based explanation given here to match the memory model used in your emulator.
+On this wiki page, we'll sometimes be able to specify the parameter structures in terms of actual AP-101S memory, but in other cases we'll have to describe them in HAL/S terms.  To use those HAL/S-based descriptions, it's necessary to understand how HAL/S `STRUCTURE`s map to AP-101S memory.  In my explanations, I'll assume that the emulator models AP-101S "memory" as an array of 8-bit bytes.  Depending on the computer language in which an AP-101S emulator may be written, of course, it may be possible for the memory to be modeled in other ways; in C, for example, it would be possible to model memory as an array of `uint16_t` 16-bit "words", which would in fact be more authentic.  If you have done so, you'll need to adapt the byte-based explanation given here to match the memory model used in your emulator.
 
 With that said, memory addresses in any model of the AP-101S CPU necessarily point to _halfwords_ aligned on 16-bit boundaries.  I.e., the address provided as the operand of an AP-101S `SVC` instruction would have to be multiplied by 2 in order to point to the correct location in our byte-based memory model.
 
@@ -276,211 +269,36 @@ Taken altogether, in our byte-based memory model our sample structure would ther
 
 Lacking adequate FCOS or PASS documentation to describe all of the `SVC` types and their associated parameter arrays, it falls to us in this section to perform an inventory of all PASS source code, for every `SVC` type that would need to be implemented for an emulator to have full functionality.  That's what we do in the subsections below.
 
+### `SVC 0`
+
+`SVC 0` (not service _type_ 0) stores the value of the Program Status Word (PSW) in a global doubleword variable `SVCO` (that's the letter O, not the digit 0).
+
 ### `SVC` Type 0 (0x00)
 
-* Purpose: TBD
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
+There is no `SVC` type 0.
 
-Parameter structure:
-<pre>
-TBD
-</pre>
+### `SVC` Types 1 (0x01) Through 18 (0x12)
 
-### `SVC` Type 1 (0x01)
+These service types are covered well in the FCOS ICD and I don't have any input of value to provide, so refer directly to the ICD sections mentioned below:
 
-* Purpose: HAL/S `SCHEDULE` statement, according to comments in SCHEDULE.asm
-* Invocation by AP-101S macro `SCHEDULE`
-
-Parameter structure, I think:
-<pre>
-* First Byte:  Priority
-* Second Byte:  Service code (1)
-</pre>
-
-### `SVC` Type 2 (0x02)
-
-* Purpose: Service 3 processes a `SVC` instruction generated by the HAL/S `TERMINATE` statement.  See PASS TERM.asm.
-* Invocation by HAL/S macro `MET_SVC(SN)`
-* Setup by HAL/S macro `MET_PL`
-
-Parameter structure `SN`:
-<pre>
-  STRUCTURE MET_SVC_PL  RIGID DENSE:
-      1 REQ_TYPE   BIT(8),                                        
-      1 SVC_NUM    BIT(8),    /* 3 */
-      1 MET_LOC    NAME SCALAR DOUBLE;                            
-</pre>
-
-### `SVC` Type 3 (0x03)
-
-* Purpose: TBD
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
-TBD
-</pre>
-
-### `SVC` Type 4 (0x04)
-
-* Purpose: Processes a `SVC` instruction generated by the HAL/S `CANCEL` statement.  See PASS CANCEL.asm.
-* Invocation by AP-101S macro `CANCEL.
-
-Parameter structure, I think:
-
-* First halfword:  4
-
-### `SVC` Type 5 (0x05)
-
-
-### `SVC` Type 6 (0x06)
-
-* Purpose: Service 6 is involved in processing `SVC` instructions generated by the HAL/S `WAIT` statement, and specifically wait for &Delta;time.  See PASS WAIT.asm.
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
-TBD
-</pre>
-
-### `SVC` Type 7 (0x07)
-
-* Purpose: Service 7 is involved in processing `SVC` instructions generated by the HAL/S `WAIT` statement, and specifically `WAIT UNTIL`.  See PASS WAIT.asm.
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
-TBD
-</pre>
-
-### `SVC` Type 8 (0x08)
-
-* Purpose: Service 8 is involved in processing `SVC` instructions generated by the HAL/S `WAIT` statement.  See PASS WAIT.asm.
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
-TBD
-</pre>
-
-### `SVC` Type 9 (0x09)
-
-* Purpose: Service 9 is involved in processing `SVC` instructions generated by the HAL/S `WAIT` statement, and specifically `WAIT FOR`.  See PASS WAIT.asm.
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
-TBD
-</pre>
-
-### `SVC` Type 10 (0x0A)
-
-(I'm confused about the difference between service 10 and 11, and may be reading them wrong.)
-
-* Purpose: HAL/S update priority statement, according to comments in UPPRIO.asm.
-* Invocation by AP-101S macro `UPPRIO`.
-
-Parameter structure, I think:
-<pre>
-* First byte:  Priority
-* Second byte:  Service code (10)
-</pre>
-
-### `SVC` Type 11 (0x0B)
-
-(I'm confused about the difference between service 10 and 11, and may be reading them wrong.)
-
-* Purpose: HAL/S update priority statement, according to comments in UPPRIO.asm.
-* Invocation by AP-101S macro `UPPRIO`.
-
-Parameter structure, I think:
-<pre>
-* First byte:  Priority
-* Second byte:  Service code (11)
-</pre>
-
-### `SVC` Type 12 (0x0C)
-
-* Purpose: Service 12 processes a `SVC` instruction generated by the HAL/S `SIGNAL` statement.  See PASS file SIGNAL.asm.
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
-TBD
-</pre>
-
-### `SVC` Type 13 (0x0D)
-
-* Purpose: Service 13 processes a `SVC` instruction generated by the HAL/S `SET` statement.  See PASS file RESET.asm.
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
-TBD
-</pre>
-
-### `SVC` Type 14 (0x0E)
-
-* Purpose: Service 14 processes a `SVC` instruction generated by the HAL/S `RESET` statement.  See PASS file RESET.asm.
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
-TBD
-</pre>
-
-### `SVC` Type 15 (0x0F)
-
-* Purpose: TBD
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
-TBD
-</pre>
-
-### `SVC` Type 16 (0x10)
-
-* Purpose: TBD
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
-TBD
-</pre>
-
-### `SVC` Type 17 (0x11)
-
-* Purpose: I know that the parameter structure has 2 halfwords, and that the service has something to do with `ASL_TM_COORD`.
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
-TBD
-</pre>
-
-### `SVC` Type 18 (0x12)
-
-* Purpose: TBD
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
-TBD
-</pre>
+1. (0x01) Services the HAL/S real-time-control statement "`SCHEDULE`".  Refer to [FCOS ICD section 4.2.1.1](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=6)
+2. (0x02) Services the HAL/S real-time-control statement "`TERMINATE`". Refer to [FCOS ICD section 4.2.1.2](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=8)
+3. (0x03) Services the HAL/S real-time-control statement "`TERMINATE ` <i>`label`</i>". Refer to [FCOS ICD section 4.2.1.2](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=8)
+4. (0x04) Services the HAL/S real-time-control statement "`CANCEL`". Refer to [FCOS ICD section 4.2.1.3](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=8)
+5. (0x05) Services the HAL/S real-time-control statement "`CANCEL ` <i>`label`</i>". Refer to [FCOS ICD section 4.2.1.3](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=8)
+6. (0x06) Services the HAL/S real-time-control statement "`WAIT ` <i>&Delta;`t`</i>". Refer to [FCOS ICD section 4.2.1.4](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=9)
+7. (0x07) Services the HAL/S real-time-control statement "`WAIT UNTIL`". Refer to [FCOS ICD section 4.2.1.4](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=9)
+8. (0x08) Services the HAL/S real-time-control statement "`WAIT ` <i>`event_expression`</i>". Refer to [FCOS ICD section 4.2.1.4](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=9)
+9. (0x09) Services the HAL/S real-time-control statement "`WAIT DEPENDENT`".  (Not actually supported.)  Refer to [FCOS ICD section 4.2.1.4](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=9)
+10. (0x0A) Services the HAL/S real-time-control statement "`UPDATE PRIORITY`".  (Not actually supported.) Refer to [FCOS ICD section 4.2.1.5](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=9)
+11. (0x0B) Services the HAL/S real-time-control statement "`UPDATE PRIORITY ` <i>`label`</i>".  (Not actually supported.) Refer to [FCOS ICD section 4.2.1.5](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=9)
+12. (0x0C) Services the HAL/S real-time-control statement "`SIGNAL`".  Refer to [FCOS ICD section 4.2.1.6](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=10) (not marked)
+13. (0x0D) Services the HAL/S real-time-control statement "`SET`".  Refer to [FCOS ICD section 4.2.1.6](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=10) (not marked)
+14. (0x0E) Services the HAL/S real-time-control statement "`RESET`".  Refer to [FCOS ICD section 4.2.1.6](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=10) (not marked)
+15. (0x0F) Reserves a block of code memory.  Refer to [FCOS ICD section 4.2.2.3](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=13)
+16. (0x10) Reserves a block of data memory.  Refer to [FCOS ICD section 4.2.2.3](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=13)
+17. (0x11) Releases a block of code memory.  Refer to [FCOS ICD section 4.2.2.3](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=13)
+18. (0x12) Releases a block of data memory.  Refer to [FCOS ICD section 4.2.2.3](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=13)
 
 ### `SVC` Type 19 (0x13)
 
@@ -490,57 +308,24 @@ TBD
 
 Parameter structure `NM`:
 <pre>
-  STRUCTURE `NM`_OVLY RIGID:                                    
-      1 OVSRCE  INTEGER,    /* 19 + 256*<i>SOURCE</i>, <i>SOURCE</i=1,2,3,4 */
+  STRUCTURE <i>XXX</i>_OVLY RIGID:                                    
+      1 OVSRCE  INTEGER,    /* 19 + 256*<i>SOURCE</i>, <i>SOURCE</i>=1,2,3,4 */
       1 OVCASE  INTEGER,                                        
       1 OVOPSOV  INTEGER,                                       
       1 OVEVENT NAME EVENT LATCHED,                             
       1 OVSTAT NAME          BIT(16);                           
 </pre>
 
-### `SVC` Type 20 (0x14)
-
-* Purpose: TBD
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
 TBD
-</pre>
 
-### `SVC` Type 21 (0x15)
+### `SVC` Types 20 (0x14) Through 23 (0x17)
 
-* Purpose: Indicates the `CLOSE` of a HAL/S `PROGRAM` or `TASK`.
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
+These service types are covered well in the FCOS ICD and I don't have any input of value to provide, so refer directly to the ICD sections mentioned below:
 
-Parameter structure:
-<pre>
-TBD
-</pre>
-
-### `SVC` Type 22 (0x16)
-
-* Purpose: TBD
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
-TBD
-</pre>
-
-### `SVC` Type 23 (0x17)
-
-* Purpose: TBD
-* Invocation by HAL/S macro `TBD`
-* Setup by HAL/S macro `TBD`
-
-Parameter structure:
-<pre>
-TBD
-</pre>
+20. Services the HAL/S statement "`SEND ERROR`".  Refer to [FCOS ICD section 4.2.3.3](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=20)
+21. Services the HAL/S statement "`CLOSE`".  Refer to [FCOS ICD section 4.2.1.7](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=10)
+22. Services the HAL/S functions "`RUNTIME`", "`CLOCKTIME`", and "`DATE`".  Refer to [FCOS ICD section 4.2.4.1](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=25)
+23. Services the HAL/S functions "`PRIO`", "`ERRGRP`", and "`ERRNUM`".  Refer to [FCOS ICD section 4.2.4.2](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=25)
 
 ### `SVC` Type 24 (0x18)
 
@@ -552,7 +337,8 @@ Parameter structure `SN` is of the basic form
 <pre>
   STRUCTURE <i>XXX</i>_PL RIGID DENSE:                               
       <b>1 DSVCNO INTEGER,               /* I/O SVC NUMBER = 24 */</b>       
-      1 DUNUSED BIT(5),               /* UNUSED */               
+      1 DUNUSED BIT(4),               /* UNUSED */               
+      1 DRTMI BIT(1),                 /* REMOTE BUFFER */
       1 DSYNT BIT(1),                 /* SYNC TYPE */            
       1 DCOMF BIT(1),                 /* COMFAULT */             
       1 DICCR BIT(1),                 /* Intercomputer Communication (ICC) type request */     
@@ -572,94 +358,177 @@ However, the service is very complex in that it is actually a collection of a di
 
 Fortunately, [Table 8.2-7 of the _PASS User's Guide for OI32_](https://www.ibiblio.org/apollo/Shuttle/PASS%20USER%20GUIDE%20-%20OI32.pdf#page=771) is a list of the various device numbers and the operations that apply to them.  By my count, Table 8.2-7 lists some 188 different subservices provided by service 24, though it's probable that they can mostly be implemented in a very regular scheme.  For example, in that table, we find that `DDEV`=2 `DOPCODE`=1 is a GPC-to-GPC "WRT" operation (presumably meaning "write") and `DOPCODE`=2 is a GPC-to-GPC Receive Data Short (RDS) operation.
 
-As you will have noticed above, however, not all of the subservices has identical parameter structures, in that while the block of fields from `DSVCNO` through `DWDCT` is always present, there can be "a few additional fields" following that block.  One thing that Table 8.2-7 does _not_ cover is what those additional fields are.  Hopefully the following supplement to Table 8.7-7 will help to fill that gap a bit, although we seldom have any detailed information about usage of the additional fields which are listed.
+As you will have noticed above, however, not all of the subservices have identical parameter structures, in that while the block of fields from `DSVCNO` through `DWDCT` is always present, there can be "a few additional fields" following that block.  One thing that Table 8.2-7 does _not_ cover is what those additional fields are.  Hopefully the following pepped-up form of Table 8.7-7 will help to fill that gap a bit.  In it, in order to save some space on the page, I've categorized all of the possible forms of the parameter structure by assigning them multi-letter codes, sometimes parameterized, and then listing those codes in the table, in **boldface**.  (If no code is listed in the table, that means the parameter structure is yet to be categorized.)
 
-|DEV |OP=1 |OP=2 |OP=3 |OP=4 |OP=5 |OP=6 |OP=7 |OP=8 |OP=9 |OP=10|
-|----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|
-|1   |     |     |     |     |     |     |     |     |     |     |
-|2   |     |     |     |     |     |     |     |     |     |     |
-|3   |     |     |     |     |     |     |     |     |     |     |
-|4   |     |     |     |     |     |     |     |     |     |     |
-|5   |     |     |     |     |     |     |     |     |     |     |
-|6   |     |     |     |     |     |     |     |     |     |     |
-|7   |     |     |     |     |     |     |     |     |     |     |
-|8   |     |     |     |     |     |     |     |     |     |     |
-|9   |     |     |     |     |     |     |     |     |     |     |
-|10  |     |     |     |     |     |     |     |     |     |     |
-|11  |     |     |     |     |     |     |     |     |     |     |
-|12  |     |     |     |     |     |     |     |     |     |     |
-|13  |     |     |     |     |     |     |     |     |     |     |
-|14  |     |     |     |     |     |     |     |     |     |     |
-|15  |     |     |     |     |     |     |     |     |     |     |
-|16  |     |     |     |     |     |     |     |     |     |     |
-|17  |     |     |     |     |     |     |     |     |     |     |
-|18  |     |     |     |     |     |     |     |     |     |     |
-|19  |     |     |     |     |     |     |     |     |     |     |
-|20  |     |     |     |     |     |     |     |     |     |     |
-|21  |     |     |     |     |     |     |     |     |     |     |
-|22  |     |     |     |     |     |     |     |     |     |     |
-|23  |     |     |     |     |     |     |     |     |     |     |
-|24  |     |     |     |     |     |     |     |     |     |     |
-|25  |     |     |     |     |     |     |     |     |     |     |
-|26  |     |     |     |     |     |     |     |     |     |     |
-|27  |     |     |     |     |     |     |     |     |     |     |
-|28  |     |     |     |     |     |     |     |     |     |     |
-|29  |     |     |     |     |     |     |     |     |     |     |
-|30  |     |     |     |     |     |     |     |     |     |     |
-|31  |     |     |     |     |     |     |     |     |     |     |
-|32  |     |     |     |     |     |     |     |     |     |     |
-|33  |     |     |     |     |     |     |     |     |     |     |
-|34  |     |     |     |     |     |     |     |     |     |     |
-|35  |     |     |     |     |     |     |     |     |     |     |
-|36  |     |     |     |     |     |     |     |     |     |     |
-|37  |     |     |     |     |     |     |     |     |     |     |
-|38  |     |     |     |     |     |     |     |     |     |     |
-|39  |     |     |     |     |     |     |     |     |     |     |
-|40  |     |     |     |     |     |     |     |     |     |     |
-|41  |     |     |     |     |     |     |     |     |     |     |
-|42  |     |     |     |     |     |     |     |     |     |     |
-|43  |     |     |     |     |     |     |     |     |     |     |
-|44  |     |     |     |     |     |     |     |     |     |     |
-|45  |     |     |     |     |     |     |     |     |     |     |
-|46  |     |     |     |     |     |     |     |     |     |     |
-|47  |     |     |     |     |     |     |     |     |     |     |
-|48  |     |     |     |     |     |     |     |     |     |     |
-|49  |     |     |     |     |     |     |     |     |     |     |
-|50  |     |     |     |     |     |     |     |     |     |     |
-|51  |     |     |     |     |     |     |     |     |     |     |
-|52  |     |     |     |     |     |     |     |     |     |     |
-|53  |     |     |     |     |     |     |     |     |     |     |
-|54  |     |     |     |     |     |     |     |     |     |     |
-|55  |     |     |     |     |     |     |     |     |     |     |
-|56  |     |     |     |     |     |     |     |     |     |     |
-|57  |     |     |     |     |     |     |     |     |     |     |
-|58  |     |     |     |     |     |     |     |     |     |     |
-|59  |     |     |     |     |     |     |     |     |     |     |
-|60  |     |     |     |     |     |     |     |     |     |     |
-|61  |     |     |     |     |     |     |     |     |     |     |
-|62  |     |     |     |     |     |     |     |     |     |     |
-|63  |     |     |     |     |     |     |     |     |     |     |
-|64  |     |     |     |     |     |     |     |     |     |     |
-|65  |     |     |     |     |     |     |     |     |     |     |
-|66  |     |     |     |     |     |     |     |     |     |     |
-|67  |     |     |     |     |     |     |     |     |     |     |
-|68  |     |     |     |     |     |     |     |     |     |     |
-|69  |     |     |     |     |     |     |     |     |     |     |
-|70  |     |     |     |     |     |     |     |     |     |     |
-|71  |     |     |     |     |     |     |     |     |     |     |
-|72  |     |     |     |     |     |     |     |     |     |     |
-|73  |     |     |     |     |     |     |     |     |     |     |
-|74  |     |     |     |     |     |     |     |     |     |     |
-|75  |     |     |     |     |     |     |     |     |     |     |
-|76  |     |     |     |     |     |     |     |     |     |     |
-|77  |     |     |     |     |     |     |     |     |     |     |
-|78  |     |     |     |     |     |     |     |     |     |     |
-|79  |     |     |     |     |     |     |     |     |     |     |
-|80  |     |     |     |     |     |     |     |     |     |     |
+First letter of the code:
+
+* "A": Just the standard fields listed above.
+* "B": "A" but with `DRTME` field unused (merged into `DUNUSED` field)
+
+Extra fields added by second letter, if any:
+
+* "J":
+    * `1 DLOC INTEGER             /* BUFFER NAME */`
+    * `1 DEVNT INTEGER            /* EVENT */`
+* "K":
+    * `1 DLOC INTEGER             /* BUFFER NAME */`
+    * `1 DEVNT NAME EVENT LATCHED /* EVENT */`
+* "L(_ATRB_)":
+    * `1 DLOC NAME ` <i>`ATRB`</i> `  /* BUFFER NAME */`
+    * `1 DEVNT NAME EVENT LATCHED /* EVENT */`
+* "M(_ATRB_)":
+    * `1 DLOC NAME ` <i>`ATRB`</i> `  /* BUFFER NAME */`
+    * `1 DEVNT INTEGER /* EVENT */`
+* "N": 
+    * `1 DMIA    INTEGER`
+    * `1 DEVNT NAME EVENT LATCHED`
+    * `1 DBMASK  NAME BIT(32)`
+
+> **Note**:  The _ATRB_ mentioned above could be basically any attributes appearing in a HAL/S `DECLARE` statement, such as `SCALAR`, `BIT(8)`, `MYSTRUCT-STRUCTURE`, `INTEGER DOUBLE`, and so on, with some exceptions that I hope needn't concern us.  When a user-defined _ATRB_ like `MYSTRUCT-STRUCTURE` is used, it's defined _below_ the table.
+
+> **Aside**:  There's a distinction between `DEVNT INTEGER` and `DEVNT NAME EVENT LATCHED` in HAL/S, though probably not at the assembly-language level.  However, I've chosen here to slavishly copy the HAL/S `STRUCTURE` definitions here, and let fine distinctions like that up to the implementers.
+
+Extra fields added by third letter, if any:
+
+* "S": `1 DDCNT INTEGER`
+* "T": `1 DBLOCK INTEGER`
+* "U": `1 DDMASK BIT(16)`
+* "V": `1 DUNUSED2 INTEGER`
+* "W": `1 DRAMADR INTEGER /* RAM ADDRESS */`
+* "X": `1 DPARNT NAME BIT(32) /* ADDRESS OF PARENT */`
+* "Y(_ATRB_)": `1 DCWLOC NAME ` <i>`ATRB`</i> `
+
+For example, the code "BL(INTEGER)S" would be interpreted as:
+<pre>
+C "B":
+  STRUCTURE <i>XXX</i>_PL RIGID DENSE:                               
+      1 DSVCNO INTEGER,               /* I/O SVC NUMBER = 24 */       
+      1 DUNUSED BIT(5),               /* UNUSED */               
+      1 DSYNT BIT(1),                 /* SYNC TYPE */            
+      1 DCOMF BIT(1),                 /* COMFAULT */             
+      1 DICCR BIT(1),                 /* Intercomputer Communication (ICC) type request */     
+      1 DTTAG BIT(1),                 /* TIME TAG */             
+      1 DWAIT BIT(1),                 /* WAIT */                 
+      1 DPRTR BIT(1),                 /* PROTECTED TRANSACTION*/ 
+      1 DSTRQ BIT(1),                 /* ERROR STATUS */         
+      1 DOTTY BIT(1),                 /* OUTPUT I/O */           
+      1 DMFID BIT(3),                 /* MAJOR FUNCTION ID */    
+      1 DDEV INTEGER,                 /* DEVICE ID */>            
+      1 DOPCODE INTEGER,              /* OP CODE */              
+      1 DPRIO INTEGER,                /* I/O PRIORITY */         
+      1 DWDCT INTEGER,                /* WORD COUNT */           
+C "L(INTEGER)":
+      1 DLOC NAME INTEGER,            /* BUFFER NAME */
+      1 DEVNT NAME EVENT LATCHED,     /* EVENT */
+C "S":
+      1 DDCNT INTEGER;
+</pre>
+
+|DEV                                              |OP=1                                                 |OP=2                                                   |OP=3                                         |OP=4                                                      |OP=5                                           |OP=6                                    |OP=7                                  |OP=8                                         |OP=9                                     |OP=10                          |OP=11|OP=12|OP=13|
+|-------------------------------------------------|-----------------------------------------------------|-------------------------------------------------------|---------------------------------------------|----------------------------------------------------------|-----------------------------------------------|----------------------------------------|--------------------------------------|---------------------------------------------|-----------------------------------------|-------------------------------|-----|-----|-----|
+|1 IPR via ICC (RS)                               |                                                     |                                                       |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|2 GPC to GPC                                     |WRT                                                  |RDS                                                    |No-op                                        |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|3 SSIP ICC                                       |                                                     |                                                       |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|4 SSUS output                                    |WRT                                                  |                                                       |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|5 DEU #1                                         |**BL(`BIT(16)`)** Fill                               |**BL(`INTEGER`)** Poll                                 |**BL(`BIT(16)`)** IPL Fill                   |**BL(`INTEGER`)** Dump                                    |**BL(`BIT(16)`)** Request BITE status          |**BL(`INTEGER`)** Reset scratch pad line|**BL(`BIT(16)`)** Critical format fill|**BL(`DM4V_BKGD_BUF-STRUCTURE`)** Remote fill|**BL(`VMM_NAME1-STRUCTURE`)** Remote dump|**BL(`BIT(16)`)** MEDS transfer|
+|6 DEU #2                                         |**BL(`BIT(16)`)** Fill                               |**BL(`INTEGER`)** Poll                                 |**BL(`BIT(16)`)** IPL Fill                   |**BL(`INTEGER`)** Dump                                    |**BL(`BIT(16)`)** Request BITE status          |**BL(`INTEGER`)** Reset scratch pad line|**BL(`BIT(16)`)** Critical format fill|**BL(`DM4V_BKGD_BUF-STRUCTURE`)** Remote fill|**BL(`VMM_NAME1-STRUCTURE`)** Remote dump|**BL(`BIT(16)`)** MEDS transfer|
+|7 DEU #3                                         |**BL(`BIT(16)`)** Fill                               |**BL(`INTEGER`)** Poll                                 |**BL(`BIT(16)`)** IPL Fill                   |**BL(`INTEGER`)** Dump                                    |**BL(`BIT(16)`)** Request BITE status          |**BL(`INTEGER`)** Reset scratch pad line|**BL(`BIT(16)`)** Critical format fill|**BL(`DM4V_BKGD_BUF-STRUCTURE`)** Remote fill|**BL(`VMM_NAME1-STRUCTURE`)** Remote dump|**BL(`BIT(16)`)** MEDS transfer|
+|8 DEU #4                                         |**BL(`BIT(16)`)** Fill                               |**BL(`INTEGER`)** Poll                                 |**BL(`BIT(16)`)** IPL Fill                   |**BL(`INTEGER`)** Dump                                    |**BL(`BIT(16)`)** Request BITE status          |**BL(`INTEGER`)** Reset scratch pad lin3|**BL(`BIT(16)`)** Critical format fill|**BL(`DM4V_BKGD_BUF-STRUCTURE`)** Remote fill|**BL(`VMM_NAME1-STRUCTURE`)** Remote dump|**BL(`BIT(16)`)** MEDS transfer|
+|9 DDU **BL(`INTEGER`)**                          |WRT all DDU                                          |WRT ADI                                                |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|10 PMUs                                          |WRT GPC Data RAM                                     |WRT 128 KBPS Program                                   |WRT 64 KBPS Program                          |RDS 128 KBPS Program                                      |RDS 64 KBPS Program                            |RDS BITE                                |Hard FMT select                       |Program FMT<select                           |SM RDS OI/PL RAM                         |TCS RDS OI/PL RAM              |WRT 64 KBPS 1 word|TCS RDS 64/128 KBPS PGM|
+|11 MMU                                           |WRT with checksum                                    |WRT without checksum                                   |RDS with checksum                            |RDS without checksum                                      |MM utility WRT                                 |Read status registers                   |Overlay read                          |Position tape                                |MM utility read                          |TCS MM BITE status             |
+|12 FC BITE acquisition **BL(`BIT(16))**          |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|13 HFE input                                     |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|14 HFE output                                    |WRT                                                  |                                                       |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|15 MFE input                                     |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|16 GNC OPS initial input (BITE test 4)           |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|17 IMU input **BL(`INTEGER`)**                   |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|18 IMU output **BK**                             |WRT                                                  |                                                       |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|19 MTU 1 RS                                      |WRT                                                  |MET reset                                              |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|20 MTU 2 RS                                      |WRT                                                  |MET reset                                              |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|21 MTU 3 RS                                      |WRT                                                  |MET reset                                              |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|22 MTU all                                       |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|23 FC C&W WRT **BL(`DG9_FCCW_BUFFER-STRUCTURE`)**|WRT                                                  |                                                       |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|24 NSP cyclic input                              |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|25 FAOUT **BL(`INTEGER`)**                       |WRT                                                  |                                                       |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|26 HDA input 1                                   |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|27 TCS FF1                                       |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|28 TCS FF2                                       |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|29 TCS FF3                                       |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|30 TCS FF4                                       |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|31 TCS FA1                                       |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|32 TCS FA2                                       |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|33 TCS FA3                                       |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|34 TCS FA4                                       |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|35 TCS QUAD FA                                   |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|36 TCS QUAD FF                                   |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|37 RJD CMD A toggler **BK**                      |WRT                                                  |                                                       |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|38 Nose wheel steering                           |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|39 MEC fire 2 fire 3                             |WRT                                                  |                                                       |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|40 G9 one shot **BK**                            |WRT                                                  |                                                       |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|41 TCS modeable                                  |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|42 TCS multi-bus                                 |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|43 PF BITE acquis.                               |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|44 PF 1 DISC                                     |WRT                                                  |                                                       |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|45 PF 2 DISC                                     |WRT                                                  |                                                       |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|46 TCS PF1                                       |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|47 TCS PF2                                       |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|48 SM PFM fixed outputs                          |Cyclic output                                        |Payload bay doors                                      |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|49 PSP PF1                                       |WRT                                                  |Status                                                 |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|50 PSP PF2                                       |WRT                                                  |Status                                                 |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|51 PL high rate                                  |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|52 PF low rate                                   |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|53 Dual port 1                                   |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|54 Dual port 2                                   |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|55 Dual port 3                                   |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|56 Single flex &frac12;                          |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|57 Single flex &frac34;                          |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|58 Single flex 5                                 |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|59 SM table driven out.                          |WRT                                                  |                                                       |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|60 PDI                                           |Read BSR                                             |Read switch matrix                                     |Load switch matrix                           |Read decom 1                                              |Load decom 1                                   |Read decom 2                            |Load decom 2                          |Read decom 3                                 |Load decom 3                             |Read decom 4                   |Load decom 4|Read fetch pointer memory|Load fetch pointer memory|
+|61 LDB                                           |**BL(`CDVV_LDB_IRW-STRUCTURE`)** Interrogate w/o data|**BL(`CDVV_LDB_IRW-STRUCTURE`)S** Interrogate with data|**BL(`CDVV_LDB_IN_BUFR-STRUCTURE`)** Go-ahead|**BL(`CDVV_LDB_OUT_BUFR-STRUCTURE`)S** Transmission enable|**BL(`CDVV_LDB_IRW-STRUCTURE`)** Status request|**BL(`BIT(16)`)U** Status               |**BL(`BIT(16)`)U** Wave off           |                                             |                                         |                               |
+|62 TCS LB MDMs                                   |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|63 SRB                                           |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|64 TCS SRB                                       |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|65 MCIU in                                       |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|66 MCIU out                                      |WRT                                                  |                                                       |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|67 TCS MCIU                                      |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|68 TCS BUS 10                                    |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|69 TCS BUS 11                                    |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|70 TCS BUS 14                                    |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|71 TCS BUS 15                                    |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|72 TCS BUS 16                                    |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|73 TCS BUS 17                                    |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|74 TCS BUS 20                                    |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|75 TCS BUS 21                                    |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|76 TCS BUS 22                                    |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|77 TCS BUS 23                                    |WRT                                                  |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|78 GPS output                                    |WRT                                                  |                                                       |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|79 GPS input                                     |                                                     |RDS                                                    |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+|80 TCS MEC/EIU                                   |WRT                                                  |                                                       |                                             |                                                          |                                               |                                        |                                      |                                             |                                         |                               |
+
+<br><br>
+Here are the user-defined _ATRB_'s used in the table:
+
+<pre>
+  STRUCTURE CDVV_LDB_IN_BUFR RIGID:
+      1 CDVV_LDB_IN_DATA ARRAY(136) INTEGER;
+  STRUCTURE CDVV_LDB_IRW DENSE RIGID:
+      1 CDVV_OPCODE BIT(4),
+      1 CDVV_IN_MSG_LENG BIT(12);
+  STRUCTURE CDVV_LDB_OUT_BUFR RIGID:
+      1 CDVV_LDB_OUT_DATA ARRAY(136) INTEGER;
+  STRUCTURE DG9_FCCW_BUFFER RIGID:
+      1 DG9_GNC9_FF_OUT ARRAY(6,4) BIT(16);         /* FCOS OUTPUT TO FF */
+  STRUCTURE DM4V_BKGD_BUF:
+      1 DM4V_ZCON_ADDR NAME BIT(16) REMOTE;
+  STRUCTURE VMM_NAME1 RIGID:
+      1 VMM_FLLR NAME INTEGER REMOTE;
+</pre>
 
 ### `SVC` Type 25 (0x19)
 
-* Purpose: Service 25 is more complex than other services, though not as much as service 24 above, in the sense that the functionality is determined not only by the service type (25) given by the first halfword of the parameter structure, but also by a "request" type given by the second halfword of the parameter structure. Indeed, depending on the request type, there may even be differences based on an "op" type given by the _the LSB_ of third halfword as well.
+* Purpose: Read GPC discretes.  Note that service 25 is more complex than other services, though not as much as service 24 above, in the sense that the functionality is determined not only by the service type (25) given by the first halfword of the parameter structure, but also by a "request" type given by the second halfword of the parameter structure. Indeed, depending on the request type, there may even be differences based on an "op" type given by the _the LSB_ of third halfword as well.
 * Invocation by HAL/S macro `CMR(NM)`
 * Setup by HAL/S macro `TBD`
 
@@ -793,13 +662,13 @@ A single structure of this time is declared for use as an argument to `%SVC(NM)`
 
 ### `SVC` Type 26 (0x1A)
 
-* Purpose: TBD
+* Purpose: Perform program modifications.
 * Invocation by HAL/S macro `PGMMOD(SN)`
 * Setup by HAL/S macro `PMODLIST`
 
 Parameter structure `SN`:
 <pre>
-  STRUCTURE `SN`_PL RIGID: 
+  STRUCTURE <i>XXX</i>_PL RIGID: 
       1 DFLGSVC INTEGER,   /* 26 + BIT'0<b>ILSDBRP</b>00000000' */
       1 DPMLEN INTEGER,
       1 DPMSTRT INTEGER DOUBLE, 
@@ -830,7 +699,7 @@ Parameter structure:  There is no parameter data other than the service code its
 
 ### `SVC` Type 28 (0x1C)
 
-* Purpose: TBD
+* Purpose: Halt transaction on specified Mass Memory Unit (MMU).
 * Invocation by HAL/S macro `TBD`
 * Setup by HAL/S macro `TBD`
 
@@ -852,7 +721,7 @@ TBD
 
 ### `SVC` Type 30 (0x1E)
 
-* Purpose: INITIAL SSIP SYNC, according to comments in SYNCMACS.hal.  SSIP=Systems Software Interface Processing.
+* Purpose: Initializes Systems Software Interfact Processing (SSIP) sync.
 * Invocation by HAL/S macro `ISR(NM)`
 * Setup by HAL/S macro `INITSYNC(NM)`
 
@@ -860,7 +729,7 @@ Parameter structure:  There is no parameter data other than the service code.
 
 ### `SVC` Type 31 (0x1F)
 
-* Purpose: MTU UPDATE MANAGEMENT, according to comments in TMPMACS.hal.  MTU=Master Timing Unit
+* Purpose: Performs Master Timing Unit (MTU) update
 * Invocation by HAL/S macro `UPDATE_MTU(NM)`
 * Setup by HAL/S macro `MTU_UPDATE`
 
@@ -887,7 +756,7 @@ As far as the `TYPE_IND` field is concerned, the following values are allowed (w
 
 ### `SVC` Type 32 (0x20)
 
-* Purpose: MTU REDUNDANCY MANAGEMENT SERVICES, according to comments in TMPMACS.hal.  MTU=Master Timing Unit
+* Purpose: Supports Master Timing Unit (MTU) sync and time lagging.
 * Invocation by HAL/S macro `TIME_MGT(NM)`
 * Setup by HAL/S macro `MTU_RM`
 
@@ -908,7 +777,7 @@ As far as the `TYPE_IND` field is concerned, the following values are allowed (a
 
 ### `SVC` Type 33 (0x21)
 
-* Purpose: OPS cancellation
+* Purpose: Performs cancellation necessary for OPS transitions.
 * Invocation by HAL/S macro `OPSCANCL(SN)`
 * Setup by HAL/S macro `OPSCANPL`
 
@@ -927,10 +796,6 @@ Here,
 
 ### `SVC` Type 34 (0x22)
 
-There's more confusion than usual about service 34, as I've come up with two seemingly-incompatible sets of data about it.  I've yet to resolve the conflict.
-
-#### Data 1
-
 * Purpose: TBD
 * Invocation by HAL/S macro `STBY_CLEANUP(NM)`
 * Setup by HAL/S macro `SYS_CLEAN_UP(NM)`
@@ -941,16 +806,9 @@ Parameter structure `NM`:
       1  SVCNO   INTEGER;   /* 34 */
 </pre>
 
-#### Data 2
-
-* Purpose: Used by the HAL/S `RUNTIME` function, according to comments in RUNTIME.asm.  `RUNTIME`, according to the [_PASS User's Guide for OI32_](https://www.ibiblio.org/apollo/Shuttle/HAL_S%20Programmers%20Guide%20Nov%202005.pdf#page=170) is a "built-in or library function ... of utility in constructing real time programs ... [that] returns the current value of real time as a scalar, in seconds".
-* Invocation by AP-101S macro `RUNTIME`
-
-Parameter structure, I think, consists of just the halfword 34.
-
 ### `SVC` Type 35 (0x23)
 
-* Purpose: I cannot describe the purpose of service 35 in plain English, but in PASS lingo it's described as "DATA PATH MASK MANAGEMENT", and as far as I know is used only in the so-called GPC switch monitor (ARAGPCSW.hal) via the `DO_MSK_MGMT` macro.
+* Purpose: Set/Reset Bus/Data Path masks.
 * Invocation by HAL/S macro `DO_MSK_MGMT(NM)`
 * Setup by HAL/S macro `BDPMSK`
 
@@ -987,7 +845,7 @@ Recall that "LDB" may stand for Launch Data Bus,
 
 ### `SVC` Type 36 (0x24)
 
-* Purpose: I have no explanation of service type 36 in plain English, but PASS comments imply that it's used for "BUS RECONFIGURATION".
+* Purpose: Performs bus reconfiguration
 * Invocation by HAL/S macro `RECONFIG(NM)`
 * Setup by HAL/S macro `BUS_RECON`
 
@@ -1028,7 +886,7 @@ Regarding the field `VAR_DATA1`, I think that it may be assigned a bus number, a
 
 ### `SVC` Type 37 (0x25)
 
-* Purpose: I have no explanation of service type 37 in plain English, but PASS comments imply that it's "USED TO RESTORE BCE ELEMENTS".  A BCE, you'll recall, is a [Bus Control Element](https://www.ibiblio.org/apollo/Shuttle/Shuttle%20GPC%20Software%20Model%20AP-101S.pdf#page=439).
+* Purpose: User modification of Bus Control Element (BCE) chains.
 * Invocation by HAL/S macro `BCEMOD(NM)`
 * Setup by HAL/S macro `BCEMDLST`
 
@@ -1055,7 +913,7 @@ You'll notice that BCE's are numbered from 1 through 24, so 0, 31, and 32 are no
 
 ### `SVC` Type 38 (0x26)
 
-* Purpose: SYNC MASK MAINTENANCE, according to comments in SYNCMACS.hal
+* Purpose: Builds sync masks
 * Invocation by HAL/S macro `SMR(NM)`
 * Setup by HAL/S macro `SYNCMASK(NM)`
 
@@ -1063,7 +921,7 @@ Parameter structure:  There is no data other than the service code.
 
 ### `SVC` Type 39 (0x27)
 
-* Purpose: REDUNDANT SET SYNC, according to comments in RSFSMACS.hal
+* Purpose: Forces sync failure
 * Invocation by HAL/S macro `RSFAIL(NM)`
 * Setup by HAL/S macro `RSFFS_PARM(NM)`
 
@@ -1077,7 +935,7 @@ Parameter structure `NM`:
 
 ### `SVC` Type 40 (0x28)
 
-* Purpose: TBD
+* Purpose: Pre-initializes IOQE I/O request
 * Invocation by HAL/S macro `TBD`
 * Setup by HAL/S macro `TBD`
 
@@ -1088,7 +946,7 @@ TBD
 
 ### `SVC` Type 41 (0x29)
 
-* Purpose: TBD
+* Purpose: Set timer-initiated I/O
 * Invocation by HAL/S macro `SCHEDIO(NM)`
 * Setup by HAL/S macro `SIO` or `CIO`
 
@@ -1116,7 +974,7 @@ The two cases can be distinguished in that 0 is not a proper `NAME(...)`, or mor
 
 Parameter structure `SN`:
 <pre>
-  STRUCTURE `SN`_PL RIGID DENSE:                          
+  STRUCTURE <i>XXX</i>_PL RIGID DENSE:                          
       1  REQ_TYPE    BIT(8),   /* REQUEST TYPE */ /* 42 */        
       1  SVC_NUM     BIT(8),   /* SVC NUMBER */   /* 0 */
       1  DWORD1      INTEGER,  /* DATA WORD 1 */          
@@ -1129,7 +987,7 @@ Service 43 is a collection of subservices, with the subservice type determined b
 
 #### `REQ_TYPE`=1
 
-* Purpose: TBD
+* Purpose: Performs Master Timing Unit (MTU) time conversions.
 * Invocation by HAL/S macro `MTU_FMT_CONV(SN)`
 * Setup by HAL/S macro `MTU_FMT_CONV_PL`
 
@@ -1144,7 +1002,7 @@ Parameter structure `SN`:
 
 #### `REQ_TYPE`=2
 
-* Purpose: I don't know in detail what this subservice is for, but program comments (in ASGCYCLI.hal) refer to it as "CONVERT GPC SELF TIME TO DISPLAYABLE FORM".
+* Purpose: Performs FCOS time conversions.
 * Invocation by HAL/S macro `FXFLCVT(SN)`
 * Setup by HAL/S macro `FXFLCVT`
 
@@ -1156,10 +1014,6 @@ STRUCTURE FXFL_FMT_CONV_STR RIGID DENSE:
     1 FX_FMT NAME INTEGER DOUBLE,
     1 FL_FMT NAME SCALAR DOUBLE;
 </pre>
-A couple of structures of this type are defined in PASS for use in invoking service 43:
-
-* `FXFL_PRMS` (ASGCYCLI.hal `ASG_CYCLIC_UPDATE`).
-* `ASL_MET_PL` (ASLTMC.hal `ASL_TM_COORD`)
 
 ### `SVC` Type 44 (0x2C)
 
@@ -1228,15 +1082,10 @@ C *                        ERROR COUNTERS                            *  001100AA
 
 Parameter structure `SN`:
 <pre>
-  STRUCTURE `SN`_PL RIGID:
+  STRUCTURE <i>XXX</i>_PL RIGID:
       1 CTRSVCNO INTEGER,  /* 47 */
       1 CTRDEVID INTEGER;
 </pre>
-
-A couple of structures of this type are declared in PASS for use with `%SVC(SN)`:
-
-* `PMUIO` (SPCPPC.hal `SPC_PPCOMM`), with `CTRDEVID` = 10 "PMU DEVICE ID" (according to IOMACS.hal).  The program comments refer to this as "ERROR COUNTER RESET FOR PMU".
-* `RESET_NSP_CTR` (AIESIP.hal `SYSTEM_INTERFACE_PROCESSOR`), with `CTRDEVID` = 24 "NSP DEVICE ID" (according to IOMACS.hal).
 
 ### `SVC` Type 48 (0x30)
 
@@ -1258,37 +1107,9 @@ Several PASS files declare such an integer, `BFCCO`, and then run `%SVCO(BFCCO)`
 
 Parameter structure `SN`:
 <pre>
-  STRUCTURE `SN`_PL RIGID:
+  STRUCTURE <i>XXX</i>_PL RIGID:
       1 SECSVCNO INTEGER;   /* 49 */
 </pre>
-
-### `SVC` Type 52 (0x34)
-
-* Purpose: The HAL/S `DATE` function, according to comments in DATE.asm
-* Invocation by AP-101S macro `DATE`
-
-Parameter structure:
-<pre>
-* First byte:  0x05
-* Second byte:  52
-
-</pre>
-
-### `SVC` Type 126 (0x78)
-
-* Purpose: The HAL/S `CLOCKTIME` function, according to comments in CLOCK.asm
-* Invocation by AP-101S macro `CLOCK`
-
-Parameter structure, I _think_: 
-
-* First byte:  0x02
-* Second byte:  126
-
-</pre>
-
-## SVC Processing By FCOS
-
-There are two FCOS source-code files purporting to handle `SVC` interrupts, namely SVCALT.asm and SVCHNDLR.asm.  The former appears to be a later revision of the latter.  However, these files appear to be interested in logging errors of those `SVC` interrupts rather than actually servicing them.  It's unclear to me yet how the interrupts get serviced.
 
 ## `%SVCI` vs `%SVC`
 
