@@ -36,7 +36,6 @@
     * [`SVC` Type 47 (0x2F)](#svc-type-47-0x2F)
     * [`SVC` Type 48 (0x30)](#svc-type-48-0x30)
     * [`SVC` Type 49 (0x31)](#svc-type-49-0x31)
-
 * [`%SVCI` vs `%SVC`](#svci-vs-svc)
 * [`%SVC` Usage in BFS](#svc-usage-in-bfs)
 
@@ -919,11 +918,11 @@ Parameter structure `NM`:
 
 ### `SVC` Type 40 (0x28)
 
-* Purpose: Pre-initializes IOQE I/O request
+* Purpose: Pre-initializes Input/Output Queue Element (IOQE) I/O request
 
-> **Note**:  Referring to [service type 24 above](#svc-type-24-0x18), there are several subservices of service 24 for which I have been unable as of yet to locate any setup or invocations in PASS source code.  But I notice that a suspicious number of those correspond to subservices of service type 40 as listed herein.  So _perhaps_ there is some relationship.  And perhaps not.  The suspicious subservice correspondences that are glaringly obvious are the following:  HFE input, HFE output, MFE input, NSP cyclic input, SSIP ICC, MCIU read, MCIU write, HDA input1, PL high rate, GPS input, GPS output.  But there are other, less obvious correspondences as well:  SRB read and one of the PMU-input subservices in service 24 remain to be found in PASS source code.  By my count, that's either 11 or 13 correspondences, out of 15 total possibilities, between the subservices of service type 40 and subservices of service type 24 seemingly missing from the PASS source code.  What I am suggesting is that those subservices of service 24 are first set up by service 40, and then invoked in PASS source code in some manner I haven't yet been able to recognize because it differs from the ~180 _other_ subservices of service 24 that are invoked in some more-consistent way.
+What I'm going to say now is somewhat speculative, because I've found no written documentation that I could understand.  You may have noticed above that there are several subservices of [service type 24](#svc-type-24-0x18) for which I have been unable as of yet to locate any setup or invocations in PASS source code.  But I notice that a suspicious number of those correspond to subservices of service type 40 as listed herein.  I think there is a relationship.  The troublesome subservices of service type 24 are the following:  HFE input, HFE output, MFE input, NSP cyclic input, SSIP ICC, MCIU read, MCIU write, HDA input1, PL high rate, GPS input, GPS output, SRB read, and OI/PL RAM.  By my count, that's 13 correspondences out of 15 total possibilities (with just DOWNLIST and LDB unaccounted for), between the subservices of service type 40 and subservices of service type 24 seemingly missing from the PASS source code.  Instead, what I think is happening is that FCOS maintains a queue of i/o requests scheduled for delayed (rather than immediate) execution, and that the reason I was unable to find direct usage of those troublesome subservices of service type 24 in the PASS code is that they were scheduled for delayed execution.  Delayed execution is set up via service type 40 and [service type 41 (see below)](#svc-type-41-0x29).
 
-The form of the parameter structure is
+The form of the parameter structure for service type 40 is
 <pre>
   STRUCTURE <i>XXX</i>_PL RIGID DENSE:
       1 DCNT    BIT(8),      /* 0 */
@@ -945,19 +944,25 @@ Service 40 is a collection of 15 different subservices, which can be provided on
 
 1. HFE (GNC High Frequency Executive) input.  HAL/S setup via macro `HFE1INPT`, invocation via `DIO`.
 2. HFE output.  HAL/S setup via macro `HFE1OTPT`, invocation via `DIO`.
-3. MFE (Mid Frequency Executive) input.  HAL/S setup via macro `MFE1INPT`, invocation via `SIO` or `DIO`.
-4. NSP (Network Signal Processor) cyclic input.  HAL/S setup via macro `NSPCYCLC`, invocation via `SIO`.
-5. Downlist (output).  HAL/S setup via macro `DOWNLIST`, invocation via `SIO` or `DIO`.
-6. SRB (Solid Rocket Booster) read.  HAL/S setup via macro `SRB`, invocation via `SIO`.
+3. MFE (Mid Frequency Executive) input.  HAL/S setup via macro `MFE1INPT` and `SIO`, invocation via `DIO` and `SCHEDIO`.
+4. NSP (Network Signal Processor) uplink cyclic input.  HAL/S setup via macro `NSPCYCLC` and `SIO`, invocation via `SCHEDIO`.
+5. Downlist (output).  HAL/S setup via macro `DOWNLIST` and `SIO`, invocation via `DIO` and `SCHEDIO`.
+6. SRB (Solid Rocket Booster) read.  HAL/S setup via macro `SRB` and `SIO`, invocation via `SCHEDIO`.
 7. SSIP (Systems Software Interface Processing) ICC (Intercomputer Communications) write.  HAL/S setup via macro `ICC`, but there's no obvious invocation in PASS.
-8. LDB (Landing Data Bus) i/o.  HAL/S setup via macro `LDB`, invocation via `SIO`.
-9. MCIU (Manipulator Controller Interface Unit) read.  HAL/S setup via macro `MCIURD`, invocation via `SIO`.
+8. LDB (Landing Data Bus) i/o.  HAL/S setup via macro `LDB` and `SIO`, invocation via `SCHEDIO`.
+9. MCIU (Manipulator Controller Interface Unit) read.  HAL/S setup via macro `MCIURD` and `SIO`, invocation via `SCHEDIO`.
 10. MCIU write.  HAL/S setup via macro `MCIUWT`, invocation via `DIO`.
-11. HDA (Housekeeping Data Acquisition) input1.  HAL/S setup via macro `HDA1INPT`, invocation via `SIO`.
+11. HDA (Housekeeping Data Acquisition) input1.  HAL/S setup via macro `HDA1INPT` and `SIO`, invocation via `SCHEDIO`.
 12. PL (Payload) high rate.  HAL/S setup via macro `PLHIGH`, but there's no obvious invocation in PASS.
-13. PMU (PCM Master Unit) input.  HAL/S setup via macro `PMUROIPL`, invocation via `DIO`.
-14. GPS (Global Positioning System) output.  HAL/S setup via macro `GPS1OTPT`, invocation via `SIO`.
-15. GPS input.  HAL/S setup via macro `GPS1INPT`, invocation via `SIO`.
+13. PMU (PCM Master Unit) OI/PL RAM input.  HAL/S setup via macro `PMUROIPL`, invocation via `DIO`.
+14. GPS (Global Positioning System) output.  HAL/S setup via macro `GPS1OTPT` and `SIO`, invocation via `SCHEDIO`.
+15. GPS input.  HAL/S setup via macro `GPS1INPT` and `SIO`, invocation via `SCHEDIO`.
+
+Regarding `DIO`, `SIO`, and `SCHEDIO`:  `DIO` and `SCHEDIO` are both HAL/S macros that translate directly to `%SVC`, but they imply different use cases.  A HAL/S coder uses `DIO` for _one-time_ invocation of service type 40, whereas they used `SCHEDIO` for  delayed invocations via [service type 41 (see below)](#svc-type-41-0x29).  The "delayed invocation" isn't actually what it sounds like, but rather the execution of a callback function that is passed the parameter structure, and can do whatever it likes with it ... which is generally includes using `DIO` to invoke it.  If the callback function itself executes a new `SCHEDIO` as well, then the service is repeating, or in the terminology used by the Shuttle developers, "cyclic".
+
+To illustrate how this works, let's use the example of MFE input (item 3 in the list above).  The first step in invoking service type 40 for MFE input is to use `HFE1INPT` to create a parameter structure of the type described above.  For the sake of discussion, lets call that structure `MFE_PARMS`.  That structure is perfectly fine for a one-time invocation of service type 40 via `DIO(MFE_PARMS)`.  But `MFE_PARMS` is not a suitable structure for a delayed invocation.  For that, we have to process `MFE_PARMS` via the HAL/S macro `SIO`, which will create a _new_ parameter structure (let's call it `MFE_DELAYED_PARMS`) and assign a callback function (let's call it `MFE_CALLBACK`).  The new structure (`MFE_DELAYED_PARMS`) is suitable for an invocation of [service type 41 (see below)](#svc-type-41-0x29) via the HAL/S macro `SCHEDIO`.
+
+As I explained above, I believe that service type 40 subservices 1 through 15 are actually (or mostly) subservices of service type 24.  As it happens, the numeric codes 1 through 15 in `DIONO` don't correspond _directly_ to the numeric codes (`DDEV` and `DOPCODE`) that specify subservices in service type 24, so you may wonder how the connection between the two is made.  The connection is via the callback functions.  Consider as an example MFE input (code 3) again.  `SIO` is used to create a parameter structure for service type 41 and to attach a callback function to it, say `GEG_ASC_RTLS_MFE`.  When `GEG_ASC_RTLS_MFE` is called, it of course _knows_ that it is for MFE input, because that's the sole reason it even exists.  It thus proceeds on-the-fly to create a parameter structure for service 24's MFE-input subservice (`DDEV`=15, `DOPCODE`=2), and invoke service 24.  Or at any rate, that's my _theory_, since `GEG_ASC_RTLS_MFE` is complex enough that so far I've been unable to figure out if it's actually doing that for sure or not.
 
 ### `SVC` Type 41 (0x29)
 
@@ -965,12 +970,14 @@ Service 40 is a collection of 15 different subservices, which can be provided on
 * Invocation by HAL/S macro `SCHEDIO(NM)`
 * Setup by HAL/S macro `SIO` or `CIO`
 
+[See also service type 40 above](#svc-type-40-0x28).
+
 For `SIO` setups, the parameter structure `NM` is:
 <pre>
   STRUCTURE `NM`_PARM RIGID:
       1 DSVCNUM INTEGER,                /* 41 */
       1 DPROCN NAME PROGRAM,
-      1 DIOSN NAME <i>XXX</I>_PL-STRUCTURE ;
+      1 DIOSN NAME <i>XXX</i>_PL-STRUCTURE ;
 </pre>
 For `CIO` setups, the parameter structure `NM` is:
 <pre>
@@ -979,7 +986,7 @@ For `CIO` setups, the parameter structure `NM` is:
       1 DPROCN NAME PROGRAM,
       1 DIOSN    INTEGER;               /* 0 */
 </pre>
-The two cases can be distinguished in that 0 is not a proper `NAME(...)`, or more accurately, it is the `NULL` `NAME`.
+The two cases can be distinguished in that 0 is not a proper `NAME(...)`, or more accurately, it is the `NULL` `NAME`.  Here, the `DIOSN` (`NAME`) field points to the parameter structure created for service type 40 above.
 
 ### `SVC` Type 42 (0x2A)
 
