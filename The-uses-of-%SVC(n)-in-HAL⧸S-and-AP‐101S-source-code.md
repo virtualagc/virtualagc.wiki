@@ -12,13 +12,6 @@
     * [`SVC` Types 20 (0x14) Through 23](#svc-types-20-0x14-through-23-0x17)
     * [`SVC` Type 24 (0x18)](#svc-type-24-0x18)
     * [`SVC` Type 25 (0x19)](#svc-type-25-0x19)
-        * [Request Type 1, Op Type 1](#request-type-1-op-type-1)
-        * [Request Type 1, Op Type 2](#request-type-1-op-type-2)
-        * [Request Type 1, Op Type 3](#request-type-1-op-type-3)
-        * [Request Type 1, Op Type 4](#request-type-1-op-type-4)
-        * [Request Type 2, Op Type 1](#request-type-2-op-type-1)
-        * [Request Type 2, Op Type 2](#request-type-2-op-type-2)
-        * [Request Type 3](#request-type-3)
     * [`SVC` Type 26 (0x1A)](#svc-type-26-0x1A)
     * [`SVC` Type 27 (0x1B)](#svc-type-27-0x1B)
     * [`SVC` Type 28 (0x1C)](#svc-type-28-0x1C)
@@ -267,7 +260,7 @@ Taken altogether, in our byte-based memory model our sample structure would ther
 
 ## `%SVC` Usage in PASS
 
-Lacking adequate FCOS or PASS documentation to describe all of the `SVC` types and their associated parameter arrays, it falls to us in this section to perform an inventory of all PASS source code, for every `SVC` type that would need to be implemented for an emulator to have full functionality.  That's what we do in the subsections below.
+Lacking convenient FCOS or PASS documentation to describe many of the `SVC` types and their associated parameter arrays, it falls to us in this section to perform an inventory of all PASS source code, for every `SVC` type that would need to be implemented for an emulator to have full functionality.  That's what we do in the subsections below.
 
 ### `SVC 0`
 
@@ -279,19 +272,19 @@ There is no `SVC` type 0.
 
 ### `SVC` Types 1 (0x01) Through 18 (0x12)
 
-These service types are covered well in the FCOS ICD and I don't have any input of value to provide, so refer directly to the ICD sections mentioned below:
+These service types are covered well in the FCOS ICD and I don't have anything usefule to add to it, so refer directly to the ICD sections mentioned below:
 
 1. (0x01) Services the HAL/S real-time-control statement "`SCHEDULE`": Initializes a process for execution.  Refer to [FCOS ICD section 4.2.1.1](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=6)
 2. (0x02) Services the HAL/S real-time-control statement "`TERMINATE`": Immediately terminates the current process. Refer to [FCOS ICD section 4.2.1.2](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=8).  Some additional information [can be found here](https://www.ibiblio.org/apollo/Shuttle/19770075091_1977075091.pdf#page=83).
-3. (0x03) Services the HAL/S real-time-control statement "`TERMINATE ` <i>`label`</i>": Immediately terminates the specified process.  Refer to [FCOS ICD section 4.2.1.2](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=8).  Some additional information [can be found here](https://www.ibiblio.org/apollo/Shuttle/19770075091_1977075091.pdf#page=83).
+3. (0x03) Services the HAL/S real-time-control statement "<code>TERMINATE <i>label</i></code>": Immediately terminates the specified process.  Refer to [FCOS ICD section 4.2.1.2](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=8).  Some additional information [can be found here](https://www.ibiblio.org/apollo/Shuttle/19770075091_1977075091.pdf#page=83).
 4. (0x04) Services the HAL/S real-time-control statement "`CANCEL`": Terminate the current process after its current cycle is complete. Refer to [FCOS ICD section 4.2.1.3](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=8).  Some additional information [can be found here](https://www.ibiblio.org/apollo/Shuttle/19770075091_1977075091.pdf#page=91).
-5. (0x05) Services the HAL/S real-time-control statement "`CANCEL ` <i>`label`</i>": Terminate the specified process after its current cycle is complete. Refer to [FCOS ICD section 4.2.1.3](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=8).  Some additional information [can be found here](https://www.ibiblio.org/apollo/Shuttle/19770075091_1977075091.pdf#page=91).
-6. (0x06) Services the HAL/S real-time-control statement "`WAIT ` <i>&Delta;`t`</i>": Wait for a specified period of time to elapse. Refer to [FCOS ICD section 4.2.1.4](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=9)
+5. (0x05) Services the HAL/S real-time-control statement "<code>CANCEL <i>label</i></code>": Terminate the specified process after its current cycle is complete. Refer to [FCOS ICD section 4.2.1.3](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=8).  Some additional information [can be found here](https://www.ibiblio.org/apollo/Shuttle/19770075091_1977075091.pdf#page=91).
+6. (0x06) Services the HAL/S real-time-control statement "<code>WAIT <i>&Delta;t</i></code>": Wait for a specified period of time to elapse. Refer to [FCOS ICD section 4.2.1.4](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=9)
 7. (0x07) Services the HAL/S real-time-control statement "`WAIT UNTIL`": Wait until an absolute time. Refer to [FCOS ICD section 4.2.1.4](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=9)
-8. (0x08) Services the HAL/S real-time-control statement "`WAIT ` <i>`event_expression`</i>": Wait until the specified event expression is true.  Refer to [FCOS ICD section 4.2.1.4](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=9)
+8. (0x08) Services the HAL/S real-time-control statement "<code>WAIT <i>event_expression</i></code>": Wait until the specified event expression is true.  Refer to [FCOS ICD section 4.2.1.4](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=9)
 9. (0x09) Services the HAL/S real-time-control statement "`WAIT DEPENDENT`".  (Not actually supported.)  Refer to [FCOS ICD section 4.2.1.4](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=9)
 10. (0x0A) Services the HAL/S real-time-control statement "`UPDATE PRIORITY`".  (Not actually supported.) Refer to [FCOS ICD section 4.2.1.5](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=9)
-11. (0x0B) Services the HAL/S real-time-control statement "`UPDATE PRIORITY ` <i>`label`</i>".  (Not actually supported.) Refer to [FCOS ICD section 4.2.1.5](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=9)
+11. (0x0B) Services the HAL/S real-time-control statement "<code>UPDATE PRIORITY <i>label</i></code>".  (Not actually supported.) Refer to [FCOS ICD section 4.2.1.5](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=9)
 12. (0x0C) Services the HAL/S real-time-control statement "`SIGNAL`": Modify an event variable.  Refer to [FCOS ICD section 4.2.1.6](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=10) (not marked)
 13. (0x0D) Services the HAL/S real-time-control statement "`SET`": Set an event variable to TRUE.  Refer to [FCOS ICD section 4.2.1.6](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=10) (not marked)
 14. (0x0E) Services the HAL/S real-time-control statement "`RESET`": Set an event variable to FALSE.  Refer to [FCOS ICD section 4.2.1.6](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=10) (not marked)
@@ -309,18 +302,16 @@ These service types are covered well in the FCOS ICD and I don't have any input 
 Parameter structure `NM`:
 <pre>
   STRUCTURE <i>XXX</i>_OVLY RIGID:                                    
-      1 OVSRCE  INTEGER,    /* 19 + 256*<i>SOURCE</i>, <i>SOURCE</i>=1,2,3,4 */
-      1 OVCASE  INTEGER,                                        
-      1 OVOPSOV  INTEGER,                                       
+      1 OVSRCE INTEGER,    /* 19 + 256*<i>SOURCE</i>, <i>SOURCE</i>=1,2,3,4 */
+      1 OVCASE INTEGER,                                        
+      1 OVOPSOV INTEGER,                                       
       1 OVEVENT NAME EVENT LATCHED,                             
-      1 OVSTAT NAME          BIT(16);                           
+      1 OVSTAT NAME BIT(16);                           
 </pre>
-
-TBD
 
 ### `SVC` Types 20 (0x14) Through 23 (0x17)
 
-These service types are covered well in the FCOS ICD and I don't have any input of value to provide, so refer directly to the ICD sections mentioned below:
+These service types are covered well in the FCOS ICD and I don't have anything useful to add to it, so refer directly to the ICD sections mentioned below:
 
 20. Services the HAL/S statement "`SEND ERROR`": Passes an error to FCOS for processing in accorance with the `ON ERROR` statement in effect.  Refer to [FCOS ICD section 4.2.3.3](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=20)
 21. Services the HAL/S statement "`CLOSE`": Ends an execution cycle of a process.  Refer to [FCOS ICD section 4.2.1.7](https://www.ibiblio.org/apollo/Shuttle/IBM-76-SS-1110%20-%20Revision%205%20-%20Space%20Shuttle%20Orbiter%20Avionics%20Software%20-%20Interface%20Control%20Document%20-%20HAL,%20FCOS.pdf#page=10)
@@ -376,13 +367,13 @@ Extra fields added by second letter, if any:
     * `1 DLOC INTEGER             /* BUFFER NAME */`
     * `1 DEVNT NAME EVENT LATCHED /* EVENT */`
 * "L(_ATRB_)":
-    * `1 DLOC NAME ` <i>`ATRB`</i> `  /* BUFFER NAME */`
+    * <code>1 DLOC NAME <i>ATRB</i>   /\* BUFFER NAME \*/ </code>
     * `1 DEVNT NAME EVENT LATCHED /* EVENT */`
 * "M(_ATRB_)":
-    * `1 DLOC NAME ` <i>`ATRB`</i> `  /* BUFFER NAME */`
+    * <code>1 DLOC NAME <i>ATRB</i>   /\* BUFFER NAME \*/ </code>
     * `1 DEVNT INTEGER /* EVENT */`
 * "N":
-    * `1 DMIA    INTEGER`  /* 5-bit MIA (Multiplexer Interface Adapter) address ... maybe! */
+    * `1 DMIA    INTEGER  /* 5-bit MIA (Multiplexer Interface Adapter) address ... maybe! */ `
     * `1 DEVNT NAME EVENT LATCHED`
     * `1 DBMASK  NAME BIT(32)`
 
@@ -398,7 +389,7 @@ Extra fields added by third letter, if any:
 * "V": `1 DUNUSED2 INTEGER`
 * "W": `1 DRAMADR INTEGER /* RAM ADDRESS */`
 * "X": `1 DPARNT NAME BIT(32) /* ADDRESS OF PARENT */`
-* "Y(_ATRB_)": `1 DCWLOC NAME ` <i>`ATRB`</i> `
+* "Y(_ATRB_)": <code>1 DCWLOC NAME <i>ATRB</i></code>
 
 For example, the code "CL(INTEGER)S" would be interpreted as:
 <pre>
@@ -438,6 +429,8 @@ C "S":
 Admittedly, this "3-letter" categorization scheme may seem rather complex in its own right rather than a simplification ... but I hope that if you had seen the monstrous original version of the entry for service type 24, with all of these hundreds of very-similar structures written out in full, you'd appreciate the simplification this representation offers.  At any rate, that remains my dream.
 
 > **Note**: I realized a bit too late in the process of creating the table that GitHub enforces a style on wiki pages that crams tables into narrow band, even if you have a very wide screen, instead surrounding the table with huge left and right margins.  The upshot is that the table below will be too wide to fit in the space provided, and so there will be a horizontal scroll bar at the bottom.  Ouch!  One workaround, if you have a browser that supports it, is to install a browser extension like [Wide GitHub](https://github.com/xthexder/wide-github) that relaxes this GitHub stylistic constraint.  Obviously, it's a bit much to suggest that anybody install a browser extension just to view my table below &#128522;, but it's there if you want it.  I installed it myself, from the Chrome Web Store, which was simplicity myself, and it worked like a charm for me.
+
+> **Note**: The table below is incomplete almost by its very nature.  However, a handful of subservices stand out by virtue of the fact that I have been unable to find any use of them in PASS source code, and hence have been unable to deduce their parameter structures.  The comments for [service type 40 below](#svc-type-40-0x28) present a theory as to why that may be the case.
 
 Without further ado, here's the improved table. 
 <br>
@@ -542,141 +535,113 @@ Here are the user-defined _ATRB_'s used in the table:
       1 DM4V_ZCON_ADDR NAME BIT(16) REMOTE;
   STRUCTURE VMM_NAME1 RIGID:
       1 VMM_FLLR NAME INTEGER REMOTE;
+  ... <i>and more TBD</i> ...
 </pre>
 
 ### `SVC` Type 25 (0x19)
 
-* Purpose: Read GPC discretes.  Note that service 25 is more complex than other services, though not as much as service 24 above, in the sense that the functionality is determined not only by the service type (25) given by the first halfword of the parameter structure, but also by a "request" type given by the second halfword of the parameter structure. Indeed, depending on the request type, there may even be differences based on an "op" type given by the _the LSB_ of third halfword as well.
+* Purpose: Read GPC discretes.  Service 25 a collection of subservices, with the particular subservice determined by the second halfword (<code>CMREQ<i>xx</i></code>) of the parameter structure, usually modified by the LSB (<code>CMOP<i>xx</i></code>) of the third halfword as well.
 * Invocation by HAL/S macro `CMR(NM)`
-* Setup by HAL/S macro `TBD`
 
-The form of the parameter structure `NM` varies depending on the request type and (where used) the op type as described in the following subsections.
+These subservices are described in the following subsections.
 
-#### Request Type 1 Op Type 1
+#### <code>CMREQ<i>xx</i></code>=1 <code>CMOP<i>xx</i></code>=1
 
-I have no explanation of service 25, request 1, op 1 in plain English, but PASS comments (in CMRMACS.hal) imply that it is a "CONFIGURATION MANAGEMENT REQUEST".  Comments in ARAGPCSW.hal indicate that it may "REDUNDANCY MANAGE THE SYNC DISCRETES AFTER UPDATING THE SVC PARAMETER LIST."
+I have no explanation of this subservice in plain English, but PASS comments (in CMRMACS.hal) imply that it is a "CONFIGURATION MANAGEMENT REQUEST".  Comments in ARAGPCSW.hal indicate that it may "REDUNDANCY MANAGE THE SYNC DISCRETES AFTER UPDATING THE SVC PARAMETER LIST."
 
-The parameter structure `NM` has the form
+The parameter structure `NM`, set up by the HAL/S macro `RMDSCRA`, has the form
 <pre>
   STRUCTURE <i>XXX</i>_PL RIGID DENSE:
       1  CMSVC  INTEGER,  /* 25 */
-      1  CMREQ  INTEGER,  /* 1 */
+      1  CMREQ  INTEGER,  /* CMREQ<i>xx</i>=1 */
       1  CMUNUSED BIT(5), /* 0 */
       1  CMBFS  BIT(1),
       1  CMSYNC BIT(1),
       1  CMMM   BIT(1),
-      1  CMOP   BIT(8);   /* 1 */
+      1  CMOP   BIT(8);   /* CMOP<i>xx</i>=1 */
 </pre>
-In PASS, a couple of structures with this pattern are declared in order to be used with `%SVC(NM)`:
 
-* `AIBV_RM_DSC`, with defaults `CMBFS` = `ON`, `CMSYNC` = `OFF`, `CMMM` = `OFF`.
-* `ARAV_SNIN`, with defaults `CMBFS` = `ON`, `CMSYNC` = `OFF`, `CMMM` = `OFF`.
+#### <code>CMREQ<i>xx</i></code>=1 <code>CMOP<i>xx</i></code>=2
 
-#### Request Type 1, Op Type 2
+I have no plain-English description of this subservice, and there are no uses of it in PASS, as far as I can tell.
 
-I have no plain-English description of service 25, request 1, op 2, and there are no uses of it in PASS (as far as I can tell) from which to derive a meaning from program comments.  Of course, that also means there's no reason to implement it either.
-
-The parameter structure `NM` has the form
+The parameter structure `NM` is set up by the HAL/S macro `RDISCRMS` and has the form
 <pre>
   STRUCTURE <i>XXX</i>_PL RIGID:
       1   CMSVCRD INTEGER,   /* 25 */
-      1   CMREQRD INTEGER,   /* 1 */
-      1   CMOPRD  INTEGER,   /* 2 */
+      1   CMREQRD INTEGER,   /* CMREQ<i>xx</i>=1 */
+      1   CMOPRD  INTEGER,   /* CMOP<i>xx</i>=2 */
       1   CMLOCRD NAME ATRB;
 </pre>
 
-#### Request Type 1, Op Type 3
+#### <code>CMREQ<i>xx</i></code>=1 <code>CMOP<i>xx</i></code>=3
 
-I have no plain-English description of service 25, request 1, op 3.
+I have no plain-English description of this subservice.
 
-The parameter structure `NM` has the form
+The parameter structure `NM` is set up by the HAL/S macro `SETDIS` and has the form
 <pre>
   STRUCTURE <i>XXX</i>_PL RIGID DENSE: 
       1  CMSVCS  INTEGER,  /* 25 */
-      1  CMREQS  INTEGER,  /* 1 */
-      1  CMOPS   INTEGER,  /* 3 */
+      1  CMREQS  INTEGER,  /* CMREQ<i>xx</i>=1 */
+      1  CMOPS   INTEGER,  /* CMOP<i>xx</i>=3 */
       1  CMASKS  BIT(16),
       1  CMASK2S BIT(16);
 </pre>
-Several structures of this type are defined in PASS software to act as arguments for `%SVC(NM)`:
 
-* `AIB_DISC_OUT` (AIBGPCLO.hal `GPC_LOCATOR`), with defaults `CMASKS` = 0x0040 and `CMASK2S` = 0x0000.
-* `AIB_DISC_OUT` (AIBGPCLO.hal or ARAGPCSW.hal `GPC_SWITCH_MONITOR`), with defaults `CMASKS` = 0x0100 and `CMASK2S` = 0x0000.
-
-#### Request Type 1, Op Type 4
+#### <code>CMREQ<i>xx</i></code>=1 <code>CMOP<i>xx</i></code>=4
 
 I have no plain-English description of service 25, request 1, op 3.
 
-The parameter structure `NM` has the form
+The parameter structure `NM` is set up by the HAL/S macro `RESETDIS` and has the form
 <pre>
   STRUCTURE <i>XXX</i>_PL RIGID DENSE:
       1  CMSVCRS INTEGER,  /* 25 */
-      1  CMREQRS INTEGER,  /* 1 */
-      1  CMOPRS  INTEGER,  /* 4 */
+      1  CMREQRS INTEGER,  /* CMREQ<i>xx</i>=1 */
+      1  CMOPRS  INTEGER,  /* CMOP<i>xx</i>=4 */
       1  CMASKRS BIT(16),
       1  CMASK2RS BIT(16);
 </pre>
-Several structures of this type are defined in PASS software to act as arguments for `%SVC(NM)`:
 
-* `AIBV_RSET_DISC` (AIBGPCLO.hal `GPC_LOCATOR`), with defaults `CMASKRS` = 0x0100 and `CMASK2RS` = 0x0000.
-* `ARAV_RSET_DISC` (ARAGPCSW.hal `GPC_SWITCH_MONITOR`), with defaults `CMASKRS` = 0x0100 and `CMASK2RS` = 0x0000.
+#### <code>CMREQ<i>xx</i></code>=2 <code>CMOP<i>xx</i></code>=1
 
-#### Request Type 2, Op Type 1
+I have no plain-English description of this subservice, but comments in VCMCSLMT.hal refer to it as "SET/RESET FAIL DISCRETE".
 
-I have no plain-English description of service 25, request 2, op 1, but comments in VCMCSLMT.hal refer to it as "SET/RESET FAIL DISCRETE".
-
-The parameter structure `NM` has the form
+The parameter structure `NM` is set up by the HAL/S macro `SETCAMEX` and has the form
 <pre>
   STRUCTURE <i>XXX</i>_PL RIGID:
       1    CMSVCEX INTEGER,  /* 25 */
-      1    CMREQEX INTEGER,  /* 2 */
-      1    CMOPEX  INTEGER,  /* 1 */
+      1    CMREQEX INTEGER,  /* CMREQ<i>xx</i>=2 */
+      1    CMOPEX  INTEGER,  /* CMOP<i>xx</i>=1 */
       1    CMASKEX BIT(16);
 </pre>
-Several structures of this type are defined in PASS software to act as arguments for `%SVC(NM)`:
 
-* `CVCV_SFD` (CVGGTSCO.hal), with default `CMASKEX` = 0x0000
-* `ARC_DISCRETE_PARMS` (ARCGPC.hal `GPC_RECONFIGURATION`), with default `CMASKEX` = 0x0000
-* `ARC_CAM_CLEAR` (ARCGPC.hal `GPC_RECONFIGURATION`), with default `CMASKEX` = 0x0000
-* `ARF_CAM_CLEAR` (ARFDPSCO.hal `GPC_MEMORY_ITEM_PROCESSOR`), with default `CMASKEX` = 0x0000
+#### <code>CMREQ<i>xx</i></code>=2 <code>CMOP<i>xx</i></code>=2
 
-
-#### Request Type 2, Op Type 2
-
-This is set up by the HAL/S macro `SETCAMIN` (CAMIMACS.hal).  Comments in VCMSLMT.hal refer to `SETCAMIN` as the  "LOAD TEST REGISTER MACRO".  The [_PASS User's Guide for OI32_](https://www.ibiblio.org/apollo/Shuttle/PASS%20USER%20GUIDE%20-%20OI32.pdf#page=988) says the following, which may be related,
+Comments in VCMSLMT.hal refer to this subservice as "LOAD TEST REGISTER".  The [_PASS User's Guide for OI32_](https://www.ibiblio.org/apollo/Shuttle/PASS%20USER%20GUIDE%20-%20OI32.pdf#page=988) says the following, which may be related,
 
 > "THE IOP VOTER FAIL LATCH IS SET BY THE HARDWARE RM VOTER LOGIC WHENEVER TWO OR MORE FAIL VOTE DISCRETES ARE RECEIVED. THIS LATCH CAN ALSO BE SET BY SOFTWARE BY USING THE PROGRAM CONTROLLED OUTPUT (PCO) “LOAD TEST REGISTER.” THE FAIL LATCH SIGNAL GENERATES A CPU EXT. 0 INTERRUPT."
 
 although ARCGPC.hal merely says more mildly "TURN OFF FAIL DISCRETES".  
 
-The parameter structure `NM` has the form
+The parameter structure `NM` is set up by the HAL/S macro `SETCAMIN` and has the form
 <pre>
   STRUCTURE <i>XXX</i>_PL RIGID:
       1    CMSVCIN INTEGER,  /* 25 */
-      1    CMREQIN INTEGER,  /* 2 */
-      1    CMOPIN  INTEGER,  /* 2 */
+      1    CMREQIN INTEGER,  /* CMREQ<i>xx</i>=2 */
+      1    CMOPIN  INTEGER,  /* CMOP<i>xx</i>=2 */
       1    CMASKIN BIT(16);
 </pre>
-Several structures of this type are defined in PASS software to act as arguments for `%SVC(NM)`:
 
-* `CVCV_VTR_LD` (CVGGTSCO.hal), with default `CMASKIN` = 0x0000
-* `ARC_CAM_DIA` (ARCGPC.hal `GPC_RECONFIGURATION`), with default `CMASKIN` = 0x0000
-* `ARF_CAM_DIA` (ARFDPSCO.hal `GPC_MEMORY_ITEM_PROCESSOR`), with default `CMASKIN` = 0x0000
+#### <code>CMREQ<i>xx</i></code>=3
 
-#### Request Type 3
+I have no plain-English description of this subservice.
 
-I have no plain-English description of service 25, request 3.
-
-The parameter structure `NM` has the form
+The parameter structure `NM` is set up by the HAL/S macro `RSTRACE` and has the form
 <pre>
   STRUCTURE <i>XXX</i>_PL RIGID:
       1  CMSVC  INTEGER,  /* 25 */
-      1  CMREQ  INTEGER;  /* 3 */
+      1  CMREQ  INTEGER;  /* CMREQ<i>xx</i>=3 */
 </pre>
-
-A single structure of this time is declared for use as an argument to `%SVC(NM)`:
-
-* `RESET_TRACE` (ARFDPSCO.hal `GPC_MEMORY_ITEM_PROCESSOR`)
 
 ### `SVC` Type 26 (0x1A)
 
@@ -955,6 +920,8 @@ Parameter structure `NM`:
 ### `SVC` Type 40 (0x28)
 
 * Purpose: Pre-initializes IOQE I/O request
+
+> **Note**:  Referring to [service type 24 above](#svc-type-24-0x18), there are several subservices of service 24 for which I have been unable as of yet to locate any setup or invocations in PASS source code.  But I notice that a suspicious number of those correspond to subservices of service type 40 as listed herein.  So _perhaps_ there is some relationship.  And perhaps not.  The suspicious subservice correspondences that are glaringly obvious are the following:  HFE input, HFE output, MFE input, NSP cyclic input, SSIP ICC, MCIU read, MCIU write, HDA input1, PL high rate, GPS input, GPS output.  But there are other, less obvious correspondences as well:  SRB read and one of the PMU-input subservices in service 24 remain to be found in PASS source code.  By my count, that's either 11 or 13 correspondences, out of 15 total possibilities, between the subservices of service type 40 and subservices of service type 24 seemingly missing from the PASS source code.  What I am suggesting is that those subservices of service 24 are first set up by service 40, and then invoked in PASS source code in some manner I haven't yet been able to recognize because it differs from the ~180 _other_ subservices of service 24 that are invoked in some more-consistent way.
 
 The form of the parameter structure is
 <pre>
