@@ -43,15 +43,17 @@
 
 I began writing this wiki page under the belief that not enough documentation about the HAL/S `%SVC` macro and the related AP-101S instruction `SVC` was available for creating AP-101S emulators suitable for use with Space Shuttle flight software.  That belief has turned out to be mistaken, and a number of very rich sources of such information have been pointed out to me (thanks Don Schmidt!) in the interim, as well as a few I've discovered on my own.  Therefore my emphasis on this page has necessarily evolved from one of reverse-engineering Space Shuttle flight software to one of harvesting the existing documentation, and merely filling in whatever gaps I perceive in it.
 
-There are a few basic points to begin with.
+There are a couple of basic points to begin with.
 
 First, in general, an `%SVC(n)` invocation in HAL/S compiles essentially directly to an invocation of the AP-101S instruction `SVC`.  Basically, what this "supervisor call" instruction does is to trigger an interrupt, and what the interrupt service routine is supposed to do when that happens is the part we try to understand here.
 
-Second, the supervisor calls are not the only things you need to understand in order to allow an AP-101S program in general, or a HAL/S program in particular, to interface to the real world.  For example, when write a HAL/S statement like
+Second, the supervisor calls are not the only things you need to understand in order to execute general-purpose HAL/S programs (as distinguished from HAL/S programs embedded in a Space Shuttle's data processing system). In particular, if you were to write or work with HAL/S program such as those found in [Michael Ryer's book _Programming in HAL/S_](https://www.ibiblio.org/apollo/Shuttle/Programming%20in%20HAL_S%20Sept%201978.pdf), you need your software to interact with keyboards, printers, computer display, and files, not with Space Shuttle display units.  These involve HAL/S statements such as "`READ(5) ...;`" and "`WRITE(6) ...`", as in
 <pre>
   WRITE(6) 'The number is ' || 4;
 </pre>
-it does not actually involve any `SVC` instructions, and an entirely separate mechanism is used, which I don't presently understand.  When I do understand it, perhaps there will be a separate wiki page to cover it.
+Such HAL/S statements _do not_ compile to AP-101S `SVC` instructions, because a Space Shuttle has no general-purpose keyboard, printers, or display.  Rather, an entirely separate interface mechanism is used.  _Why_ is there a separate mechanism?  Well, reverse the question, and ask why they'd bother to implement stuff in Space Shuttle software to support equipment that no Space Shuttle actually had?  It's a basic tenet of high-reliability software development _not_ to include unnecessary functionality.  (Not that that fundamental principle stopped the PASS software developers from doing so in lots of other ways.)
+
+At any rate, I will not cover the non-`SVC`-based interface between HAL/S and the world here, because everyone I know of who is involved in AP-101S emulation is aware of it already, and I can only parrot what those folks already know, which would be silly and presumptuous of me.  [Refer instead to the notes Don Schmidt has provided as program comments for his AP-101S emulator](https://github.com/ColanderCombo/nsts-sim-gpc/blob/d1cc6e01b38946a04bd801680685926a32439e1c/gpc/halUCP.coffee). 
 
 ## References
 
