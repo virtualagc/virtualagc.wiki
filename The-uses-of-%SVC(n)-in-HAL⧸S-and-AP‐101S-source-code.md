@@ -1,6 +1,7 @@
 ## Contents
 
 * [Introduction](#introduction)
+* [How Complete Is This Wiki Page?](#how-complete-is-this-wiki-page)
 * [References](#references)
 * [`%SVC` PASS How-To](#svc-pass-how-to)
 * [Understanding Parameter Structures](#understanding-parameter-structures)
@@ -41,7 +42,9 @@
 
 ## Introduction
 
-I began writing this wiki page under the belief that not enough documentation about the HAL/S `%SVC` macro and the related AP-101S instruction `SVC` was available for creating AP-101S emulators suitable for use with Space Shuttle flight software.  That belief has turned out to be mistaken, and a number of very rich sources of such information have been pointed out to me (thanks Don Schmidt!) in the interim, as well as a few I've discovered on my own.  Therefore my emphasis on this page has necessarily evolved from one of reverse-engineering Space Shuttle flight software to one of harvesting the existing documentation, and merely filling in whatever gaps I perceive in it.
+This wiki page is about interfacing HAL/S software running on the AP-101S General Purpose Computers (GPC) to peripheral devices within the Space Shuttle, presumably in an emulated way.
+
+But I began writing this wiki page convinced that not enough contemporary documentation about the HAL/S `%SVC` macro and the related AP-101S instruction `SVC` was available for creating AP-101S emulators suitable for use with Space Shuttle flight software ... which includes creation of simulated peripheral devices interfacing to emulated AP-101S emulators, like those needed for use in spacecraft simulators like Orbiter.  My initial belief has turned out to be somewhat mistaken, and a number of very rich sources of such information have been pointed out to me (thanks Don Schmidt!) in the interim, as well as a few I've discovered on my own.  Therefore my emphasis on this page has necessarily evolved from one of reverse-engineering Space Shuttle flight software to one of harvesting the existing documentation, and merely filling in whatever gaps I perceive in it.
 
 There are a couple of basic points to begin with.
 
@@ -54,6 +57,18 @@ Second, the supervisor calls are not the only things you need to understand in o
 Such HAL/S statements _do not_ compile to AP-101S `SVC` instructions, because a Space Shuttle has no general-purpose keyboard, printers, or display.  Rather, an entirely separate interface mechanism is used.  _Why_ is there a separate mechanism?  Well, reverse the question, and ask why they'd bother to implement stuff in Space Shuttle software to support equipment that no Space Shuttle actually had?  It's a basic tenet of high-reliability software development _not_ to include unnecessary functionality.  (Not that that fundamental principle stopped the PASS software developers from doing so in lots of other ways.)
 
 At any rate, I will not cover the non-`SVC`-based interface between HAL/S and the world here, because everyone I know of who is involved in AP-101S emulation is aware of it already, and I can only parrot what those folks already know, which would be silly and presumptuous of me.  [Refer instead to the notes Don Schmidt has provided as program comments for his AP-101S emulator](https://github.com/ColanderCombo/nsts-sim-gpc/blob/d1cc6e01b38946a04bd801680685926a32439e1c/gpc/halUCP.coffee). 
+
+## How Complete Is This Wiki Page?
+
+To date, I have tried merely to map all of the services provided by the PFS (Primary Flight Software) to FCOS (Flight Computer Operating System) interface, describing the parameter structures used to excange data between the two, both in formal HAL/s form and in raw-memory form.  That effort is relatively complete, with a few gaps I have so far been unable to close.
+
+Where this effort has fallen short, is that while I can tell you (for example) what data is exchanged between PFS and FCOS in order to overlay a section of memory, I cannot tell you exactly what "overlaying memory" means with any specifics, and the "data" is identified only as a set of names and datatypes of variables.  It would be far preferable to have a fully worked example, in which each variable and the action of the service were explained.  For some services, this would be relatively easy; for some, like Overlay Memory, it's harder.  I think.
+
+So there's much work to be done to fully flesh out this wiki page, if anything close to usable documentation is to result.  I don't foresee actually doing that fleshing-out myself, because I have lots of other things to do.
+
+The contemporary documentation listed in the next section, and other documentation not yet listed, can hopefully fill in some of these gaps ... should anyone care to wade into it in a determined manner.
+
+Unfortunately, much of the information already on this page comes from tracing through PASS source code, which unfortunately remains privileged at this time, so I can't pretend or even wish that someone else can do it for me ... which means that it likely will have to remain undone for the foreseeable future.
 
 ## References
 
@@ -296,19 +311,33 @@ These service types are covered well in the FCOS ICD and I don't have anything u
 
 ### `SVC` Type 19 (0x13)
 
-* Purpose: Overlay memory
+* Purpose: Overlay memory.  I think this is something which is used for transitioning from one PASS OPS to another, and the software configuration in AP-101S main memory is replaced by a different configuration.
 * Invocation by HAL/S macro `OVERLAY(NM)`
 * Setup by HAL/S macro `OVLYLST`
 
 Parameter structure `NM`:
 <pre>
   STRUCTURE <i>XXX</i>_OVLY RIGID:                                    
-      1 OVSRCE INTEGER,    /* 19 + 256*<i>SOURCE</i>, <i>SOURCE</i>=1,2,3,4 */
-      1 OVCASE INTEGER,                                        
+      1 OVSRCE INTEGER,    /* 19 or 19+256 */
+      1 OVCASE INTEGER,    /* 1=OVLYMEM, 2=OVLYINT, 3=OVLYRTV, 4=OVLYSTR
       1 OVOPSOV INTEGER,                                       
       1 OVEVENT NAME EVENT LATCHED,                             
       1 OVSTAT NAME BIT(16);                           
 </pre>
+
+Here's what's known or guessed about the various parameters:
+
+* `OVSRCE`:  The data source:
+    * 19 = Mass Memory Unit (MMU).
+    * 19+256 = General Purpose Computer (GPC).
+* `OVCASE`:  The desired action:
+    * `OVLYINT`:  Initialize the overlay process?
+    * `OVLYRTV`:  Retrieve the memory image of the desired software configuration from the Mass Memory Unit (MMU) and store it in upper memory?
+    * `OVLYMEM`:  Copy the memory image from upper memory to lower memory?
+    * `OVLYSTR`:  Copy the memory image from lower memory to upper memory
+* `OVOPSOV`:  TBD
+* `OVEVENT`:  TBD
+* `OVSTAT`:  TBD
 
 ### `SVC` Types 20 (0x14) Through 23 (0x17)
 
@@ -359,7 +388,7 @@ First letter of the code:
 * "B": "A" but with `DNOCS` field unused and merged into `DUNUSED BIT(4)` field
 * "C": "A" but with _both_ the `DNOCS` and `DRTME` fields unused and merged into `DUNUSED BIT(5)` field
 
-Extra fields added by second letter, if any:
+The second letter of the code, and the extra fields added (if any):
 
 * "J":
     * `1 DLOC INTEGER             /* BUFFER NAME */`
@@ -382,7 +411,7 @@ Extra fields added by second letter, if any:
 
 > **Aside**:  There's a distinction between `DEVNT INTEGER` and `DEVNT NAME EVENT LATCHED` in HAL/S, though probably not at the assembly-language level.  However, I've chosen here to slavishly copy the HAL/S `STRUCTURE` definitions here, and let fine distinctions like that up to the implementers.
 
-Extra fields added by third letter, if any:
+The third letter of the code, and the extra fields added (if any):
 
 * "S": `1 DDCNT INTEGER`
 * "T": `1 DBLOCK INTEGER`
@@ -427,13 +456,13 @@ C "S":
 **BL(`CVBV_BTU_IO-STRUCTURE`)Y(`BIT(24)`)**
 
 
-Admittedly, this "3-letter" categorization scheme may seem rather complex in its own right rather than a simplification ... but I hope that if you had seen the monstrous original version of the entry for service type 24, with all of these hundreds of very-similar structures written out in full, you'd appreciate the simplification this representation offers.  At any rate, that remains my dream.
+Admittedly, this "3-letter" categorization scheme may seem overly complex in its own right rather than being any kind of simplification ... but I hope that if you had seen the monstrous original version of the entry for service type 24, with hundreds of very-similar structures written out in full, you'd appreciate the simplification this representation offers.  At any rate, that remains my dream.
 
-> **Note**: I realized a bit too late in the process of creating the table that GitHub enforces a style on wiki pages that crams tables into narrow band, even if you have a very wide screen, instead surrounding the table with huge left and right margins.  The upshot is that the table below will be too wide to fit in the space provided, and so there will be a horizontal scroll bar at the bottom.  Ouch!  One workaround, if you have a browser that supports it, is to install a browser extension like [Wide GitHub](https://github.com/xthexder/wide-github) that relaxes this GitHub stylistic constraint.  Obviously, it's a bit much to suggest that anybody install a browser extension just to view my table below &#128522;, but it's there if you want it.  I installed it myself, from the Chrome Web Store, which was simplicity myself, and it worked like a charm for me.
+> **Note**: I realized a bit too late in the process of creating the table that GitHub enforces a style on wiki pages that crams tables into narrow band, even if you have a very wide screen, instead surrounding the table with huge left and right margins.  The upshot is that the table below will be too wide to fit in the space provided, and so there will be a horizontal scroll bar at the bottom.  Ouch!  One workaround, if you have a supported browser, is to install a browser extension like [Wide GitHub](https://github.com/xthexder/wide-github) or similar alternatives that relax this GitHub stylistic constraint.  Obviously, it's a bit much to suggest that anybody install a browser extension just to view my table below &#128522;, but the extension exists if you want it.  I installed it myself, from the Chrome Web Store, which was simplicity myself, and it worked like a charm for me.
 
 > **Note**: The table below is incomplete almost by its very nature.  However, a handful of subservices stand out by virtue of the fact that I have been unable to find any use of them in PASS source code, and hence have been unable to deduce their parameter structures.  The comments for [service type 40 below](#svc-type-40-0x28) present a theory as to why that may be the case.
 
-Without further ado, here's the improved table. 
+Without further ado, here's the improved table: 
 <br>
 
 |`DDEV`                                                                                                                                                                                         |`DOPCODE` = 1                                                                                         |`DOPCODE` = 2                                              |`DOPCODE` = 3                                                                                                                                                                                                                                                                    |`DOPCODE` = 4                                                                                                 |`DOPCODE` = 5                                                                     |`DOPCODE` = 6                                                                     |`DOPCODE` = 7                                 |`DOPCODE` = 8                                     |`DOPCODE` = 9                                               |`DOPCODE` = 10                                                               |`DOPCODE` = 11|`DOPCODE` = 12|`DOPCODE` = 13|
@@ -519,7 +548,7 @@ Without further ado, here's the improved table.
 |79 GPS input                                                                                                                                                                                   |                                                                                                      |RDS                                                        |                                                                                                                                                                                                                                                                                 |                                                                                                              |                                                                                  |                                                                                  |                                              |                                                  |                                                            |                                                                             |
 |80 TCS MEC/EIU                                                                                                                                                                                 |**TCS**<br>WRT                                                                                        |                                                           |                                                                                                                                                                                                                                                                                 |                                                                                                              |                                                                                  |                                                                                  |                                              |                                                  |                                                            |                                                                             |
 
-<br><br>
+<br>
 Here are the user-defined _ATRB_'s used in the table:
 
 <pre>
