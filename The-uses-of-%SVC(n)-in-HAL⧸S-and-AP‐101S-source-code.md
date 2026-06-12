@@ -321,7 +321,7 @@ These service types are covered well in the FCOS ICD and I don't have anything u
 
 ### `SVC` Type 24 (0x18)
 
-* Purpose: Service 24 performs I/O, which means that it echanges data with various devices networked to the computer.  For a reasonably-simple explanation of the network, I'd recommend [section 2.2 of _Data Processing System Workbook_](https://www.ibiblio.org/apollo/Shuttle/DPS%20Workbook.pdf#page=25), though I admit that I don't myself see quite yet how to relate it in detail to service 24.
+* Purpose: Service 24 performs I/O, which means that it exchanges data with various devices networked to the computer.  For a reasonably-simple explanation of the network, I'd recommend [section 2.2 of _Data Processing System Workbook_](https://www.ibiblio.org/apollo/Shuttle/DPS%20Workbook.pdf#page=25), though I admit that I don't myself see quite yet how to relate it in detail to service 24.
 * Invocation is by HAL/S `DIO(SN)`
 * Setup by numerous HAL/S macros, which for space considerations I decline to list
 
