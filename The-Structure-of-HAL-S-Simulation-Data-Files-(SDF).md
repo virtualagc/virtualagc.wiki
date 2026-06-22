@@ -89,7 +89,7 @@ DELSDF   DELETE EP=SDFPKG                                               00251870
 .QQ3     ANOP                                                           00251871
          B     EXIT                                                     00251872
 </pre>
-My interpretation of this is that in XPL/I, `SDFPKG` is accessed entirely through `MONITOR(22)`.  On each call to `MONITOR(22)`, a check is performed to see if `SDFPKG` is present in memory or not, and if not, it's loaded; i.e., `SDFPKG` gets loaded into memory on the first call to `MONITOR(22)`, and stays there subsequently unless a call to `MONITOR(22)` explicitly "closes" it.  (Why isn't `SDFPKG` just always present?  Why ever load it?  Why ever close it?)  The call looks like <code>MONITOR(22,<i>mode</i>[,<i>flags</i>])</code>?
+My interpretation of this is that in XPL/I, `SDFPKG` is accessed entirely through `MONITOR(22)`.  On each call to `MONITOR(22)`, a check is performed to see if `SDFPKG` is present in memory or not, and if not, it's loaded; i.e., `SDFPKG` gets loaded into memory on the first call to `MONITOR(22)`, and stays there subsequently unless a call to `MONITOR(22)` explicitly "closes" it.  (Why isn't `SDFPKG` just always present?  Why ever load it?  Why ever close it?)  The call looks like <code>MONITOR(22,<i>mode</i>[,<i>parm2</i>])</code>, with _parm2_ (present for _mode_=0 only) being the address of a "communications area".
 
 The source for SDFPKG.bal itself gives the various allowed _mode_ arguments:
 
