@@ -34,3 +34,81 @@ USA001556 is [the HAL/S-FC SDL Interface Control Document](https://www.ibiblio.o
 
 > Note that it would not be a major job to redevelop SDFPKG in C, thus allowing the compilation process to switch to its preferred method of using SDFs as input instead of processing source templates. There is a huge speed improvement when doing this, but for your purposes this is no major gain. However, having SDFPKG would allow you to compile the HALSTAT tool, and this would provide visibility over the entire HAL/S program complex. Pass 3 would be straightforward once there is an SDFPKG, and Pass 4 would be totally optional since its main use was in debugging Pass 3 as more and more data categories were added to the SDF as the decades rolled by -- first, the addition of the HALMAT, and eventually, the addition of the entire Symbol Table (and Literal Table) that would permit SDFs to be used instead of source Templates.
 
+# Interface to SDFPKG
+
+Looking at source code for HALSTAT and HAL/S-FC, I see a few things in XPL/I:
+<pre>
+CALL MONITOR(22,0,COMMTABL_ADDR);   /* INITIALIZE SDFPKG */
+CALL MONITOR(22,2);   /* AUGMENT THE SDFPKG PAGING AREA */
+DECLARE CALL_SDFPKG(1) LITERALLY 'CALL MONITOR(22,%1%)',
+CALL_SDFPKG(2); /* TELL SDFPKG ABOUT EXTRA SPACE */
+CALL_SDFPKG(4); /* RE-TRY SELECT */
+</pre>
+In BAL:
+<pre>
+         LA    R0,COMMAREA                                              00140005
+         SR    R1,R1                                                    00150005
+         CALL  SDFPKG                                                   00160005
+         LA    R1,4                                                     00120002
+         CALL  SDFPKG                                                   00130002
+         LA    R1,5                                                     00160007
+         CALL  SDFPKG                                                   00170002
+</pre>
+As far as `MONITOR(22)` is concerned, here it is in its entirety:
+<pre>
+*        MONITOR CALL 22 - PASS CONTROL TO THE SDF ACCESS               00251800
+*        PACKAGE.  LOAD IT FROM STEPLIB IF IT IS THE FIRST CALL.        00251805
+*                                                                       00251810
+CALLSDF  EQU   *                                                        00251811
+         AIF   (&XPL).QQ3                                               00251812
+         CLI   SAVREG+3+PARM2*4,0  INITIALIZE CALL?                     00251815
+         BNE   LOADED                                                   00251825
+         LOAD  EP=SDFPKG                                                00251830
+         ST    0,ASDFPKG                                                00251835
+         L     0,SAVREG+PARM3*4 GET ADDR OF COMM AREA                   00251837
+         LR    4,0                                                      00251838
+         LA    5,OUTPUT5          DCB WITH ALTERNATE DDNAME             00251839
+         TM    13(4),X'4' IS ALTERNATE DDNAME TO BE USED                00251841
+         BO    SETSDFNM           YES, USE IT                           00251843
+         LA    5,HALSDF           OTHERWISE USE DEFAULT                 00251845
+         OI    13(4),X'4'                                               00251850
+         USING IHADCB,5                                                 00251851
+SETSDFNM MVC   32(8,4),DCBDDNAM  MOVE DDNAME INTO COMM AREA             00251852
+         DROP  5                                                        00251853
+LOADED   L     15,ASDFPKG                                               00251855
+         L     1,SAVREG+PARM2*4  LOAD THE SDFPKG MODE AND FLAGS         00251857
+         BALR  14,15          CALL SDFPKG                               00251859
+         ST    15,SAVREG+PARM1*4 PASS BACK THE RETURN CODE              00251861
+         CLI   SAVREG+3+PARM2*4,1  CLOSE CALL?                          00251863
+         BE    DELSDF                                                   00251865
+         CLI   SAVREG+3+PARM2*4,0  INIT CALL?                           00251866
+         BNE   EXIT                NO                                   00251867
+         LTR   15,15               SUCCESSFUL INIT?                     00251868
+         BZ    EXIT                YES, RETAIN                          00251869
+DELSDF   DELETE EP=SDFPKG                                               00251870
+.QQ3     ANOP                                                           00251871
+         B     EXIT                                                     00251872
+</pre>
+My interpretation of this is that in XPL/I, `SDFPKG` is accessed entirely through `MONITOR(22)`.  On each call to `MONITOR(22)`, a check is performed to see if `SDFPKG` is present in memory or not, and if not, it's loaded; i.e., `SDFPKG` gets loaded into memory on the first call to `MONITOR(22)`, and stays there subsequently unless a call to `MONITOR(22)` explicitly "closes" it.  (Why isn't `SDFPKG` just always present?  Why ever load it?  Why ever close it?)  The call looks like <code>MONITOR(22,<i>mode</i>[,<i>flags</i>])</code>?
+
+The source for SDFPKG.bal itself gives the various allowed _mode_ arguments:
+
+0. INITIALIZE
+1. TERMINATE SDFPKG
+2. AUGMENT PAGING AREA OR FCB AREA
+3. RESCIND AUGMENTED PAGING AREA
+4. SELECT FILE
+5. LOCATE VIRTUAL MEMORY POINTER
+6. SET DISPOSITION PARAMETERS
+7. LOCATE ROOT CELL
+8. FIND BLOCK CELL GIVEN #
+9. FIND SYMBOL CELL GIVEN #
+10. FIND STMT CELL GIVEN #
+11. FIND BLOCK CELL GIVEN NAME
+12. FIND SYMBOL CELL GIVEN BLK NAME/SYMB NAME
+13. FIND SYMB CELL GIVEN NAME (& LST BLK)
+14. FIND STMT CELL GIVEN SRN
+15. FIND BLOCK NODE GIVEN #
+16. FIND SYMBOL NODE GIVEN #
+17. FIND STMT NODE GIVEN #
+18. FIND INIT DATA AT GIVEN #
