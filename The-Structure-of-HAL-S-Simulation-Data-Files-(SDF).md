@@ -112,3 +112,101 @@ The source for SDFPKG.bal itself gives the various allowed _mode_ arguments:
 16. FIND SYMBOL NODE GIVEN #
 17. FIND STMT NODE GIVEN #
 18. FIND INIT DATA AT GIVEN #
+
+# Subroutine Linkage
+
+`SDFPKG` is a BAL assembly-language routine that's `CALL`'d from HAL/S, and therefore must obey normal HAL/S subroutine-linkage rules ... which I'm sure are documented somewhere, though I'm having difficulty finding out where.  Since an honest assessment of my BAL knowledge and skills would be approximately "zero", I have to painfully work through the code a line at a time to see what's happening with it.  Here's a start, namely the entry point:
+<pre>
+SDFPKG   CSECT
+*                                                                       00011700
+*       INPUT:   R0    ADDRESS OF COMMUNICATION AREA (MODE 0 ONLY)      00011800
+*                R1    BIT 0  (1 --> AUTO-SELECT OPTION)                00011900
+*                      BIT 1  (1 --> MODIFICATION)                      00012000
+*                      BIT 2  (1 --> RELEASE)                           00012100
+*                      BIT 3  (1 --> RESERVE)                           00012200
+*                R13   ADDRESS OF USER'S SAVE AREA                      00012300
+*                R14   RETURN ADDRESS TO USER                           00012400
+*                R15   SDFPKG ENTRY ADDRESS                             00012500
+*                                                                       00012600
+*       OUTPUT:  R1    ADDRESS OF 'LOCATED' ITEM                        00012700
+*                R15   RETURN CODE                                      00012800
+*                R0    UNCHANGED                                        00012900
+*                R2 - R14  UNCHANGED                                    00013000
+*                                                                       00013100
+         USING *,15            Informs assembler that register R15 is available as a 
+                               base register, and that the starting address of SDFPKG 
+                               in it, allowing the next instruction to assemble 
+                               efficiently.
+         B     *+12            Jumps immediately to the `BALR 15,0` instruction.
+         DC    CL8'SDFPKG  '   Procedure name, perhaps for debugging purposes?
+         BALR  15,0            Stores link info from PSW into R15.
+         DROP  15              Tells assembler to no longer use R15 as a base register.
+         OSSAVE                * Expand DIAGNSTC.MACLIB/OSSAVE macro *
+         USING *,15            Informs assembler that register R15 is available as a 
+                               base register, and that the current address is in it.
+                               Which isn't true, so I'm not sure why it does this.
+         STM   14,12,12(13)    (See p. 31 of IBM 360 POO for STM instruction, and
+                               note that SAVEAREA is 18 fullwords, allocated later
+                               on by the OSRETURN macro.)  Saves registers
+                               R14, R15, R0, ..., R12 into the "user save area" 
+                               (*not* SAVEAREA), which is an area provided by the 
+                               calling code, at offset +12 through +71.
+         ST    13,SAVEAREA+4   Saves register R13 at SAVEAREA+4.
+         LR    9,13            Moves contents of R13 (address of user save area) into R9.
+         LA    13,SAVEAREA     Load R13 with address of SAVEAREA.
+         ST    13,8(0,9)       Store the address of SAVEAREA into user save area at
+                               offset +8.
+         USING SAVEAREA,13     Inform assembler to use R13, loaded with the address of
+                               SAVEAREA, as a base register.
+         BALR  9,0             Store link info from current PSW into R9.
+         USING *,9             Inform assembler to use R9 as a base register and assume
+                               it's loaded with the now-current address.
+         DROP  15              Tells assembler to no longer use R15 as a base register.
+         STM   0,1,RETARG0     Save R0 and R1 into RETARG0 and REGARG1, which are 
+                               allocated by the OSRETURN macro later on.
+         XC    RETCODE,RETCODE Zero the return code, RETCODE, which is allocated later
+                               on by the OSRETURN macro.
+         STD   0,FPREG         Save floating-point register F0 into FPREG, which is 
+                               allocate later on by the OSRETURN macro.
+R0       EQU    0
+R1       EQU    1
+R2       EQU    2
+R3       EQU    3
+R4       EQU    4
+R5       EQU    5
+R6       EQU    6
+R7       EQU    7
+R8       EQU    8
+R9       EQU    9
+R10      EQU   10
+R11      EQU   11
+R12      EQU   12
+R13      EQU   13
+R14      EQU   14
+R15      EQU   15
+BASEREG  EQU    9
+                               * End of OSSAVE *
+         USING COMMTABL,R10    Inform assembler to use R10, loaded with the 
+                               address of COMMTABL, as a base register.  
+                               That's a set of variables defined later on by
+                               the macro DIAGNSTC.MACLIB/COMMTABL.
+         USING DATABUF,R11     Inform the assembler to use R11, loaded with the
+                               address of DATABUF, as a base register.  
+                               That's a set of variables defined later on by
+                               the macro DIAGNSTC.MACLIB/DATABUF.
+         USING FCBCELL,R12     Inform the assembler to use R12, loaded with the
+                               address of FCBCELL, as a base register.  
+                               That's a set of variables defined later on by
+                               the macro DIAGNSTC.MACLIB/FCBCELL.
+*                                                                       00013600
+*        CHECK VALIDITY OF THE SERVICE CODE                             00013700
+*                                                                       00013800
+         LM    R10,R11,ADCONS  (Note that ADCONS is a variable which stores
+                               the address of COMMTABL and has been set up
+                               before SDFPKG is ever called by calling
+                               MONITOR(22,0,COMMTABL_ADDR).)  Load register R10
+                               with APGAREA (address of external paging area) 
+                               and R11 with AFCBAREA (address of external FCB
+                               area).
+</pre>
+The final instruction seems to leave both `R10` and `R11` loaded in a way that contradicts the associated immediately-preceding `USING` pseudo-ops.
